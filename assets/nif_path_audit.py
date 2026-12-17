@@ -41,11 +41,11 @@ SKIP_PARTS = {"__pycache__", ".git", "node_modules", ".vs", "obj", "bin"}
 
 @dataclass
 class AuditFinding:
-    severity: str          # ERROR | WARN
-    code: str              # HARDCODED_DRIVE | MISSING_TARGET | MISSING_COMPANION | BAD_SLASH | DATA_PREFIX
-    source_file: str       # Relative path to .nif or .bgsm/.bgem
-    referenced_path: str   # Raw path string embedded in file
-    resolved_check: str    # Expected relative path under Data\
+    severity: str
+    code: str
+    source_file: str
+    referenced_path: str
+    resolved_check: str
     detail: str
 
 

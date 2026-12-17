@@ -37,7 +37,7 @@ NEW_BONE_RECORD_SIZE = 0xD0
 NEW_BONE_TRANSFORM = struct.Struct("<20f")
 NIF_VERSION = 0x14020007
 NIF_NO_BLOCK = 0xFFFFFFFF
-MAX_USABLE_BONE_INDEX = 0xFE  # Fallout treats 0xFF as an invalid sentinel.
+MAX_USABLE_BONE_INDEX = 0xFE
 FO4_USER_VERSION_2 = 130
 SKINNED_VERTEX_FLAG = 1 << 6
 SUPPORTED_SHAPE_TYPES = frozenset(
@@ -143,7 +143,7 @@ class NifHeader:
         block_sizes = tuple(read_u32() for _ in range(block_count))
 
         string_count = read_u32()
-        read_u32()  # Maximum string length.
+        read_u32()
         strings = tuple(
             read_sized_string().decode("utf-8", errors="strict")
             for _ in range(string_count)
@@ -291,7 +291,7 @@ def _object_net_end(header: NifHeader, block_id: int) -> int:
     block = header.block(block_id)
     _require_block_bytes(block, 0, 8, f"{header.block_type(block_id)} block")
     extra_count = struct.unpack_from("<I", block, 4)[0]
-    end = 12 + extra_count * 4  # Name/count/list followed by Controller.
+    end = 12 + extra_count * 4
     _require_block_bytes(block, 0, end, f"NiObjectNET block {block_id}")
     return end
 
