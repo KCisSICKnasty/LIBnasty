@@ -21,7 +21,7 @@ jobs:
       - name: Verify Python syntax and zero-comment compliance
         shell: pwsh
         run: |
-          python - << 'EOF'
+          @'
           import io, pathlib, py_compile, sys, tokenize
           folders = ['assets', 'plugins', 'papyrus', 'qa', 'native', 'ops', 'gpl', 'utilities', 'experimental']
           errors = []
@@ -48,7 +48,7 @@ jobs:
               print('\n'.join(errors))
               sys.exit(1)
           print('Python checks passed.')
-          EOF
+          '@ | python -
 
       - name: Verify PowerShell AST syntax and zero-comment compliance
         shell: pwsh
