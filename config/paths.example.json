@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "env_overrides": {
+    "LIBNASTY_FO4_ROOT": "path to Fallout 4 install (read-only)",
+    "LIBNASTY_MO2_ROOT": "path to Mod Organizer 2 portable instance (read-only)",
+    "LIBNASTY_TOOLS_ROOT": "path to modding tools root",
+    "LIBNASTY_SCRIPT_LIBRARY": "path to script library root",
+    "LIBNASTY_OUTPUTS_ROOT": "path to release outputs directory",
+    "LIBNASTY_DUCKDB": "path to plugin index DuckDB file (read-only)",
+    "LIBNASTY_PAPYRUS_COMPILER": "path to PapyrusCompiler.exe",
+    "LIBNASTY_XEDIT": "path to FO4Edit.exe / xEdit64.exe"
+  },
+  "defaults": {
+    "fo4_root": "",
+    "mo2_root": "",
+    "tools_root": "",
+    "script_library": "",
+    "outputs_root": "",
+    "duckdb_path": "",
+    "papyrus_compiler": "",
+    "xedit_exe": ""
+  }
+}

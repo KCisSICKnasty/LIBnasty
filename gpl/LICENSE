@@ -1,0 +1,20 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2026 kcissicknasty (for original scripts in this directory).
+
+This directory (gpl/) isolates scripts and utilities that depend on or derive
+from GPL-3.0-only / GPL-3.0-or-later upstream projects (such as Mutagen or
+xEditScripts). Files in this directory are licensed under the GNU General Public
+License, version 3 (GPL-3.0-only), separately from the MIT-licensed core
+library outside gpl/.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Full license text: https://www.gnu.org/licenses/gpl-3.0.txt

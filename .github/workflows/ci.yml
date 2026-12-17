@@ -1,0 +1,99 @@
+name: LIBnasty CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify Python syntax and zero-comment compliance
+        shell: pwsh
+        run: |
+          python - << 'EOF'
+          import io, pathlib, py_compile, sys, tokenize
+          folders = ['assets', 'plugins', 'papyrus', 'qa', 'native', 'ops', 'gpl', 'utilities', 'experimental']
+          errors = []
+          for fld in folders:
+              fp = pathlib.Path(fld)
+              if not fp.exists():
+                  continue
+              for p in sorted(fp.rglob('*.py')):
+                  try:
+                      py_compile.compile(str(p), doraise=True)
+                  except Exception as e:
+                      errors.append(f"SYNTAX {p}: {e}")
+                      continue
+                  raw = p.read_text(encoding='utf-8', errors='replace')
+                  try:
+                      for tok in tokenize.generate_tokens(io.StringIO(raw).readline):
+                          if tok.type == tokenize.COMMENT:
+                              if tok.start[0] == 1 and tok.string.startswith('#!'):
+                                  continue
+                              errors.append(f"COMMENT {p}:{tok.start[0]} {tok.string[:40]}")
+                  except tokenize.TokenError as e:
+                      errors.append(f"TOKEN {p}: {e}")
+          if errors:
+              print('\n'.join(errors))
+              sys.exit(1)
+          print('Python checks passed.')
+          EOF
+
+      - name: Verify PowerShell AST syntax and zero-comment compliance
+        shell: pwsh
+        run: |
+          $folders = @('assets','plugins','papyrus','qa','native','ops','gpl','utilities','experimental')
+          $errors = @()
+          foreach ($fld in $folders) {
+            if (-not (Test-Path -LiteralPath $fld)) { continue }
+            Get-ChildItem -LiteralPath $fld -Filter '*.ps1' -Recurse -File | ForEach-Object {
+              $tokens = $null
+              $errs = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errs)
+              foreach ($e in $errs) {
+                $errors += "SYNTAX $($_.FullName):$($e.Extent.StartLineNumber) $($e.Message)"
+              }
+              foreach ($t in $tokens) {
+                if ($t.Kind -eq 'Comment') {
+                  if ($t.Extent.StartLineNumber -eq 1 -and $t.Text.StartsWith('#!')) { continue }
+                  if ($t.Text.TrimStart().ToLower().StartsWith('#requires')) { continue }
+                  $errors += "COMMENT $($_.FullName):$($t.Extent.StartLineNumber)"
+                }
+              }
+            }
+          }
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Output $_ }
+            exit 1
+          }
+          Write-Output 'PowerShell checks passed.'
+
+      - name: Verify MANIFEST.sha256 completeness
+        shell: pwsh
+        run: |
+          $manifest = Get-Content -LiteralPath 'MANIFEST.sha256' | Where-Object { $_.Trim() -ne '' }
+          $missing = @()
+          foreach ($line in $manifest) {
+            $parts = $line -split '  ', 2
+            if ($parts.Count -ne 2) { continue }
+            $rel = $parts[1]
+            if (-not (Test-Path -LiteralPath $rel)) {
+              $missing += $rel
+            }
+          }
+          if ($missing.Count -gt 0) {
+            $missing | ForEach-Object { Write-Output "MISSING $_" }
+            exit 1
+          }
+          Write-Output "Manifest verified ($($manifest.Count) entries)."
