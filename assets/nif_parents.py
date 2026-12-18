@@ -1,6 +1,6 @@
-import sys
+import os, sys
 from pathlib import Path
-PKG = Path(r'F:\Claude\Sources\Tools\PyNifly-V30.1.0\package\io_scene_nifly')
+PKG = Path(os.environ.get('LIBNASTY_PYNIFLY', r'F:\Claude\Sources\Tools\PyNifly-V30.1.0\package\io_scene_nifly'))
 sys.path.insert(0, str(PKG))
 import pyn.pynifly as pn
 pn.NifFile.Load(str(PKG / 'NiflyDLL.dll'))

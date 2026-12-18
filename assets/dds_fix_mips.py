@@ -1,5 +1,5 @@
 import sys, os, struct, subprocess, glob, shutil
-TC = r'F:\Claude\Sources\Tools\D root intake 2026-10-23\Amazing Packer\tools\texconv.exe'
+TC = os.environ.get('LIBNASTY_TEXCONV') or shutil.which('texconv.exe') or r'F:\Claude\Sources\Tools\D root intake 2026-10-23\Amazing Packer\tools\texconv.exe'
 DX = {87: 'RAW', 88: 'RAW', 91: 'RAW', 28: 'RAW', 29: 'RAW', 98: 'BC7_UNORM', 99: 'BC7_UNORM_SRGB', 71: 'BC1_UNORM', 72: 'BC1_UNORM_SRGB', 74: 'BC2_UNORM', 77: 'BC3_UNORM', 78: 'BC3_UNORM_SRGB', 80: 'BC4_UNORM', 83: 'BC5_UNORM', 84: 'BC5_SNORM', 95: 'BC6H_UF16'}
 FOURCC = {b'DXT1': 'BC1_UNORM', b'DXT3': 'BC2_UNORM', b'DXT5': 'BC3_UNORM', b'ATI2': 'BC5_UNORM', b'BC5U': 'BC5_UNORM', b'ATI1': 'BC4_UNORM'}
 def info(p):

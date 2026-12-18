@@ -22,6 +22,6 @@ def export_layers(image_path, output_path):
     pdb.gimp_image_delete(image)
 
 if __name__ == '__main__':
-    image_path = r'F:\Claude\Fallout-Baltimore\Map of the Harbor.xcf'
-    output_path = r'D:\Claude\Claude outputs\Harbor_layer_list.txt'
+    image_path = sys.argv[1] if len(sys.argv) > 1 else r'F:\Claude\Fallout-Baltimore\Map of the Harbor.xcf'
+    output_path = sys.argv[2] if len(sys.argv) > 2 else r'D:\Claude\Claude outputs\Harbor_layer_list.txt'
     export_layers(image_path, output_path)
