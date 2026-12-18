@@ -1,13 +1,19 @@
 import os, sys, json, csv, hashlib, shutil, datetime, threading
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-G = r"D:\SteamLibrary\steamapps\common\Fallout 4"
-MO = r"D:\SICKnasty Suite"
+_WORK = str(get_path("workspace_root", "."))
+G = str(get_path("fo4_root", "."))
+MO = str(get_path("mo2_root", "."))
 OW = os.path.join(MO, "overwrite", "Root")
-RB = os.path.join(MO, r"plugins\data\RootBuilder\DSteamLibrarysteamappscommonFallout_4\1_11_240_0")
-BK = r"F:\Claude\backup\Game Root Cleanup 2026-12-01"
-CLASS = r"D:\Claude\Working Notes\Suite Review 2026-11-30\gameroot-classify-2026-12-01.json"
-LOG = r"D:\Claude\_cleanup-log.csv"
+RB = os.path.join(MO, os.environ.get("LIBNASTY_ROOTBUILDER_DIR", r"plugins\data\RootBuilder\1_11_240_0"))
+BK = os.path.join(str(get_path("backup_root", ".")), "Game Root Cleanup 2026-12-01")
+CLASS = os.path.join(_WORK, "Working Notes", "Suite Review 2026-11-30", "gameroot-classify-2026-12-01.json")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 TOOLMOD = os.path.join(MO, "mods", "Game Root Tools (Wrye Bash, CK Tools, Papyrus Compiler)")
 RESHADE = os.path.join(MO, "mods", "ReShade", "Root")
 lock = threading.Lock()

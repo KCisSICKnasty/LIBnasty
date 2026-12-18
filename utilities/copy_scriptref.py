@@ -1,9 +1,16 @@
-import os, shutil, hashlib, csv, datetime
+import os, sys, shutil, hashlib, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-SRC_DIR = r"F:\Claude\Script(Reference)"
-SRC_HTML = r"F:\Claude\Fallout4_Script_Reference.html"
-DST = r"F:\Claude\Sources\Tools\Script(Reference) 111773 v26.11.29"
-LOG = r"D:\Claude\_cleanup-log.csv"
+_SOURCES = get_path("sources_root", ".")
+_F_ROOT = _SOURCES.parent if str(_SOURCES) != "." else Path(".")
+SRC_DIR = str(_F_ROOT / "Script(Reference)")
+SRC_HTML = str(_F_ROOT / "Fallout4_Script_Reference.html")
+DST = str(_SOURCES / "Tools" / "Script(Reference) 111773 v26.11.29")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 
 
 def sha(p):

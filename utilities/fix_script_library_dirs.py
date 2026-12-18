@@ -1,5 +1,10 @@
-import os, json, hashlib, shutil
-LIB = r"F:\Claude\Script Library\Agent Work Scripts"
+import os, sys, json, hashlib, shutil
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+LIB = str(get_path("script_library", ".") / "Agent Work Scripts")
 MAN = os.path.join(LIB, "manifest.json")
 man = json.loads(open(MAN, "rb").read().decode("utf-8-sig"))
 bad = {}

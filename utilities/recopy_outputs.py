@@ -1,6 +1,13 @@
 import os, sys, hashlib, shutil, csv, datetime
-D = r'D:\Claude\Claude outputs'
-F = r'F:\Claude\Claude outputs'
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+D = str(get_path('workspace_root', '.') / 'Claude outputs')
+F = str(get_path('outputs_root', '.'))
+CLEANUP_LOG = str(get_path('tools_root', '.') / '_cleanup-log.csv')
 def h(p):
     s = hashlib.sha256()
     with open(p, 'rb') as f:
@@ -25,6 +32,6 @@ for folder in sys.argv[1:]:
         os.replace(dst + '.tmp', dst)
         if os.path.exists(bad):
             os.remove(bad)
-        with open(r'D:\Claude\_cleanup-log.csv', 'a', newline='') as f:
+        with open(CLEANUP_LOG, 'a', newline='') as f:
             csv.writer(f).writerow([datetime.datetime.now().isoformat(timespec='seconds'), 'recopy-verify', src, dst, hs, 'replaced corrupt F copy from 11-24 move'])
         print('fixed  ', folder, name, hs[:8])

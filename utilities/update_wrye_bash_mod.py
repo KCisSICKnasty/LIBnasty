@@ -1,9 +1,14 @@
-import os, shutil, hashlib, csv, datetime, filecmp
+import os, sys, shutil, hashlib, csv, datetime, filecmp
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-MOD = r"D:\SICKnasty Suite\mods\Wrye Bash\Root\Mopy"
-NEW = r"F:\Claude\Sources\Tools\Wrye Bash v315\Mopy"
-BK = r"F:\Claude\backup\Wrye Bash\superseded 2026-12-01 pre-release v315 build 2026-06-24\Mopy"
-LOG = r"D:\Claude\_cleanup-log.csv"
+MOD = str(get_path("mo2_root", ".") / "mods" / "Wrye Bash" / "Root" / "Mopy")
+NEW = str(get_path("sources_root", ".") / "Tools" / "Wrye Bash v315" / "Mopy")
+BK = os.path.join(str(get_path("backup_root", ".")), "Wrye Bash", "superseded 2026-12-01 pre-release v315 build 2026-06-24", "Mopy")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 
 
 def sha(p):

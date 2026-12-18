@@ -1,7 +1,7 @@
 import os, sys, ctypes
 
 ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "D:\\"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
 seen = set()
 usage = {}
 

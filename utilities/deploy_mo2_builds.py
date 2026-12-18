@@ -5,9 +5,15 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 import zipfile
 from pathlib import Path
 import duckdb
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 def append_cleanup_log(log_path: Path, timestamp: str, action: str, name: str, target_path: str, package: str) -> None:
@@ -48,11 +54,13 @@ def find_plugins_in_dir(root: Path) -> list[Path]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Deploy built mods to MO2 staging directory")
-    parser.add_argument("--source-root", default=r"F:\Claude\Claude outputs")
-    parser.add_argument("--staging-root", default=r"F:\Claude\Staging\MO2_Suite_Release")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--out-json", default=r"F:\Claude\Staging\MO2_Suite_Release\mo2_deploy_manifest.json")
+    _out = get_path("outputs_root", ".")
+    _staging = _out / "Staging" / "MO2_Suite_Release"
+    parser.add_argument("--source-root", default=str(_out))
+    parser.add_argument("--staging-root", default=str(_staging))
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
+    parser.add_argument("--cleanup-log", default=str(get_path("tools_root", ".") / "_cleanup-log.csv"))
+    parser.add_argument("--out-json", default=str(_staging / "mo2_deploy_manifest.json"))
     args = parser.parse_args()
 
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()

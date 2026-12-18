@@ -1,6 +1,12 @@
-import os, re, html, urllib.request, hashlib, csv, datetime
+import os, sys, re, html, urllib.request, hashlib, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-OUT = r"F:\Claude\Sources\Docs & Tutorials\Nexus articles 2026-11-30"
+OUT = str(get_path("sources_root", ".") / "Docs & Tutorials" / "Nexus articles 2026-11-30")
+CLEANUP_LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 os.makedirs(OUT, exist_ok=True)
 ARTS = {371: "HUDFramework - creating a HUD widget", 372: "HUDFramework - FAQ", 2794: "Tactical Reload Framework - adding a mod weapon",
         2821: "Tactical Reload Framework - CK walkthrough (MWStriker example)", 6633: "Compatibility notice - Workshop Rebuilt vs Settlement Menu Manager"}
@@ -19,5 +25,5 @@ for aid, title in ARTS.items():
     h = hashlib.sha256(open(p, "rb").read()).hexdigest().upper()
     rows.append([datetime.datetime.now().isoformat(timespec="seconds"), "download", url, p, h, "KC 11-30 link: Nexus article saved as text reference"])
     print(aid, len(text), "chars", title)
-with open(r"D:\Claude\_cleanup-log.csv", "a", newline="", encoding="utf-8") as f:
+with open(CLEANUP_LOG, "a", newline="", encoding="utf-8") as f:
     csv.writer(f, quoting=csv.QUOTE_ALL).writerows(rows)

@@ -1,6 +1,8 @@
 import sys, os, zipfile, shutil, subprocess, hashlib, json, tempfile
 
-SEVEN = r'C:\Program Files\7-Zip\7z.exe'
+SEVEN = os.environ.get('LIBNASTY_7ZIP') or shutil.which('7z.exe') or next((p for p in [os.path.join(os.environ.get(k, ''), '7-Zip', '7z.exe') for k in ('ProgramFiles', 'ProgramFiles(x86)') if os.environ.get(k)] if os.path.isfile(p)), '')
+if not SEVEN:
+    sys.exit('Set LIBNASTY_7ZIP or install 7-Zip on PATH')
 
 
 def sha(p):

@@ -5,8 +5,13 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-WS = Path(r"D:\Claude")
-OUTPUTS = Path(r"F:\Claude\Claude outputs")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+WS = get_path("workspace_root", ".")
+OUTPUTS = get_path("outputs_root", ".")
 PROJECTS = [
     "the abomination", "the aegis", "the anachronist", "the behemoth", "the courser", "the fiend",
     "the hunter", "the isotope", "the machinist", "the maverick", "the monster", "the prospector",
@@ -145,7 +150,7 @@ def main():
         cfg_path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
         summary.append({"project": name, "plugin": plugin, "version": cfg["Version"], "type": build_type, "pipelines": roles, "files": nfiles, "tools": cfg["Tools"]})
         print(f"{name:36} {str(plugin):34} {str(cfg['Version']):8} {build_type:12} files={nfiles}", flush=True)
-    out = Path(r"D:\Claude\_Tools\manifests\project-bindings.json")
+    out = WS / "_Tools" / "manifests" / "project-bindings.json"
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 

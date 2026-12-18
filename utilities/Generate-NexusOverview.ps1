@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 param(
-    [string]$ArchiveRoot = "F:\Claude\Staging\MO2_Dist_Archives",
-    [string]$OutputRoot = "F:\Claude\Staging\MO2_Dist_Archives"
+    [string]$ArchiveRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "Staging\MO2_Dist_Archives" } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Staging\MO2_Dist_Archives" }),
+    [string]$OutputRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "Staging\MO2_Dist_Archives" } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Staging\MO2_Dist_Archives" })
 )
 
 $archives = Get-ChildItem $ArchiveRoot -Filter "*.7z" | Sort-Object Name
@@ -140,7 +140,7 @@ $md += @"
 
 ## Retirement & Consolidation Notes
 
-- **Fallout 34** - Retired and archived to `E:\Claude\Backups\Retired_Mods\` with SHA-256 verification. Excluded from all active audits.
+- **Fallout 34** - Retired and archived to `Backups/Retired_Mods/` with SHA-256 verification. Excluded from all active audits.
 - **Pride Monthly + Gender Fluid (Nexus #93938)** - Merged into The Fiend via non-destructive FormID remap + SPID/KID/MCM. Original plugins no longer distributed separately.
 
 ---
@@ -244,7 +244,7 @@ $bbcode += @"
 
 [center][size=16][b]RETIREMENT & CONSOLIDATION NOTES[/b][/size][/center]
 
-[b]Fallout 34[/b] - Retired and archived to [i]E:\Claude\Backups\Retired_Mods\[/i] with SHA-256 verification. Excluded from all active audits.
+[b]Fallout 34[/b] - Retired and archived to [i]Backups/Retired_Mods/[/i] with SHA-256 verification. Excluded from all active audits.
 
 [b]Pride Monthly + Gender Fluid (Nexus #93938)[/b] - Merged into The Fiend via non-destructive FormID remap + SPID/KID/MCM. Original plugins no longer distributed separately.
 

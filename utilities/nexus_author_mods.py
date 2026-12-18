@@ -1,6 +1,11 @@
-import json, sys, urllib.request
+import json, os, sys, urllib.request
 from pathlib import Path
-KEY = Path(r'D:\Claude\secrets\nexus-api-key.txt').read_text().strip()
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+_KEY_PATH = Path(os.environ.get('LIBNASTY_NEXUS_API_KEY_FILE') or (get_path('workspace_root', '.') / 'secrets' / 'nexus-api-key.txt'))
+KEY = _KEY_PATH.read_text().strip()
 Q = '''query($filter: ModsFilter, $count: Int, $offset: Int) { mods(filter: $filter, count: $count, offset: $offset) { totalCount nodes { modId name author uploader { name memberId } version updatedAt createdAt status summary } } }'''
 
 def run(flt, offset):

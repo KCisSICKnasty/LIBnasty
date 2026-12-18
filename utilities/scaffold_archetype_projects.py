@@ -3,7 +3,13 @@ import datetime
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 def write_json(path: Path, data: dict):
@@ -18,8 +24,8 @@ def write_file(path: Path, content: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Scaffold 15 archetype projects per toolchain plan Phase 3")
-    parser.add_argument("--root", default=r"D:\Claude")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\archetype_scaffold_manifest.json")
+    parser.add_argument("--root", default=str(get_path("workspace_root", ".")))
+    parser.add_argument("--manifest", default=str(get_path("script_library", ".") / "archetype_scaffold_manifest.json"))
     args = parser.parse_args()
 
     root = Path(args.root)

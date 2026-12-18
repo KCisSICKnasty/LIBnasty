@@ -1,7 +1,13 @@
 import os, sys, hashlib, csv, datetime, glob, shutil
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-LOG = r"D:\Claude\_cleanup-log.csv"
-SEARCH = [r"F:\Claude\backup\FCOMiC", r"F:\Claude\Claude outputs", r"F:\Claude\backup"]
+_BACKUP = str(get_path("backup_root", "."))
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+SEARCH = [os.path.join(_BACKUP, "FCOMiC"), str(get_path("outputs_root", ".")), _BACKUP]
 
 
 def sha(p):

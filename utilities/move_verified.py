@@ -1,4 +1,10 @@
 import os, sys, shutil, hashlib, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+CLEANUP_LOG = str(get_path('tools_root', '.') / '_cleanup-log.csv')
 
 src, dst, note = sys.argv[1], sys.argv[2], sys.argv[3]
 
@@ -23,7 +29,7 @@ for dp, _, fn in os.walk(src):
         assert sha(d) == h, s
         rows.append((s, d, h))
 now = datetime.datetime.now().isoformat(timespec='seconds')
-with open(r'D:\Claude\_cleanup-log.csv', 'a', newline='', encoding='utf-8') as f:
+with open(CLEANUP_LOG, 'a', newline='', encoding='utf-8') as f:
     w = csv.writer(f)
     for s, d, h in rows:
         w.writerow([now, 'move', s, d, h, note])

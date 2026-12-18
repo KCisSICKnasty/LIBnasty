@@ -1,7 +1,11 @@
 param(
     [switch]$DryRun,
-    [string]$CleanupLog = "F:\Claude\Tools\_cleanup-log.csv"
+    [string]$ToolsRoot = $(if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Tools" }),
+    [string]$ResRoot = $(if ($env:LIBNASTY_RESOURCE_LIB) { $env:LIBNASTY_RESOURCE_LIB } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Resource Library" }),
+    [string]$ScrRoot = $(if ($env:LIBNASTY_SCRIPT_LIB) { $env:LIBNASTY_SCRIPT_LIB } else { Split-Path -Parent $PSScriptRoot }),
+    [string]$CleanupLog = ""
 )
+if (-not $CleanupLog) { $CleanupLog = Join-Path $ToolsRoot "_cleanup-log.csv" }
 
 $ErrorActionPreference = "Stop"
 $UtcNow = (Get-Date).ToUniversalTime().ToString("o")
@@ -30,7 +34,7 @@ function Log-Move {
 
 $plan = @()
 
-$toolsRoot = "F:\Claude\Tools"
+$toolsRoot = $ToolsRoot
 if (Test-Path -LiteralPath $toolsRoot) {
     Get-ChildItem -LiteralPath $toolsRoot -File -Force | ForEach-Object {
         $name = $_.Name
@@ -51,7 +55,7 @@ if (Test-Path -LiteralPath $toolsRoot) {
     }
 }
 
-$resRoot = "F:\Claude\Resource Library"
+$resRoot = $ResRoot
 if (Test-Path -LiteralPath $resRoot) {
     Get-ChildItem -LiteralPath $resRoot -File -Force | ForEach-Object {
         $name = $_.Name
@@ -61,7 +65,7 @@ if (Test-Path -LiteralPath $resRoot) {
     }
 }
 
-$scrRoot = "F:\Claude\Script Library"
+$scrRoot = $ScrRoot
 if (Test-Path -LiteralPath $scrRoot) {
     Get-ChildItem -LiteralPath $scrRoot -File -Force | ForEach-Object {
         $name = $_.Name

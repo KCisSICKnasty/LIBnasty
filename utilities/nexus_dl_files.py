@@ -1,5 +1,10 @@
 import sys, os, json, hashlib, urllib.request, urllib.parse
-T = r"F:\Claude\Script Library\Agent Work Scripts\Project Working Assets Tools"
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+T = str(get_path("script_library", ".") / "Agent Work Scripts" / "Project Working Assets Tools")
 sys.path.insert(0, T)
 from nexus_dl import key, api
 

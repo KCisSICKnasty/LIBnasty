@@ -1,9 +1,14 @@
-import os, shutil, hashlib, csv, datetime, urllib.request, json, zipfile
+import os, sys, shutil, hashlib, csv, datetime, urllib.request, json, zipfile
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-DIR = r"F:\Claude\Sources\Tools\fallchildren\FO4NativeOverlays_gpl3.0"
+DIR = str(get_path("sources_root", ".") / "Tools" / "fallchildren" / "FO4NativeOverlays_gpl3.0")
 OLD = os.path.join(DIR, "FO4NativeOverlays-master.zip")
-BK = r"F:\Claude\backup\Tools\fallchildren FO4NativeOverlays"
-LOG = r"D:\Claude\_cleanup-log.csv"
+BK = os.path.join(str(get_path("backup_root", ".")), "Tools", "fallchildren FO4NativeOverlays")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 UA = {"User-Agent": "kc-toolkit-updater"}
 
 

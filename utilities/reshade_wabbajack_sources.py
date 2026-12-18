@@ -1,8 +1,16 @@
-import csv, hashlib, os, shutil, datetime
-S = "C:/Users/User/AppData/Local/Temp/claude/b70d0e96dfc39538/294f17d3-e80a-44f5-bc3e-5a66bcfa73ce/scratchpad/rsdl"
-DL = "D:/SICKnasty Suite/downloads"
-ROOT = "D:/SICKnasty Suite/mods/ReShade/Root"
-BK = "F:/Claude/backup/SICKnasty Suite ReShade/moved out of Root 2026-12-02"
+import csv, hashlib, os, sys, shutil, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_MO2 = str(get_path("mo2_root", "."))
+S = os.environ.get("LIBNASTY_RESHADE_STAGE") or os.path.join(os.environ.get("TEMP", "."), "rsdl")
+DL = os.path.join(_MO2, "downloads")
+ROOT = os.path.join(_MO2, "mods", "ReShade", "Root")
+BK = os.path.join(str(get_path("backup_root", ".")), "SICKnasty Suite ReShade", "moved out of Root 2026-12-02")
+CLEANUP_LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 def h(p):
     s = hashlib.sha256()
     with open(p, "rb") as f:
@@ -42,7 +50,7 @@ for name in ["ReShade_Setup_6.8.0.exe", "ReShade_Setup_6.8.0_Addon.exe"]:
     os.replace(tmp, dst)
     os.remove(src)
     rows.append([now(), "move+verify", src, dst, hs, "setup exe out of ReShade Root (would be copied into game root); Addon exe now sourced from downloads"])
-with open("D:/Claude/_cleanup-log.csv", "a", newline="", encoding="utf-8") as f:
+with open(CLEANUP_LOG, "a", newline="", encoding="utf-8") as f:
     csv.writer(f, quoting=csv.QUOTE_ALL).writerows(rows)
 for r in rows:
     print(r[1], r[3] or r[2])

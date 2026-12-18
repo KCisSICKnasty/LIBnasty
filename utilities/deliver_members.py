@@ -1,5 +1,10 @@
 import sys, os, hashlib
-sys.path.insert(0, r"D:\Claude\tools")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, str(get_path("tools_root", ".")))
 from replace_zip_members import replace, sha
 
 zp, stage, mod, reason = sys.argv[1:5]
@@ -8,7 +13,7 @@ for dp, dn, fn in os.walk(stage):
     for f in fn:
         members.append(os.path.relpath(os.path.join(dp, f), stage).replace("\\", "/"))
 old = sha(zp)
-bk = r"F:\Claude\backup\%s\superseded 2026-12-01 %s (%s)" % (mod, reason, old[:8])
+bk = os.path.join(str(get_path("backup_root", ".")), mod, "superseded 2026-12-01 %s (%s)" % (reason, old[:8]))
 tmp = os.path.join(os.path.dirname(zp), "_rebuild.tmp.zip")
 o, n = replace(zp, stage, sorted(members), bk, tmp)
 sf = os.path.join(os.path.dirname(zp), "SHA256.txt")

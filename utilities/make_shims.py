@@ -1,32 +1,47 @@
 import json
+import os
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-ROOT = Path(r"D:\Claude\_Tools")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_WORK = get_path("workspace_root", ".")
+_FO4 = get_path("fo4_root", ".")
+_XEDIT_DIR = get_path("xedit_exe", "xFOEdit.exe").parent
+_SOURCES_TOOLS = get_path("sources_root", ".") / "Tools"
+_TOOLS = get_path("tools_root", ".")
+_PF = Path(os.environ.get("ProgramFiles", "."))
+
+ROOT = _WORK / "_Tools"
 BIN = ROOT / "bin"
 OUT = ROOT / "manifests" / "agent-tooling.json"
 
 LOCAL = {
-    "papyruscompiler": r"D:\SteamLibrary\steamapps\common\Fallout 4\Papyrus Compiler\PapyrusCompiler.exe",
-    "archive2": r"D:\SteamLibrary\steamapps\common\Fallout 4\Tools\Archive2\Archive2.exe",
-    "creationkit": r"D:\SteamLibrary\steamapps\common\Fallout 4\CreationKit.exe",
-    "fo4edit": r"D:\xEdit 4.1.5q\xFOEdit.exe",
-    "fo4edit-qac": r"D:\FO4Edit\FO4EditQuickAutoClean.exe",
-    "bsarch": r"F:\Claude\Sources\Tools\BMAT 0.8.4\BSArch Module\Tools\BMAT\BSArch\BSArch64.exe",
-    "caprica": r"F:\Claude\Sources\Tools\Caprica.v0.3.0\Caprica.exe",
-    "champollion": r"F:\Claude\Sources\Tools\Champollion GUI v2.1.0.1-92452-2-1-0-1-1706493527\Champollion.exe",
-    "pyro": r"F:\Claude\Sources\Tools\pyro-master-1656807840\pyro.exe",
-    "classic": r"F:\Claude\Sources\Tools\CLASSIC 56255 9.1.0 2026-10-18T09-01Z LKSG8HbVu\CLASSIC.exe",
-    "resaver": r"F:\Claude\Sources\Tools\Modders Resources\FallrimTools -- Script cleaning and more\ReSaver.exe",
-    "hkxcmd": r"F:\Claude\Sources\Tools\Cathedral Assets Optimizer\bin\hkxcmd.exe",
-    "lootcli": r"F:\Claude\Sources\Tools\MO2 Editor\loot\lootcli.exe",
-    "synthesis": r"F:\Claude\Sources\Tools\Synthesis\Synthesis.exe",
-    "xwmaencode": r"F:\Claude\Sources\Tools\Modders Resources\MultiXwm\bin\xWMAEncode.exe",
-    "sox": r"F:\Claude\Tools\SoX\sox.exe",
-    "ffmpeg": r"F:\Claude\Sources\Tools\Fallout34 Installer\Fallout34_Installer_v0.9.160\payload\bin\ffmpeg.exe",
-    "blender": r"F:\Claude\Sources\Tools\Blender\blender.exe",
-    "fuz-extractor": r"F:\Claude\Tools\fuz_extractor\fuz_extractor.exe",
-    "7z": r"C:\Program Files\7-Zip\7z.exe",
+    "papyruscompiler": str(_FO4 / "Papyrus Compiler" / "PapyrusCompiler.exe"),
+    "archive2": str(_FO4 / "Tools" / "Archive2" / "Archive2.exe"),
+    "creationkit": str(_FO4 / "CreationKit.exe"),
+    "fo4edit": str(_XEDIT_DIR / "xFOEdit.exe"),
+    "fo4edit-qac": str(os.environ.get("LIBNASTY_FO4EDIT_QAC") or (_XEDIT_DIR / "FO4EditQuickAutoClean.exe")),
+    "bsarch": str(_SOURCES_TOOLS / "BMAT 0.8.4" / "BSArch Module" / "Tools" / "BMAT" / "BSArch" / "BSArch64.exe"),
+    "caprica": str(_SOURCES_TOOLS / "Caprica.v0.3.0" / "Caprica.exe"),
+    "champollion": str(os.environ.get("LIBNASTY_CHAMPOLLION") or (_SOURCES_TOOLS / "Champollion GUI v2.1.0.1-92452-2-1-0-1-1706493527" / "Champollion.exe")),
+    "pyro": str(_SOURCES_TOOLS / "pyro-master-1656807840" / "pyro.exe"),
+    "classic": str(_SOURCES_TOOLS / "CLASSIC 56255 9.1.0 2026-10-18T09-01Z LKSG8HbVu" / "CLASSIC.exe"),
+    "resaver": str(_SOURCES_TOOLS / "Modders Resources" / "FallrimTools -- Script cleaning and more" / "ReSaver.exe"),
+    "hkxcmd": str(_SOURCES_TOOLS / "Cathedral Assets Optimizer" / "bin" / "hkxcmd.exe"),
+    "lootcli": str(_SOURCES_TOOLS / "MO2 Editor" / "loot" / "lootcli.exe"),
+    "synthesis": str(_SOURCES_TOOLS / "Synthesis" / "Synthesis.exe"),
+    "xwmaencode": str(_SOURCES_TOOLS / "Modders Resources" / "MultiXwm" / "bin" / "xWMAEncode.exe"),
+    "sox": str(_TOOLS / "SoX" / "sox.exe"),
+    "ffmpeg": str(shutil.which("ffmpeg.exe") or (_SOURCES_TOOLS / "Fallout34 Installer" / "Fallout34_Installer_v0.9.160" / "payload" / "bin" / "ffmpeg.exe")),
+    "blender": str(os.environ.get("LIBNASTY_BLENDER") or shutil.which("blender.exe") or (_SOURCES_TOOLS / "Blender" / "blender.exe")),
+    "fuz-extractor": str(_TOOLS / "fuz_extractor" / "fuz_extractor.exe"),
+    "7z": str(os.environ.get("LIBNASTY_7ZIP") or shutil.which("7z.exe") or (_PF / "7-Zip" / "7z.exe")),
 }
 
 PROBE = {
@@ -46,7 +61,7 @@ def main():
     for name, path in LOCAL.items():
         p = Path(path)
         if not p.exists() and name == "7z":
-            p = Path(r"C:\Program Files\NanaZip\NanaZip.Console.exe")
+            p = _PF / "NanaZip" / "NanaZip.Console.exe"
         if not p.exists():
             tools[name] = {"path": path, "status": "missing"}
             continue

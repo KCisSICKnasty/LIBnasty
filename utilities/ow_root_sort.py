@@ -1,8 +1,15 @@
 import os, sys, shutil, hashlib, csv, datetime
-O = r"D:\SICKnasty Suite\overwrite\Root"
-TOOLS = r"D:\SICKnasty Suite\mods\Game Root Tools (Wrye Bash, CK Tools, Papyrus Compiler)\Root"
-BK = r"F:\Claude\backup\Game Root Cleanup 2026-12-01\overwrite-root-leftovers"
-LOG = r"D:\Claude\_cleanup-log.csv"
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_MO2 = str(get_path("mo2_root", "."))
+O = os.path.join(_MO2, "overwrite", "Root")
+TOOLS = os.path.join(_MO2, "mods", "Game Root Tools (Wrye Bash, CK Tools, Papyrus Compiler)", "Root")
+BK = os.path.join(str(get_path("backup_root", ".")), "Game Root Cleanup 2026-12-01", "overwrite-root-leftovers")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 TO_MOD = {"creationkit.exe", "flowchartx32.dll", "creationkitprefs.ini", "imgui.ini"}
 
 

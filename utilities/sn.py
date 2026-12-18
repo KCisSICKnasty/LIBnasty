@@ -9,11 +9,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-WS = Path(r"D:\Claude")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+WS = get_path("workspace_root", ".")
 TOOLS = WS / "_Tools"
 BIN = TOOLS / "bin"
 OUT = TOOLS / "out"
-GAME = Path(r"D:\SteamLibrary\steamapps\common\Fallout 4")
+GAME = get_path("fo4_root", ".")
 SRC = GAME / "Data" / "Scripts" / "Source"
 FLAGS = SRC / "Base" / "Institute_Papyrus_Flags.flg"
 SKIP = re.compile(r"[\\/](\.git|backup\w*|superseded\w*|_xedit\w*|native|node_modules|venv|\.venv)[\\/]", re.I)
@@ -65,7 +70,7 @@ def compile_papyrus(a):
     dirs = sorted({str(p.parent) for p in pscs})
     fails = 0
     for d in dirs:
-        imports = ";".join([d] + [x for x in dirs if x != d] + cfg.get("ScriptImports", []) + [r"D:\Claude\doomsdayer\build-smo-2026-11-16\f4sefull", str(SRC / "User"), str(SRC / "Base"), str(SRC)])
+        imports = ";".join([d] + [x for x in dirs if x != d] + cfg.get("ScriptImports", []) + [str(WS / "doomsdayer" / "build-smo-2026-11-16" / "f4sefull"), str(SRC / "User"), str(SRC / "Base"), str(SRC)])
         r = run([shim("papyruscompiler"), ".", "-all", f"-f={FLAGS}", f"-i={imports}", f"-o={dest}"], capture_output=True, text=True, cwd=d)
         tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
         print("\n".join(tail))
@@ -222,7 +227,7 @@ def build_f4se(a):
 
 def build_previs(a):
     root, cfg = project(a.mod)
-    print(f"build-previs {root.name}: precombines/previs need the Creation Kit (PJM 69978 GeneratePrevisbines.bat in F:\\Claude\\Tools). That runs the CK GUI and is an attended step; it is not run headless here.")
+    print(f"build-previs {root.name}: precombines/previs need the Creation Kit (PJM 69978 GeneratePrevisbines.bat in {get_path('tools_root', '.')}). That runs the CK GUI and is an attended step; it is not run headless here.")
     return 3
 
 

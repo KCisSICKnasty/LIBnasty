@@ -1,6 +1,11 @@
 import subprocess, os, json, urllib.request, sys
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 REPOS = sys.argv[1:]
-DST = r"F:\Claude\Sources\GitHub"
+DST = str(get_path("sources_root", ".") / "GitHub")
 os.makedirs(DST, exist_ok=True)
 out = []
 for full in REPOS:

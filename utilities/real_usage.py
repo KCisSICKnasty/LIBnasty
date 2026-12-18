@@ -1,6 +1,6 @@
 import os, sys, collections
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else r"D:\Claude"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
 DEPTH = int(sys.argv[2]) if len(sys.argv) > 2 else 2
 real = collections.Counter()
 latest = {}

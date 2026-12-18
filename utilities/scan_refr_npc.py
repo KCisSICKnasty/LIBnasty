@@ -1,8 +1,13 @@
 import os, sys, struct
-sys.path.insert(0, r"D:/Claude/MERGEnasty/src")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
 from mergenasty.esp.binary import load_plugin
 
-ROOT = r"D:/SICKnasty Suite/mods"
+ROOT = str(get_path("mo2_root", ".") / "mods")
 hits = {}
 scanned = 0
 for d in os.listdir(ROOT):

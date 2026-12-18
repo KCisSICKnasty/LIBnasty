@@ -1,6 +1,14 @@
 import sys, os, subprocess, shutil, hashlib, zipfile, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-SZ = r'C:\Program Files\7-Zip\7z.exe'
+SZ = os.environ.get('LIBNASTY_7ZIP') or shutil.which('7z.exe') or next((p for p in [os.path.join(os.environ.get(k, ''), '7-Zip', '7z.exe') for k in ('ProgramFiles', 'ProgramFiles(x86)') if os.environ.get(k)] if os.path.isfile(p)), '')
+if not SZ:
+    sys.exit('Set LIBNASTY_7ZIP or install 7-Zip on PATH')
+CLEANUP_LOG = str(get_path('tools_root', '.') / '_cleanup-log.csv')
 
 def sha(p):
     h = hashlib.sha256()
@@ -37,7 +45,7 @@ def replace(zip_path, stage_root, members, backup_dir, out_tmp):
     assert diff == sorted(members), diff
     shutil.move(out_tmp, zip_path)
     new = sha(zip_path)
-    with open(r'D:\Claude\_cleanup-log.csv', 'a', newline='', encoding='utf-8') as f:
+    with open(CLEANUP_LOG, 'a', newline='', encoding='utf-8') as f:
         csv.writer(f).writerow([datetime.datetime.now().isoformat(timespec='seconds'), 'copy+verify', zip_path, bk, old, 'superseded by %s' % new[:8]])
     return old, new
 

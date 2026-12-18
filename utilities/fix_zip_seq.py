@@ -3,7 +3,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from release_audit import parse_plugin, sub_iter
 import ba2_seq_patch as P
 
-SZ = r'C:\Program Files\7-Zip\7z.exe'
+SZ = os.environ.get('LIBNASTY_7ZIP') or shutil.which('7z.exe') or next((p for p in [os.path.join(os.environ.get(k, ''), '7-Zip', '7z.exe') for k in ('ProgramFiles', 'ProgramFiles(x86)') if os.environ.get(k)] if os.path.isfile(p)), '')
+if not SZ:
+    sys.exit('Set LIBNASTY_7ZIP or install 7-Zip on PATH')
 
 
 def plugins_sge(z):

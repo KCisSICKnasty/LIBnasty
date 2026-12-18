@@ -1,16 +1,30 @@
 import os, sys, csv, time, datetime, stat, json
-sys.path.insert(0, r"D:\Claude\tools")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_WORK = str(get_path("workspace_root", "."))
+_TOOLS = str(get_path("tools_root", "."))
+_SOURCES = str(get_path("sources_root", "."))
+_RES_LIB = str(get_path("resource_library", "."))
+_SCRIPT_LIB = str(get_path("script_library", "."))
+_F_ROOT = os.path.dirname(_SCRIPT_LIB) if _SCRIPT_LIB != "." else "."
+_OUT_ROOT = str(get_path("outputs_root", "."))
+_BACKUP_ROOT = str(get_path("backup_root", "."))
+sys.path.insert(0, _TOOLS)
 from describe import USE
 import re
 
-OUT = r"D:\Claude\Working Notes\Inventory"
-ROOTS = [r"D:\Claude", r"F:\Claude"]
-DEPTH = {r"D:\Claude": 3, r"F:\Claude": 2}
-ITEM_LEVEL = [r"F:\Claude\Sources", r"F:\Claude\Resource Library", r"F:\Claude\Script Library"]
-NO_DESCEND = [r"D:\Claude\previs81\game", r"D:\Claude\.git", r"D:\Claude\_lightbox\Data"]
-ACTIVE = [r"D:\Claude\previs81", r"D:\Claude\wpcli\build\release-2.0.2", r"D:\Claude\wpcli\build\half-precision-2026-11-21",
-          r"D:\Claude\wpcli\build\prp-ctd-2026-11-20", r"D:\Claude\radhorses\build\chariot-2026-11-20",
-          r"D:\Claude\Claude outputs", r"F:\Claude\backup\Local Test Environments", r"D:\Claude\wpcli\build\corefix-2026-11-21", r"D:\Claude\necessity\build\mmf-2026-11-21", r"D:\Claude\Claude outputs\Necessity 2.0.5", r"D:\Claude\_tmp_nec", r"F:\Claude\Sources\Model and Material Fixes 111478 1.0_cc-by-nc-sa", r"F:\Claude\Sources\Imported Donor Mods\Loading Screen Ripper Fix 111629 1.00"]
+OUT = os.path.join(_WORK, "Working Notes", "Inventory")
+ROOTS = [_WORK, _F_ROOT]
+DEPTH = {_WORK: 3, _F_ROOT: 2}
+ITEM_LEVEL = [_SOURCES, _RES_LIB, _SCRIPT_LIB]
+NO_DESCEND = [os.path.join(_WORK, "previs81", "game"), os.path.join(_WORK, ".git"), os.path.join(_WORK, "_lightbox", "Data")]
+ACTIVE = [os.path.join(_WORK, "previs81"), os.path.join(_WORK, "wpcli", "build", "release-2.0.2"), os.path.join(_WORK, "wpcli", "build", "half-precision-2026-11-21"),
+          os.path.join(_WORK, "wpcli", "build", "prp-ctd-2026-11-20"), os.path.join(_WORK, "radhorses", "build", "chariot-2026-11-20"),
+          _OUT_ROOT, os.path.join(_BACKUP_ROOT, "Local Test Environments"), os.path.join(_WORK, "wpcli", "build", "corefix-2026-11-21"), os.path.join(_WORK, "necessity", "build", "mmf-2026-11-21"), os.path.join(_OUT_ROOT, "Necessity 2.0.5"), os.path.join(_WORK, "_tmp_nec"), os.path.join(_SOURCES, "Model and Material Fixes 111478 1.0_cc-by-nc-sa"), os.path.join(_SOURCES, "Imported Donor Mods", "Loading Screen Ripper Fix 111629 1.00")]
 
 def low(p): return os.path.normcase(os.path.normpath(p))
 NO_D = {low(p) for p in NO_DESCEND}
@@ -99,15 +113,15 @@ LOGGED = set()
 NOTES = {}
 def load_libs():
     try:
-        for e in json.load(open(r"F:\Claude\Script Library\Agent Work Scripts\manifest.json", encoding="utf-8-sig")):
+        for e in json.load(open(os.path.join(_SCRIPT_LIB, "Agent Work Scripts", "manifest.json"), encoding="utf-8-sig")):
             LOGGED.add(low(os.path.dirname(e.get("source_path", "").replace("/", "\\"))))
     except Exception: pass
     try:
-        NOTES.update(json.load(open(r"F:\Claude\Resource Library\resource-notes.json", encoding="utf-8")))
+        NOTES.update(json.load(open(os.path.join(_RES_LIB, "resource-notes.json"), encoding="utf-8")))
     except Exception: pass
 
 def what_use(path, t, p, own):
-    rel = os.path.relpath(path, "F:\\Claude") if path.lower().startswith("f:") else ""
+    rel = os.path.relpath(path, _F_ROOT) if path.lower().startswith(low(_F_ROOT)) else ""
     if rel in NOTES:
         return NOTES[rel]["description"], NOTES[rel]["use_for"]
     name = os.path.basename(path).lower()
@@ -124,7 +138,7 @@ def what_use(path, t, p, own):
 
 def lib_flag(path):
     lp = low(path)
-    if lp.startswith(low(r"F:\Claude\Sources")) or lp.startswith(low(r"F:\Claude\Script Library")) or lp.startswith(low(r"F:\Claude\Resource Library")):
+    if lp.startswith(low(_SOURCES)) or lp.startswith(low(_SCRIPT_LIB)) or lp.startswith(low(_RES_LIB)):
         return "in library"
     return "scripts logged" if any(x == lp or x.startswith(lp + os.sep) for x in LOGGED) else ""
 
@@ -159,8 +173,8 @@ def main():
     with open(os.path.join(OUT, "INVENTORY.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rs[0].keys()), lineterminator="\r\n")
         w.writeheader(); w.writerows(rs)
-    lines = ["# D:\\Claude and F:\\Claude inventory", "",
-             "Generated " + time.strftime("%Y-%m-%d %H:%M") + " by D:\\Claude\\tools\\inventory.py. Re-run: py D:\\Claude\\tools\\inventory.py", "",
+    lines = [f"# {_WORK} and {_F_ROOT} inventory", "",
+             "Generated " + time.strftime("%Y-%m-%d %H:%M") + " by utilities/inventory.py. Re-run: py -3 utilities/inventory.py", "",
              "Depth: D to 3 levels, F to 2 levels, Sources/Resource Library/Script Library to item level. Active folders listed with sizes only.", ""]
     for drive in ("D", "F"):
         lines += ["## " + drive + ":\\Claude", ""]

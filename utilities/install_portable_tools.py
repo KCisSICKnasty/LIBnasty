@@ -7,7 +7,12 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-ROOT = Path(r"D:\Claude\_Tools")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+ROOT = get_path("workspace_root", ".") / "_Tools"
 BIN = ROOT / "bin"
 PKG = ROOT / "pkg"
 MANIFEST = ROOT / "manifests" / "installed-tools.json"

@@ -1,7 +1,13 @@
 import os, sys, shutil, hashlib, csv, datetime
-MO = r"D:\SICKnasty Suite"
-LOG = r"D:\Claude\_cleanup-log.csv"
-BK = r"F:\Claude\backup\Game Root Cleanup 2026-12-01"
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+MO = str(get_path("mo2_root", "."))
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+BK = os.path.join(str(get_path("backup_root", ".")), "Game Root Cleanup 2026-12-01")
 
 
 def sha(p):
@@ -55,7 +61,7 @@ def reshade():
 
 
 def f34installer():
-    src = r"F:\Claude\Fallout34_Installer_v0.9.148"
+    src = os.environ.get("LIBNASTY_F34_INSTALLER_SRC") or str(get_path("sources_root", ".") / "Fallout34_Installer_v0.9.148")
     mod = os.path.join(MO, "mods", "Fallout 34 Installer")
     root = os.path.join(mod, "Root")
     if os.path.exists(mod):

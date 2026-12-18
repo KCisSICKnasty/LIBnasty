@@ -5,8 +5,14 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 import duckdb
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 HIGH_RISK_FILE_REGEX = re.compile(
@@ -186,9 +192,9 @@ def scan_repository_diffs(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Scan upstream commits against KCisSICKnasty forks for merge conflicts and ABI/header drift.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--report", default=r"F:\Claude\Script Library\upstream_diff_audit.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
+    parser.add_argument("--report", default=str(get_path("script_library", ".") / "upstream_diff_audit.json"))
+    parser.add_argument("--cleanup-log", default=str(get_path("tools_root", ".") / "_cleanup-log.csv"))
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--fail-on-conflicts", action="store_true")
     args = parser.parse_args()

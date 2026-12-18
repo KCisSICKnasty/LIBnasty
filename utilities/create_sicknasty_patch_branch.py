@@ -4,8 +4,14 @@ import datetime
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 import duckdb
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 def run_cmd(cmd: list[str], cwd: Path) -> tuple[int, str, str]:
@@ -53,9 +59,9 @@ def ensure_patch_branch(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Create sicknasty-patches branch on all KCisSICKnasty forks.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
     parser.add_argument("--branch", default="sicknasty-patches")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--cleanup-log", default=str(get_path("tools_root", ".") / "_cleanup-log.csv"))
     parser.add_argument("--push-origin", action="store_true")
     args = parser.parse_args()
 

@@ -1,10 +1,15 @@
-import sys, hashlib
-sys.path.insert(0, "D:/Claude/MERGEnasty/src")
+import os, sys, hashlib
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
 from mergenasty.esp.binary import load_plugin
 from collections import Counter
 
-A = "F:/Claude/backup/SPECIAL Perk Rebalance/superseded 2026-12-02 1.17/S.P.E.C.I.A.L. 105682 1.16/S.P.E.C.I.A.L.esl"
-B = "F:/Claude/Sources/Imported Donor Mods/S.P.E.C.I.A.L. 105682 1.17/S.P.E.C.I.A.L.esl"
+A = str(get_path("backup_root", ".") / "SPECIAL Perk Rebalance" / "superseded 2026-12-02 1.17" / "S.P.E.C.I.A.L. 105682 1.16" / "S.P.E.C.I.A.L.esl")
+B = str(get_path("sources_root", ".") / "Imported Donor Mods" / "S.P.E.C.I.A.L. 105682 1.17" / "S.P.E.C.I.A.L.esl")
 
 def recs(path):
     p = load_plugin(open(path, "rb").read(), "S.P.E.C.I.A.L.esl")

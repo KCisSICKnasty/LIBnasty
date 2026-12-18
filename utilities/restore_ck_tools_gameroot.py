@@ -1,9 +1,14 @@
-import os, hashlib, shutil, csv, datetime
+import os, sys, hashlib, shutil, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-G = r"D:\SteamLibrary\steamapps\common\Fallout 4"
-M = r"D:\SICKnasty Suite\mods\Game Root Tools (Wrye Bash, CK Tools, Papyrus Compiler)\Root"
-B = r"F:\Claude\backup\Game Root Cleanup 2026-12-01\ck-restore-2026-12-01\mod-copies"
-LOG = r"D:\Claude\_cleanup-log.csv"
+G = str(get_path("fo4_root", "."))
+M = str(get_path("mo2_root", ".") / "mods" / "Game Root Tools (Wrye Bash, CK Tools, Papyrus Compiler)" / "Root")
+B = os.path.join(str(get_path("backup_root", ".")), "Game Root Cleanup 2026-12-01", "ck-restore-2026-12-01", "mod-copies")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 TOPS = ["Tools", "Papyrus Compiler"]
 
 

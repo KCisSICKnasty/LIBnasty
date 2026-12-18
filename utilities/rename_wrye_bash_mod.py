@@ -1,11 +1,16 @@
-import os, shutil, hashlib, csv, datetime
+import os, sys, shutil, hashlib, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-I = r"D:\SICKnasty Suite"
+I = str(get_path("mo2_root", "."))
 OLD = "Game Root Tools (Wrye Bash, CK Tools, Papyrus Compiler)"
 NEW = "Wrye Bash"
 ML = os.path.join(I, "profiles", "Default", "modlist.txt")
-BK = r"F:\Claude\backup\Game Root Cleanup 2026-12-01\profile"
-LOG = r"D:\Claude\_cleanup-log.csv"
+BK = os.path.join(str(get_path("backup_root", ".")), "Game Root Cleanup 2026-12-01", "profile")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 
 
 def sha(p):

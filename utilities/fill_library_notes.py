@@ -1,8 +1,13 @@
 import os, sys, json
-sys.path.insert(0, r"D:\Claude\tools")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, str(get_path("tools_root", ".")))
 from describe import describe, USE
 import re
-RL = r"F:\Claude\Resource Library"
+RL = str(get_path("resource_library", "."))
 cat = json.load(open(os.path.join(RL, "catalog.json"), encoding="utf-8-sig"))
 npath = os.path.join(RL, "resource-notes.json")
 notes = json.load(open(npath, encoding="utf-8")) if os.path.exists(npath) else {}
@@ -41,7 +46,7 @@ for e in man:
         e["use_for"] = u
         filled += 1
 json.dump(man, open(mp, "w", encoding="utf-8"), indent=1)
-sp = r"F:\Claude\Script Library\catalog.json"
+sp = str(get_path("script_library", ".") / "catalog.json")
 raw = open(sp, "rb").read(); crlf = b"\r\n" in raw
 sc = json.loads(raw.decode("utf-8-sig"))
 sf = 0

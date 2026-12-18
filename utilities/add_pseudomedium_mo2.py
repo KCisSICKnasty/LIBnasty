@@ -1,8 +1,13 @@
-import os, shutil, hashlib, csv, datetime
+import os, sys, shutil, hashlib, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-INI = r"D:\SICKnasty Suite\ModOrganizer.ini"
-BK = r"F:\Claude\backup\MO2 config"
-LOG = r"D:\Claude\_cleanup-log.csv"
+INI = str(get_path("mo2_root", ".") / "ModOrganizer.ini")
+BK = str(get_path("backup_root", ".") / "MO2 config")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 OLD = b"-FO4 -PseudoESL -IKnowWhatImDoing"
 NEW = b"-FO4 -PseudoESL -PseudoMedium -IKnowWhatImDoing"
 KEYS = (b"6\\arguments=", b"28\\arguments=")

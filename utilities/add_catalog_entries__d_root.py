@@ -1,6 +1,12 @@
-import json
+import json, sys
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+CATALOG_PATH = get_path('script_library', '.') / 'catalog.json'
 
-with open(r'F:\Claude\Script Library\catalog.json', 'r', encoding='utf-8') as f:
+with open(CATALOG_PATH, 'r', encoding='utf-8') as f:
     catalog = json.load(f)
 
 new_entries = [
@@ -281,7 +287,7 @@ new_entries = [
 
 catalog['entries'].extend(new_entries)
 
-with open(r'F:\Claude\Script Library\catalog.json', 'w', encoding='utf-8') as f:
+with open(CATALOG_PATH, 'w', encoding='utf-8') as f:
     json.dump(catalog, f, indent=4, ensure_ascii=False)
 
 print(f'Added {len(new_entries)} entries. Total entries: {len(catalog["entries"])}')

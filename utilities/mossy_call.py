@@ -1,9 +1,16 @@
 import json
+import os
+import shutil
 import subprocess
 import sys
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-SERVER = r"D:\Claude\Mossy Universal\resources\tools\mossy-mcp\server.mjs"
-NODE = r"D:\nodejs\node.exe"
+SERVER = os.environ.get("LIBNASTY_MOSSY_SERVER") or str(get_path("workspace_root", ".") / "Mossy Universal" / "resources" / "tools" / "mossy-mcp" / "server.mjs")
+NODE = os.environ.get("LIBNASTY_NODE") or shutil.which("node.exe") or "node"
 
 
 def session(calls, timeout=600):
