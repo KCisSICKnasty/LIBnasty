@@ -1,6 +1,13 @@
-import re, collections, sys
+import os, re, collections, sys
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-p = r"D:\xEdit 4.1.5q\FO4Edit_log.txt"
+_XEDIT_DIR = os.path.dirname(str(get_path("xedit_exe", "xFOEdit.exe")))
+p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(_XEDIT_DIR, "FO4Edit_log.txt")
+out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(str(get_path("workspace_root", ".")), "kc-xedit-fixes-2026-12-01", "full-check-2026-12-02.txt")
 with open(p, "rb") as f:
     t = f.read().decode("utf-8", "replace")
 lines = t.splitlines()
@@ -33,5 +40,6 @@ for f, n in sorted(per.items(), key=lambda x: -x[1]):
         out.append("        %4d x %s" % (c, k))
     for e in examples[f][:2]:
         out.append("          e.g. " + e)
-open(r"D:\Claude\kc-xedit-fixes-2026-12-01\full-check-2026-12-02.txt", "w", encoding="utf-8").write("\n".join(out))
+os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+open(out_path, "w", encoding="utf-8").write("\n".join(out))
 print("\n".join(out[:160]))

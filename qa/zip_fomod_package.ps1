@@ -1,5 +1,5 @@
 param([Parameter(Mandatory=$true)][string]$Pkg,[Parameter(Mandatory=$true)][string]$Zip)
-$sz = 'C:\Program Files\7-Zip\7z.exe'
+$sz = if ($env:LIBNASTY_7ZIP) { $env:LIBNASTY_7ZIP } elseif (Get-Command 7z.exe -ErrorAction SilentlyContinue) { (Get-Command 7z.exe).Source } elseif ($env:ProgramFiles -and (Test-Path (Join-Path $env:ProgramFiles '7-Zip\7z.exe'))) { Join-Path $env:ProgramFiles '7-Zip\7z.exe' } else { throw 'Set LIBNASTY_7ZIP or install 7-Zip on PATH' }
 if (Test-Path $Zip) { Remove-Item $Zip -Force }
 New-Item -ItemType Directory (Split-Path $Zip) -Force | Out-Null
 Push-Location $Pkg

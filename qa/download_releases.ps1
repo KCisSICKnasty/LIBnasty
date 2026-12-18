@@ -35,30 +35,31 @@ function Download-ReleaseAssets {
     }
 }
 
+$SourcesRoot = if ($env:LIBNASTY_SOURCES_ROOT) { $env:LIBNASTY_SOURCES_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Sources" }
 $repos = @(
-    @{Repo="MervinPraison/PraisonAI"; Dir="F:\Claude\Sources\MervinPraison-PraisonAI"},
-    @{Repo="Mintplex-Labs/anything-llm"; Dir="F:\Claude\Sources\Mintplex-Labs-anything-llm"},
-    @{Repo="lobehub/lobehub"; Dir="F:\Claude\Sources\lobehub-lobehub"},
-    @{Repo="diggerhq/opencomputer"; Dir="F:\Claude\Sources\diggerhq-opencomputer"},
-    @{Repo="HKUDS/CLI-Anything"; Dir="F:\Claude\Sources\HKUDS-CLI-Anything"},
-    @{Repo="VRSEN/agency-swarm"; Dir="F:\Claude\Sources\VRSEN-agency-swarm"},
-    @{Repo="affaan-m/ECC"; Dir="F:\Claude\Sources\affaan-m-ECC"},
-    @{Repo="safishamsi/graphify"; Dir="F:\Claude\Sources\safishamsi-graphify"},
-    @{Repo="morluto/rea"; Dir="F:\Claude\Sources\morluto-rea"},
-    @{Repo="strands-agents/harness-sdk"; Dir="F:\Claude\Sources\strands-agents-harness-sdk"},
-    @{Repo="pydantic/pydantic-ai"; Dir="F:\Claude\Sources\pydantic-pydantic-ai"},
-    @{Repo="huggingface/smolagents"; Dir="F:\Claude\Sources\huggingface-smolagents"},
-    @{Repo="run-llama/llama_index"; Dir="F:\Claude\Sources\run-llama-llama-index"},
-    @{Repo="deepset-ai/haystack"; Dir="F:\Claude\Sources\deepset-ai-haystack"},
-    @{Repo="crewAIInc/crewAI"; Dir="F:\Claude\Sources\crewAIInc-crewAI"},
-    @{Repo="camel-ai/camel"; Dir="F:\Claude\Sources\camel-ai-camel"},
-    @{Repo="agentscope-ai/agentscope"; Dir="F:\Claude\Sources\agentscope-ai-agentscope"},
-    @{Repo="FoundationAgents/MetaGPT"; Dir="F:\Claude\Sources\FoundationAgents-MetaGPT"},
-    @{Repo="langchain-ai/langgraph"; Dir="F:\Claude\Sources\langchain-ai-langgraph"},
-    @{Repo="bytedance/deer-flow"; Dir="F:\Claude\Sources\bytedance-deer-flow"},
-    @{Repo="miabi-io/miabi"; Dir="F:\Claude\Sources\miabi-io-miabi"},
-    @{Repo="openai/swarm"; Dir="F:\Claude\Sources\openai-swarm"},
-    @{Repo="microsoft/autogen"; Dir="F:\Claude\Sources\microsoft-autogen"}
+    @{Repo="MervinPraison/PraisonAI"; Dir=(Join-Path $SourcesRoot "MervinPraison-PraisonAI")},
+    @{Repo="Mintplex-Labs/anything-llm"; Dir=(Join-Path $SourcesRoot "Mintplex-Labs-anything-llm")},
+    @{Repo="lobehub/lobehub"; Dir=(Join-Path $SourcesRoot "lobehub-lobehub")},
+    @{Repo="diggerhq/opencomputer"; Dir=(Join-Path $SourcesRoot "diggerhq-opencomputer")},
+    @{Repo="HKUDS/CLI-Anything"; Dir=(Join-Path $SourcesRoot "HKUDS-CLI-Anything")},
+    @{Repo="VRSEN/agency-swarm"; Dir=(Join-Path $SourcesRoot "VRSEN-agency-swarm")},
+    @{Repo="affaan-m/ECC"; Dir=(Join-Path $SourcesRoot "affaan-m-ECC")},
+    @{Repo="safishamsi/graphify"; Dir=(Join-Path $SourcesRoot "safishamsi-graphify")},
+    @{Repo="morluto/rea"; Dir=(Join-Path $SourcesRoot "morluto-rea")},
+    @{Repo="strands-agents/harness-sdk"; Dir=(Join-Path $SourcesRoot "strands-agents-harness-sdk")},
+    @{Repo="pydantic/pydantic-ai"; Dir=(Join-Path $SourcesRoot "pydantic-pydantic-ai")},
+    @{Repo="huggingface/smolagents"; Dir=(Join-Path $SourcesRoot "huggingface-smolagents")},
+    @{Repo="run-llama/llama_index"; Dir=(Join-Path $SourcesRoot "run-llama-llama-index")},
+    @{Repo="deepset-ai/haystack"; Dir=(Join-Path $SourcesRoot "deepset-ai-haystack")},
+    @{Repo="crewAIInc/crewAI"; Dir=(Join-Path $SourcesRoot "crewAIInc-crewAI")},
+    @{Repo="camel-ai/camel"; Dir=(Join-Path $SourcesRoot "camel-ai-camel")},
+    @{Repo="agentscope-ai/agentscope"; Dir=(Join-Path $SourcesRoot "agentscope-ai-agentscope")},
+    @{Repo="FoundationAgents/MetaGPT"; Dir=(Join-Path $SourcesRoot "FoundationAgents-MetaGPT")},
+    @{Repo="langchain-ai/langgraph"; Dir=(Join-Path $SourcesRoot "langchain-ai-langgraph")},
+    @{Repo="bytedance/deer-flow"; Dir=(Join-Path $SourcesRoot "bytedance-deer-flow")},
+    @{Repo="miabi-io/miabi"; Dir=(Join-Path $SourcesRoot "miabi-io-miabi")},
+    @{Repo="openai/swarm"; Dir=(Join-Path $SourcesRoot "openai-swarm")},
+    @{Repo="microsoft/autogen"; Dir=(Join-Path $SourcesRoot "microsoft-autogen")}
 )
 
 foreach ($r in $repos) {

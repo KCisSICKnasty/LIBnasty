@@ -1,8 +1,8 @@
 param(
   [Parameter(Mandatory=$true)][string]$Plugin,
   [Parameter(Mandatory=$true)][string]$PluginsFile,
-  [string]$DataPath = 'D:\Claude\_xedit_data\Data',
-  [string]$XEdit = 'D:\xEdit 4.1.5q',
+  [string]$DataPath = $(if ($env:LIBNASTY_XEDIT_DATA_DIR) { $env:LIBNASTY_XEDIT_DATA_DIR } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) '_xedit_data\Data' }),
+  [string]$XEdit = $(if ($env:LIBNASTY_XEDIT_EXE) { Split-Path -Parent $env:LIBNASTY_XEDIT_EXE } else { '.' }),
   [int]$TimeoutSec = 1800,
   [string]$LogPath
 )

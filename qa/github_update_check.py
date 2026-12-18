@@ -1,7 +1,14 @@
-import re, os, subprocess, json, datetime, glob
+import re, os, sys, subprocess, json, datetime, glob
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-LINKS = r"D:\Claude\Working Notes\Resource Catalog\LINKS.md"
-OUT = r"D:\Claude\Working Notes\github-update-check-%s.json" % datetime.date.today().isoformat()
+_WORK = str(get_path("workspace_root", "."))
+_SOURCES = str(get_path("sources_root", "."))
+LINKS = os.path.join(_WORK, "Working Notes", "Resource Catalog", "LINKS.md")
+OUT = os.path.join(_WORK, "Working Notes", "github-update-check-%s.json" % datetime.date.today().isoformat())
 EXTRA = ["evgeniy-kryazhev/F4Forge", "DCCStudios/F4-OpenAnimationReplacer", "80x08/GrabYeet-F4",
          "80x08/DynamicRagdollSystem-F4", "CobaltMods/Fallout34_Installer", "EnclaveShrew/HaBCR",
          "fallchildren/FO4NativeOverlays", "kcissicknasty/sicknasty-fo4"]
@@ -11,13 +18,13 @@ repos = {}
 for line in open(LINKS, encoding="utf-8"):
     for m in re.finditer(r"github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", line):
         name = (m.group(1) + "/" + re.sub(r"\.git$", "", m.group(2))).rstrip(".")
-        if "F:\\Claude\\Sources" not in line and "Local:" not in line:
+        if _SOURCES not in line and "Local:" not in line:
             continue
         rec = repos.setdefault(name.lower(), {"name": name, "known": set(), "paths": set()})
         for h in HEX.findall(line[m.end():]):
             if not h.isdigit():
                 rec["known"].add(h)
-        for p in re.findall(r"F:\\Claude\\Sources\\[^;)\r\n]+", line):
+        for p in re.findall(re.escape(_SOURCES) + r"\\[^;)\r\n]+", line):
             rec["paths"].add(p.strip().rstrip("."))
 for e in EXTRA:
     repos.setdefault(e.lower(), {"name": e, "known": set(), "paths": set()})

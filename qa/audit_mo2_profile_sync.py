@@ -51,8 +51,9 @@ def verify_plugin_master_order(plugins_txt: Path, mo2_mods_dir: Path) -> list[di
             continue
         try:
             import subprocess
+            xedit_exe = os.environ.get("LIBNASTY_XEDIT_EXE", "xFOEdit.exe")
             result = subprocess.run(
-                ["F:\\xEdit 4.1.5q\\xFOEdit.exe", "-quickautoexit", "-masterlist", str(plugin_path)],
+                [xedit_exe, "-quickautoexit", "-masterlist", str(plugin_path)],
                 capture_output=True, text=True, timeout=30
             )
             if "ERROR" in result.stdout or "ERROR" in result.stderr:
@@ -69,13 +70,14 @@ def main() -> None:
         sys.path.insert(0, repo_root)
     from config.libnasty_paths import get_path
 
-    duckdb_default = get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")
-    script_lib = get_path("script_library", r"F:\Claude\Script Library")
-    tools_root = get_path("tools_root", r"F:\Claude\Tools")
-    mo2_root = get_path("mo2_root", r"D:\Fallout 4 Instance")
+    duckdb_default = get_path("duckdb_path", "suite-index.duckdb")
+    script_lib = get_path("script_library", ".")
+    tools_root = get_path("tools_root", ".")
+    mo2_root = get_path("mo2_root", ".")
+    outputs_root = get_path("outputs_root", ".")
 
     parser = argparse.ArgumentParser(description="Audit MO2 profile sync against deploy manifest")
-    parser.add_argument("--deploy-manifest", default=r"F:\Claude\Staging\MO2_Suite_Release\mo2_deploy_manifest.json")
+    parser.add_argument("--deploy-manifest", default=str(outputs_root / "Staging" / "MO2_Suite_Release" / "mo2_deploy_manifest.json"))
     parser.add_argument("--mo2-mods-dir", default=r"")
     parser.add_argument("--mo2-profile-dir", default=r"")
     parser.add_argument("--db", default=str(duckdb_default))

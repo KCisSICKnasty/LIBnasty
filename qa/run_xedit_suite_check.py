@@ -71,7 +71,7 @@ def discover_archetype_plugins() -> list[Path]:
         "the machinist", "the maverick", "the monster", "the prospector",
         "the psyker", "the unstoppable", "the zealot"
     ]
-    base = get_path("outputs_root", r"F:\Claude\Claude outputs")
+    base = get_path("outputs_root", ".")
     found = []
     for name in archetype_names:
         plugin_dir = base / name / "Data"
@@ -98,7 +98,7 @@ def discover_all_active_suite_plugins() -> list[Path]:
         "Reappliances",
         "FYI"
     ]
-    base = get_path("outputs_root", r"F:\Claude\Claude outputs")
+    base = get_path("outputs_root", ".")
     for name in active_names:
         plugin_dir = base / name / "Data"
         if plugin_dir.is_dir():
@@ -137,13 +137,12 @@ def clear_logs(log_paths: list[Path]) -> None:
 
 
 def find_game_data_dir() -> Path:
-    fo4_data = get_path("fo4_root", r"D:\SteamLibrary\steamapps\common\Fallout 4") / "Data"
-    candidates = [
-        fo4_data,
-        Path(r"D:\Fallout 4 Instance\Data"),
-        Path(r"D:\SteamLibrary\steamapps\common\Fallout 4\Data"),
-        Path(r"C:\Program Files (x86)\Steam\steamapps\common\Fallout 4\Data"),
-    ]
+    fo4_data = get_path("fo4_root", ".") / "Data"
+    candidates = [fo4_data, get_path("mo2_root", ".") / "Data"]
+    for env_key in ("ProgramFiles(x86)", "ProgramFiles"):
+        pf = os.environ.get(env_key, "")
+        if pf:
+            candidates.append(Path(pf) / "Steam" / "steamapps" / "common" / "Fallout 4" / "Data")
     for c in candidates:
         if c.is_dir() and (c / "Fallout4.esm").is_file():
             return c
@@ -383,15 +382,15 @@ def record_xedit_checks(db_path: Path, rows: list[dict]) -> None:
 
 
 def main() -> None:
-    tools_root = get_path("tools_root", r"D:\Claude")
-    script_lib = get_path("script_library", r"F:\Claude\Script Library")
-    default_xedit = get_path("xedit_exe", r"D:\xEdit 4.1.5q\xFOEdit.exe")
+    tools_root = get_path("tools_root", ".")
+    script_lib = get_path("script_library", ".")
+    default_xedit = get_path("xedit_exe", "xFOEdit.exe")
     parser = argparse.ArgumentParser(description="Headless xEdit suite validation using KC Check Plugins.pas")
     parser.add_argument("--plugin-dirs", nargs="+", default=[str(tools_root), str(script_lib.parent / "Staging" / "MO2_Suite_Release")])
     parser.add_argument("--xedit-exe", default=str(default_xedit))
     parser.add_argument("--script-name", default="KC Check Plugins.pas")
     parser.add_argument("--targets-file", default=str(default_xedit.parent / "KC_Check_Targets.txt"))
-    parser.add_argument("--db", default=str(get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")))
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
     parser.add_argument("--cleanup-log", default=str(script_lib.parent / "Tools" / "_cleanup-log.csv"))
     parser.add_argument("--out-json", default=str(script_lib / "xedit_suite_check_report.json"))
     parser.add_argument("--fail-on-errors", action="store_true")
@@ -423,7 +422,7 @@ def main() -> None:
     plugin_names = [p.name for p in plugins]
     write_targets_file(targets_file, plugin_names)
 
-    f_claude_root = get_path("script_library", r"F:\Claude\Script Library").parent
+    f_claude_root = get_path("script_library", ".").parent
     sandbox_root = f_claude_root / "Staging" / "xEdit_Sandbox"
     ini_path, plugins_txt, logs_dir = build_xedit_sandbox(sandbox_root, plugins)
 

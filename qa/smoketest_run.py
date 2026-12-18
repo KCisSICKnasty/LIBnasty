@@ -1,9 +1,15 @@
 import json, os, sys, time
 from pathlib import Path
 
-sys.path.insert(0, r"D:\Claude\headlessharness\HeadlessHarness-0.3.0\runner")
-MAN = Path(r"D:\Claude\_Tools\smoketest\smoketest-manifest.json")
-REPORT = Path(r"D:\Claude\SMOKETEST_REPORT.md")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_WORK = get_path("workspace_root", ".")
+sys.path.insert(0, os.environ.get("LIBNASTY_HEADLESS_HARNESS_RUNNER") or str(_WORK / "headlessharness" / "HeadlessHarness-0.3.0" / "runner"))
+MAN = _WORK / "_Tools" / "smoketest" / "smoketest-manifest.json"
+REPORT = _WORK / "SMOKETEST_REPORT.md"
 
 
 def main():

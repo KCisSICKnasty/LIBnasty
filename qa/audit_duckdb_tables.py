@@ -89,9 +89,9 @@ def main() -> None:
         sys.path.insert(0, repo_root)
     from config.libnasty_paths import get_path
 
-    duckdb_default = get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")
-    script_lib = get_path("script_library", r"F:\Claude\Script Library")
-    tools_root = get_path("tools_root", r"F:\Claude\Tools")
+    duckdb_default = get_path("duckdb_path", "suite-index.duckdb")
+    script_lib = get_path("script_library", ".")
+    tools_root = get_path("tools_root", ".")
 
     parser = argparse.ArgumentParser(description="Audit DuckDB tables, row counts, and latest timestamps.")
     parser.add_argument("--db", default=str(duckdb_default))

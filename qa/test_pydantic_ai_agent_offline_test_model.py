@@ -17,7 +17,12 @@ from pydantic_ai import Agent
 from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
-CLAUDE_ROOT = Path(r"D:\Claude")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from config.libnasty_paths import get_path
+
+CLAUDE_ROOT = get_path("workspace_root", ".")
 if str(CLAUDE_ROOT) not in sys.path:
     sys.path.insert(0, str(CLAUDE_ROOT))
 

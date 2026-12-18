@@ -126,11 +126,11 @@ def upsert_audits(con: duckdb.DuckDBPyConnection, results: list[dict], utc_now: 
 
 
 def main() -> None:
-    tools_root = get_path("tools_root", r"D:\Claude")
-    script_lib = get_path("script_library", r"F:\Claude\Script Library")
+    tools_root = get_path("tools_root", ".")
+    script_lib = get_path("script_library", ".")
     parser = argparse.ArgumentParser(description="Verify all manifest files across workspace roots.")
-    parser.add_argument("--roots", nargs="+", default=[str(tools_root), r"E:\Claude", str(script_lib.parent)])
-    parser.add_argument("--db", default=str(get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")))
+    parser.add_argument("--roots", nargs="+", default=[str(tools_root), str(script_lib.parent)])
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
     parser.add_argument("--out-json", default=str(script_lib / "workspace_manifest_integrity.json"))
     parser.add_argument("--cleanup-log", default=str(script_lib.parent / "Tools" / "_cleanup-log.csv"))
     parser.add_argument("--fail-on-tamper", action="store_true")

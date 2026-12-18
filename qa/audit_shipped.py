@@ -1,14 +1,21 @@
 import json
+import os
 import re
 import struct
 import sys
 import zipfile
+from pathlib import Path
 
-sys.path.insert(0, 'D:/Claude/MERGEnasty/src')
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+sys.path.insert(0, os.environ.get('LIBNASTY_MERGENASTY_SRC') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'MERGEnasty', 'src')))
 from mergenasty.esp.binary import load_plugin
 from mergenasty.ba2.archive import read_archive
 
-GAME_DATA = 'D:/SteamLibrary/steamapps/common/Fallout 4/Data'
+GAME_DATA = str(get_path('fo4_root', '.') / 'Data')
 VANILLA_BA2S = [
     'Fallout4 - Startup.ba2', 'Fallout4 - Interface.ba2', 'Fallout4 - Animations.ba2',
     'Fallout4 - Misc.ba2',
@@ -188,23 +195,25 @@ def audit(zip_path, plugin_names, main_ba2_name, textures_ba2_names, extra_ba2s=
 
 if __name__ == '__main__':
     mode = sys.argv[1]
+    out_root = str(get_path('outputs_root', '.'))
+    work_root = str(get_path('workspace_root', '.'))
     if mode == 'rh':
         audit(
-            r'F:/Claude/Claude outputs/Radhorses/Radhorses.zip',
+            os.path.join(out_root, 'Radhorses', 'Radhorses.zip'),
             ['Core/radhorses.esp', 'Core/LollipopWeapon.esl', 'Patches/Fallout 34/radhorses - fallout 34.esp'],
             'Core/radhorses - Main.ba2',
             ['Core/radhorses - Textures.ba2'],
             ['Core/LollipopWeapon - Main.BA2', 'Core/LollipopWeapon - Textures.BA2'],
-            r'D:/Claude/radhorses/explode-2026-12-10/audit-rh.json',
+            os.path.join(work_root, 'radhorses', 'explode-2026-12-10', 'audit-rh.json'),
         )
     elif mode == 'bb':
         audit(
-            r'F:/Claude/Claude outputs/Bad Blood 1.0.0/Bad Blood.zip',
+            os.path.join(out_root, 'Bad Blood 1.0.0', 'Bad Blood.zip'),
             ['plugin/full/badblood.esp', 'patches/america rising 2/badblood - america rising 2.esp',
              'patches/fallout 34/badblood - fallout 34.esp', 'patches/point lookout/badblood - point lookout.esp'],
             'badblood - Main.ba2',
             ['badblood - Textures.ba2'],
             ['patches/point lookout/badblood - point lookout - Main.ba2',
              'patches/point lookout/badblood - point lookout - Textures.ba2'],
-            r'D:/Claude/BadBlood/build/urg-2026-12-10/audit-bb.json',
+            os.path.join(work_root, 'BadBlood', 'build', 'urg-2026-12-10', 'audit-bb.json'),
         )

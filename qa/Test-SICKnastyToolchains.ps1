@@ -1,10 +1,12 @@
 param(
-    [string]$DuckDbPath = "D:\Claude\suite-index.duckdb",
-    [string]$ReportPath = "F:\Claude\Script Library\toolchain_verification_report.json",
-    [string]$ScriptLibDir = "F:\Claude\Script Library",
-    [string]$ToolsDir = "F:\Claude\Tools",
-    [string]$WorkspaceRoot = "D:\Claude"
+    [string]$WorkspaceRoot = $(if ($env:LIBNASTY_WORKSPACE_ROOT) { $env:LIBNASTY_WORKSPACE_ROOT } else { Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }),
+    [string]$ScriptLibDir = $(if ($env:LIBNASTY_SCRIPT_LIB) { $env:LIBNASTY_SCRIPT_LIB } else { Split-Path -Parent $PSScriptRoot }),
+    [string]$ToolsDir = $(if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Tools" }),
+    [string]$DuckDbPath = "",
+    [string]$ReportPath = ""
 )
+if (-not $DuckDbPath) { $DuckDbPath = if ($env:LIBNASTY_DUCKDB_PATH) { $env:LIBNASTY_DUCKDB_PATH } else { Join-Path $WorkspaceRoot "suite-index.duckdb" } }
+if (-not $ReportPath) { $ReportPath = Join-Path $ScriptLibDir "toolchain_verification_report.json" }
 
 $ErrorActionPreference = "Stop"
 
@@ -116,10 +118,11 @@ if (-not (Test-Path -LiteralPath $XmakeExe)) {
 
 Write-Output "[3/4] Python & Agent Config Check"
 $PythonPathTest = & py -3 -c "import sys; print('\\n'.join(sys.path))" 2>&1
-if ($LASTEXITCODE -eq 0 -and $PythonPathTest -match "F:\\\\Claude\\\\Script Library") {
-    $VerificationResults.Add([PSCustomObject]@{ check = "python_script_lib_path"; pass = $true; detail = "F:\\Claude\\Script Library in sys.path" })
+$EscapedLib = [regex]::Escape($ScriptLibDir)
+if ($LASTEXITCODE -eq 0 -and $PythonPathTest -match $EscapedLib) {
+    $VerificationResults.Add([PSCustomObject]@{ check = "python_script_lib_path"; pass = $true; detail = "$ScriptLibDir in sys.path" })
 } else {
-    $VerificationResults.Add([PSCustomObject]@{ check = "python_script_lib_path"; pass = $false; detail = "F:\\Claude\\Script Library not in sys.path" })
+    $VerificationResults.Add([PSCustomObject]@{ check = "python_script_lib_path"; pass = $false; detail = "$ScriptLibDir not in sys.path" })
     $OverallPass = $false
 }
 

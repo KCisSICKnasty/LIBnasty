@@ -1,11 +1,19 @@
 import sys, os, glob, shutil, subprocess, json
-sys.path.insert(0, r"D:\Claude\MERGEnasty\src")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
 from mergenasty.esp.binary import load_plugin
 
-X = r"D:\Claude\f34-retool\xdata\Data"
-MODS = r"D:\SICKnasty Suite\mods"
-GAME = r"D:\SteamLibrary\steamapps\common\Fallout 4\Data"
-PS = r"F:\Claude\Script Library\Agent Work Scripts\Project Working Assets Tools\xedit-check.ps1"
+_WORK = str(get_path("workspace_root", "."))
+_XDATA = os.environ.get("LIBNASTY_XEDIT_DATA") or os.path.join(_WORK, "f34-retool", "xdata")
+X = os.path.join(_XDATA, "Data")
+MODS = str(get_path("mo2_root", ".") / "mods")
+GAME = str(get_path("fo4_root", ".") / "Data")
+PS = os.environ.get("LIBNASTY_XEDIT_CHECK_PS1") or os.path.join(_REPO_ROOT, "Agent Work Scripts", "Project Working Assets Tools", "xedit-check.ps1")
+_XEDIT_DIR = os.path.dirname(str(get_path("xedit_exe", "xFOEdit.exe")))
 tag = sys.argv[1]
 files = sys.argv[2:]
 extra = {}
@@ -15,7 +23,7 @@ for f in files:
             extra[os.path.basename(p).lower()] = p
 files = [f for f in files if not f.startswith("@")]
 targets = [os.path.basename(f) for f in files]
-bk = os.path.join(r"D:\Claude\f34-retool\xdata", "bak-xcheck-" + tag)
+bk = os.path.join(_XDATA, "bak-xcheck-" + tag)
 os.makedirs(bk, exist_ok=True)
 have = {f.lower(): f for f in os.listdir(X)}
 placed, order, seen = [], [], set()
@@ -43,7 +51,8 @@ def locate(m):
     g = os.path.join(GAME, m)
     if os.path.exists(g):
         return g
-    extra2 = {"armorkeywords.esm": r"F:\Claude\Sources\AWKCR\Armor and Weapon Keywords Community Resource 9.2.1-6091-v9-2-1-1772676552\Armor and Weapon Keywords Community Resource v9.2.1\ArmorKeywords.esm"}
+    awkcr = os.environ.get("LIBNASTY_AWKCR_ESM", "")
+    extra2 = {"armorkeywords.esm": awkcr} if awkcr else {}
     return extra2.get(m.lower())
 
 
@@ -70,10 +79,10 @@ for f in files:
 for f in files:
     place(f, os.path.basename(f))
     seen.add(os.path.basename(f).lower())
-pl = os.path.join(r"D:\Claude\f34-retool\xdata", "plugins-%s.txt" % tag)
+pl = os.path.join(_XDATA, "plugins-%s.txt" % tag)
 open(pl, "w").write("\n".join("*" + n for n in order + targets) + "\n")
 r = subprocess.run(["powershell", "-NoProfile", "-Command", "& '%s' -PluginsFile '%s' -DataPath '%s' -Targets %s" % (PS, pl, X, ",".join("'%s'" % t.replace("'", "''") for t in (targets if len(targets) > 1 else targets + [order[-1]])))], capture_output=True, text=True, timeout=3600)
-log = open(r"D:\xEdit 4.1.5q\KC_Check_Plugins.txt", encoding="utf-8", errors="replace").read()
+log = open(os.path.join(_XEDIT_DIR, "KC_Check_Plugins.txt"), encoding="utf-8", errors="replace").read()
 for n in os.listdir(bk):
     shutil.copy2(os.path.join(bk, n), os.path.join(X, n))
 for n in placed:

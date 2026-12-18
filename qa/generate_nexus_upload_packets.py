@@ -8,8 +8,13 @@ import sys
 from pathlib import Path
 from datetime import datetime
 
-MANIFEST_FILE = Path(r"F:\Claude\Staging\MO2_Dist_Archives\Nexus_Upload_Packets\upload_manifest.json")
-OUTPUT_DIR = Path(r"F:\Claude\Staging\MO2_Dist_Archives\Nexus_Upload_Packets")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+OUTPUT_DIR = get_path("outputs_root", ".") / "Staging" / "MO2_Dist_Archives" / "Nexus_Upload_Packets"
+MANIFEST_FILE = OUTPUT_DIR / "upload_manifest.json"
 
 BBCODE_TEMPLATE = """[size=14][b]{mod_name}[/b][/size]
 

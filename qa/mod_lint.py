@@ -1,13 +1,19 @@
 import sys, os, re, struct, zipfile, subprocess, json, collections, shutil, hashlib
-sys.path.insert(0, r"D:\Claude\MERGEnasty\src")
-sys.path.insert(0, r"D:\Claude\tools")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
+sys.path.insert(0, str(get_path("tools_root", ".")))
 from mergenasty.esp.binary import load_plugin, Record
 from mergenasty.ba2.archive import read_archive
 import release_audit as RA
 
-CH = r"F:\Claude\Sources\Champollion.v1.3.2\Champollion.exe"
-DATA = r"D:\Claude\f34-retool\xdata\Data"
-GAME_DATA = r"D:\SteamLibrary\steamapps\common\Fallout 4\Data"
+_WORK = str(get_path("workspace_root", "."))
+CH = os.environ.get("LIBNASTY_CHAMPOLLION") or shutil.which("Champollion.exe") or "Champollion.exe"
+DATA = os.environ.get("LIBNASTY_XEDIT_DATA_DIR") or os.path.join(_WORK, "f34-retool", "xdata", "Data")
+GAME_DATA = str(get_path("fo4_root", ".") / "Data")
 _idx = None
 _master_cache = {}
 

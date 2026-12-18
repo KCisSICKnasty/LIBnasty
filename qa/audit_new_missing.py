@@ -1,6 +1,11 @@
 import sys, os, re, json, zipfile, glob, collections
-sys.path.insert(0, r"D:\Claude\MERGEnasty\src")
-sys.path.insert(0, r"D:\Claude\tools")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
+sys.path.insert(0, str(get_path("tools_root", ".")))
 from mergenasty.esp.binary import load_plugin
 import mod_lint as ML
 

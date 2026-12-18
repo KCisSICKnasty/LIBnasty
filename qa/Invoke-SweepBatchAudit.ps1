@@ -1,10 +1,14 @@
 [CmdletBinding()]
 param(
-  [string]$VenvPython = 'D:\Claude\.venv-audit\Scripts\python.exe',
-  [string]$AuditScript = 'D:\Claude\audit_paladin_fcomic_batch.py',
-  [string]$AuditLogPath = 'D:\Claude\audit_ledger.csv',
+  [string]$WorkspaceRoot = $(if ($env:LIBNASTY_WORKSPACE_ROOT) { $env:LIBNASTY_WORKSPACE_ROOT } else { Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }),
+  [string]$VenvPython = '',
+  [string]$AuditScript = '',
+  [string]$AuditLogPath = '',
   [switch]$Apply
 )
+if (-not $VenvPython) { $VenvPython = Join-Path $WorkspaceRoot '.venv-audit\Scripts\python.exe' }
+if (-not $AuditScript) { $AuditScript = Join-Path $WorkspaceRoot 'audit_paladin_fcomic_batch.py' }
+if (-not $AuditLogPath) { $AuditLogPath = Join-Path $WorkspaceRoot 'audit_ledger.csv' }
 
 $header = 'Time,Action,Path,KeptCopy,SHA256,Result'
 if (-not (Test-Path -LiteralPath $AuditLogPath)) {

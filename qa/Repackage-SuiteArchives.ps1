@@ -1,8 +1,8 @@
 #!/usr/bin/env pwsh
 param(
-    [string]$StagingRoot = "F:\Claude\Staging\MO2_Suite_Release",
-    [string]$OutputRoot = "F:\Claude\Staging\MO2_Dist_Archives",
-    [string]$SevenZipPath = "C:\Program Files\7-Zip\7z.exe"
+    [string]$StagingRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "Staging\MO2_Suite_Release" } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Staging\MO2_Suite_Release" }),
+    [string]$OutputRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "Staging\MO2_Dist_Archives" } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Staging\MO2_Dist_Archives" }),
+    [string]$SevenZipPath = $(if ($env:LIBNASTY_7ZIP) { $env:LIBNASTY_7ZIP } elseif (Get-Command 7z.exe -ErrorAction SilentlyContinue) { (Get-Command 7z.exe).Source } elseif ($env:ProgramFiles -and (Test-Path (Join-Path $env:ProgramFiles "7-Zip\7z.exe"))) { Join-Path $env:ProgramFiles "7-Zip\7z.exe" } else { "7z.exe" })
 )
 
 if (-not (Test-Path $SevenZipPath)) {

@@ -4,19 +4,24 @@ param (
     [switch] $DryRun = $true,
     [switch] $LaunchGame,
     [string] $MO2Profile = 'SICKnasty_Suite_Release',
-    [string] $MO2Exe = 'D:\MO2 Editor\ModOrganizer.exe',
-    [string] $F4SELoader = 'D:\Fallout 4 Instance\f4se_loader.exe',
-    [string] $GameDir = 'D:\Fallout 4 Instance',
-    [string] $SuiteIndexDb = 'D:\Claude\suite-index.duckdb',
-    [string] $ReportPath = 'F:\Claude\Staging\MO2_Suite_Release\mo2_smoke_test_report.json',
+    [string] $MO2Exe = $(if ($env:LIBNASTY_MO2_EXE) { $env:LIBNASTY_MO2_EXE } else { 'ModOrganizer.exe' }),
+    [string] $F4SELoader = $(if ($env:LIBNASTY_MO2_ROOT) { Join-Path $env:LIBNASTY_MO2_ROOT 'f4se_loader.exe' } else { 'f4se_loader.exe' }),
+    [string] $GameDir = $(if ($env:LIBNASTY_MO2_ROOT) { $env:LIBNASTY_MO2_ROOT } else { '.' }),
+    [string] $SuiteIndexDb = $(if ($env:LIBNASTY_DUCKDB_PATH) { $env:LIBNASTY_DUCKDB_PATH } else { 'suite-index.duckdb' }),
+    [string] $ReportPath = '',
     [int] $LaunchTimeoutSec = 120
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+$stagingRoot = if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT 'Staging\MO2_Suite_Release' } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'Staging\MO2_Suite_Release' }
+$suiteReadOnly = if ($env:LIBNASTY_MO2_ROOT) { $env:LIBNASTY_MO2_ROOT } else { '.' }
+$cleanupLogPath = if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT '_cleanup-log.csv' } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'Tools\_cleanup-log.csv' }
+if (-not $ReportPath) { $ReportPath = Join-Path $stagingRoot 'mo2_smoke_test_report.json' }
+
 function Write-Log { param([string] $Msg) "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss.fffZ') $Msg" | Write-Host }
-function Log-Cleanup { param([string] $Action, [string] $ItemId, [string] $Name, [string] $TargetPath, [string] $Package = 'MO2_SmokeTest') "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss.fffZ'),$Action,$ItemId,$Name,$TargetPath,$Package" | Out-File -FilePath 'F:\Claude\Tools\_cleanup-log.csv' -Encoding utf8 -Append }
+function Log-Cleanup { param([string] $Action, [string] $ItemId, [string] $Name, [string] $TargetPath, [string] $Package = 'MO2_SmokeTest') "$(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss.fffZ'),$Action,$ItemId,$Name,$TargetPath,$Package" | Out-File -FilePath $cleanupLogPath -Encoding utf8 -Append }
 function Compute-SHA256 { param([string] $Path) if (Test-Path $Path) { (Get-FileHash -Path $Path -Algorithm SHA256).Hash.ToLower() } else { $null } }
 
 $activePlugins = @(
@@ -89,8 +94,6 @@ $spidKidInis = @(
     'KID\TheFiend.ini'
 )
 
-$stagingRoot = 'F:\Claude\Staging\MO2_Suite_Release'
-$suiteReadOnly = 'D:\SICKnasty Suite'
 $results = @{
     timestamp = Get-Date -Format 'yyyy-MM-ddTHH:mm:ss.fffZ'
     mode = if ($LaunchGame) { 'LIVE_LAUNCH' } else { 'DRY_RUN' }
@@ -113,9 +116,9 @@ function Test-SuiteReadOnly {
     $rules = $acl.Access | Where-Object { $_.FileSystemRights -band [System.Security.AccessControl.FileSystemRights]::Write }
     if ($rules.Count -gt 0) {
         $results.suiteReadOnlyIntact = $false
-        Write-Log 'WARN: D:\SICKnasty Suite has write permissions - read-only guard violated'
+        Write-Log "WARN: $suiteReadOnly has write permissions - read-only guard violated"
     } else {
-        Write-Log 'OK: D:\SICKnasty Suite read-only guard intact'
+        Write-Log "OK: $suiteReadOnly read-only guard intact"
     }
 }
 

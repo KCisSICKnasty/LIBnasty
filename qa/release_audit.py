@@ -8,9 +8,9 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 from config.libnasty_paths import get_path
 
-INDEX = str(get_path('tools_root', r'D:\Claude\tools') / 'cache' / 'asset_index.json.gz')
-GAME = str(get_path('fo4_root', r'D:\SteamLibrary\steamapps\common\Fallout 4') / 'Data')
-MO2 = str(get_path('mo2_root', r'D:\SICKnasty Suite') / 'mods')
+INDEX = str(get_path('tools_root', '.') / 'cache' / 'asset_index.json.gz')
+GAME = str(get_path('fo4_root', '.') / 'Data')
+MO2 = str(get_path('mo2_root', '.') / 'mods')
 PATH_SUBS = {'MODL': 'meshes', 'MOD2': 'meshes', 'MOD3': 'meshes', 'MOD4': 'meshes', 'MOD5': 'meshes',
              'TX00': 'textures', 'TX01': 'textures', 'TX02': 'textures', 'TX03': 'textures', 'TX04': 'textures',
              'TX05': 'textures', 'TX06': 'textures', 'TX07': 'textures', 'ICON': 'textures', 'MICO': 'textures'}
@@ -133,10 +133,11 @@ class Index:
                     self.mo2.setdefault(n, m)
         self.plugins_game = {n.lower() for n in os.listdir(GAME) if n.lower().endswith(('.esp', '.esm', '.esl'))}
         self.plugins_kc = {}
-        for zp in glob.glob(r'D:\Claude\Claude outputs\**\*.zip', recursive=True):
+        _out_root = str(get_path('outputs_root', '.'))
+        for zp in glob.glob(os.path.join(_out_root, '**', '*.zip'), recursive=True):
             try:
                 for nm in zipfile.ZipFile(zp).namelist():
-                    if nm.lower().endswith(('.esp', '.esm', '.esl')): self.plugins_kc.setdefault(os.path.basename(nm).lower(), os.path.relpath(zp, r'D:\Claude\Claude outputs'))
+                    if nm.lower().endswith(('.esp', '.esm', '.esl')): self.plugins_kc.setdefault(os.path.basename(nm).lower(), os.path.relpath(zp, _out_root))
             except Exception: pass
         self.plugins_mo2 = {}
         for m in os.listdir(MO2):

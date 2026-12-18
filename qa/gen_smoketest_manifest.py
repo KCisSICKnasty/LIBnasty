@@ -8,7 +8,7 @@ sys.modules["audit"] = audit
 spec.loader.exec_module(audit)
 
 PICK = ["QUST", "WEAP", "ARMO", "MISC", "ALCH", "NPC_", "BOOK", "KEYM", "AMMO", "ACTI", "SPEL", "PERK", "GLOB", "FLST", "KYWD"]
-OUT = Path(r"D:\Claude\_Tools\smoketest\smoketest-manifest.json")
+OUT = audit.WS / "_Tools" / "smoketest" / "smoketest-manifest.json"
 
 
 def probes(p):
@@ -40,7 +40,7 @@ def main():
             entry["skip"] = "no shipped plugin found" if not name else f"{name} not found in outputs or PluginPath"
         mods[c["ModName"]] = entry
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"generated_by": "gen_smoketest_manifest.py", "harness": r"D:\Claude\headlessharness", "global_steps": [{"op": "status"}, {"op": "console", "command": "GetGameSetting fJumpHeightMin"}], "mods": mods}, indent=1), encoding="utf-8")
+    OUT.write_text(json.dumps({"generated_by": "gen_smoketest_manifest.py", "harness": str(audit.WS / "headlessharness"), "global_steps": [{"op": "status"}, {"op": "console", "command": "GetGameSetting fJumpHeightMin"}], "mods": mods}, indent=1), encoding="utf-8")
     print(OUT, sum(1 for m in mods.values() if m["steps"]), "mods with probes,", sum(1 for m in mods.values() if not m["steps"]), "skipped")
 
 

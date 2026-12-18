@@ -53,12 +53,16 @@ $UserPathRaw     = [Environment]::GetEnvironmentVariable("Path", "User")
 $MachinePathRaw  = [Environment]::GetEnvironmentVariable("Path", "Machine")
 $UserPathEntries = @($UserPathRaw -split ";" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 
+$WorkspaceRoot = if ($env:LIBNASTY_WORKSPACE_ROOT) { $env:LIBNASTY_WORKSPACE_ROOT } else { Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
+$ScriptLibDir = if ($env:LIBNASTY_SCRIPT_LIB) { $env:LIBNASTY_SCRIPT_LIB } else { Split-Path -Parent $PSScriptRoot }
+$ToolsDir = if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Tools" }
+
 $ExpectedPathDirs = @(
-    "D:\Claude",
-    "D:\Tools",
-    "D:\Tools\Agents\bin",
-    "D:\Tools\Extended100\bin",
-    "F:\Claude\Script Library"
+    $WorkspaceRoot,
+    $ToolsDir,
+    (Join-Path $ToolsDir "Agents\bin"),
+    (Join-Path $ToolsDir "Extended100\bin"),
+    $ScriptLibDir
 )
 
 $PathChecks = foreach ($dir in $ExpectedPathDirs) {
@@ -79,24 +83,24 @@ $RuntimeChecks = foreach ($c in $CoreCommands) {
 }
 
 $RegistryFiles = @(
-    "D:\Claude\tools.json",
-    "D:\Claude\resolve_tools.py",
-    "D:\Claude\Resolve-FO4Tools.ps1",
-    "D:\Claude\Justfile",
-    "D:\Claude\Taskfile.yml",
-    "D:\Claude\AGENTS.md",
-    "D:\Claude\Install-FO4AgentStack.ps1",
-    "D:\Claude\Install-FO4ExtendedStack100.ps1",
-    "D:\Claude\audit_paladin_fcomic_batch.py",
-    "D:\Claude\Invoke-SweepBatchAudit.ps1",
-    "D:\Claude\suite_audit_summary.py",
-    "D:\Claude\esl_formid_audit_agent.py",
-    "F:\Claude\Script Library\catalog.json",
-    "F:\Claude\Script Library\fetch_cc0_assets.py",
-    "F:\Claude\Script Library\cc0_to_fo4_dds.py",
-    "F:\Claude\Script Library\nif_path_audit.py",
-    "F:\Claude\Script Library\ai_agents_50_registry.json",
-    "F:\Claude\Script Library\extended_100_agents_clis_registry.json"
+    (Join-Path $WorkspaceRoot "tools.json"),
+    (Join-Path $WorkspaceRoot "resolve_tools.py"),
+    (Join-Path $WorkspaceRoot "Resolve-FO4Tools.ps1"),
+    (Join-Path $WorkspaceRoot "Justfile"),
+    (Join-Path $WorkspaceRoot "Taskfile.yml"),
+    (Join-Path $WorkspaceRoot "AGENTS.md"),
+    (Join-Path $WorkspaceRoot "Install-FO4AgentStack.ps1"),
+    (Join-Path $WorkspaceRoot "Install-FO4ExtendedStack100.ps1"),
+    (Join-Path $WorkspaceRoot "audit_paladin_fcomic_batch.py"),
+    (Join-Path $WorkspaceRoot "Invoke-SweepBatchAudit.ps1"),
+    (Join-Path $WorkspaceRoot "suite_audit_summary.py"),
+    (Join-Path $WorkspaceRoot "esl_formid_audit_agent.py"),
+    (Join-Path $ScriptLibDir "catalog.json"),
+    (Join-Path $ScriptLibDir "fetch_cc0_assets.py"),
+    (Join-Path $ScriptLibDir "cc0_to_fo4_dds.py"),
+    (Join-Path $ScriptLibDir "nif_path_audit.py"),
+    (Join-Path $ScriptLibDir "ai_agents_50_registry.json"),
+    (Join-Path $ScriptLibDir "extended_100_agents_clis_registry.json")
 )
 
 $RegistryChecks = foreach ($rf in $RegistryFiles) {
@@ -159,7 +163,7 @@ $PathChecks | Format-Table -AutoSize
 Write-Host "[2] Core Runtimes & CLI Tools:" -ForegroundColor Yellow
 $RuntimeChecks | Format-Table -AutoSize
 
-Write-Host "[3] Toolchains, Registries & Scripts (D:\Claude & F:\Claude):" -ForegroundColor Yellow
+Write-Host "[3] Toolchains, Registries & Scripts ($WorkspaceRoot & $ScriptLibDir):" -ForegroundColor Yellow
 $RegistryChecks | Format-Table -AutoSize
 
 if (-not [string]::IsNullOrWhiteSpace($OutJson)) {

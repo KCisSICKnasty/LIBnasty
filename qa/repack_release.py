@@ -1,7 +1,14 @@
 import sys, os, shutil, hashlib, csv, datetime, subprocess, json
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-SZ = r"C:\Program Files\7-Zip\7z.exe"
-LOG = r"D:\Claude\_cleanup-log.csv"
+SZ = os.environ.get("LIBNASTY_7ZIP") or shutil.which("7z.exe") or next((p for p in [os.path.join(os.environ.get(k, ""), "7-Zip", "7z.exe") for k in ("ProgramFiles", "ProgramFiles(x86)") if os.environ.get(k)] if os.path.isfile(p)), "")
+if not SZ:
+    sys.exit("Set LIBNASTY_7ZIP or install 7-Zip on PATH")
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 
 
 def sha(p):

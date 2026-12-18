@@ -1,6 +1,14 @@
 import sys, os, shutil, hashlib, csv, datetime, json
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-LOG = r"D:\Claude\_cleanup-log.csv"
+_WORK = str(get_path("workspace_root", "."))
+_BACKUP_ROOT = str(get_path("backup_root", "."))
+LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+HANDOFF = os.path.join(_WORK, "HANDOFF.md")
 
 
 def sha(p):
@@ -20,7 +28,7 @@ s = json.load(open(sys.argv[1], encoding="utf-8"))
 outd, name, newz = s["outdir"], s["zipname"], s["newzip"]
 oldz = os.path.join(outd, name)
 oh = sha(oldz)
-bkd = os.path.join(r"F:\Claude\backup", s["backup_mod"], "superseded 2026-12-01 %s (%s)" % (s["reason"], oh[:8]))
+bkd = os.path.join(_BACKUP_ROOT, s["backup_mod"], "superseded 2026-12-01 %s (%s)" % (s["reason"], oh[:8]))
 os.makedirs(bkd, exist_ok=True)
 for n in [name] + [x for x in ("SHA256.txt", "changelog.txt") if os.path.exists(os.path.join(outd, x))]:
     a, b = os.path.join(outd, n), os.path.join(bkd, n)
@@ -54,6 +62,6 @@ if os.path.exists(cl):
     if not raw.endswith(nl):
         add = nl + add
     open(cl, "wb").write((raw + add).encode("utf-8"))
-with open(r"D:\Claude\HANDOFF.md", "ab") as f:
+with open(HANDOFF, "ab") as f:
     f.write(("\r\n- " + s["handoff"] % {"new": nh[:8], "old": oh[:8], "bk": bkd} + "\r\n").encode("utf-8"))
 print(s["backup_mod"], "old", oh[:8], "new", nh[:8], "backup", bkd)

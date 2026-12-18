@@ -1,6 +1,6 @@
 #!/usr/bin/env pwsh
 param(
-    [string]$OutputRoot = "F:\Claude\Staging\MO2_Suite_Release"
+    [string]$OutputRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "Staging\MO2_Suite_Release" } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Staging\MO2_Suite_Release" })
 )
 
 $mods = @(

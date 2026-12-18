@@ -14,9 +14,9 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 from config.libnasty_paths import get_path
 
-WS = get_path("tools_root", r"D:\Claude")
-OUTPUTS = get_path("outputs_root", r"F:\Claude\Claude outputs")
-DATA = get_path("fo4_root", r"D:\SteamLibrary\steamapps\common\Fallout 4") / "Data"
+WS = get_path("tools_root", ".")
+OUTPUTS = get_path("outputs_root", ".")
+DATA = get_path("fo4_root", ".") / "Data"
 MANIFESTS = WS / "_Tools" / "manifests"
 VANILLA = ["fallout4.esm", "dlcrobot.esm", "dlcworkshop01.esm", "dlccoast.esm", "dlcworkshop02.esm", "dlcworkshop03.esm", "dlcnukaworld.esm"]
 FRAMEWORKS = {"cohesion", "codex", "mergenasty"}

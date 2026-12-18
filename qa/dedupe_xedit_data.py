@@ -1,8 +1,15 @@
-import os, hashlib, csv, datetime
+import os, sys, hashlib, csv, datetime
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
-DATA = r"D:\Claude\_xedit_data\Data"
-GAME = r"D:\SteamLibrary\steamapps\common\Fallout 4\Data"
-MODS = r"D:\SICKnasty Suite\mods"
+_WORK = str(get_path("workspace_root", "."))
+DATA = os.environ.get("LIBNASTY_XEDIT_DATA_DIR") or os.path.join(_WORK, "_xedit_data", "Data")
+GAME = str(get_path("fo4_root", ".") / "Data")
+MODS = str(get_path("mo2_root", ".") / "mods")
+CLEANUP_LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 KEEP = set()
 
 
@@ -43,6 +50,6 @@ for f in os.listdir(DATA):
         os.remove(p)
         freed += os.path.getsize(m)
         rows.append([now, "delete-duplicate", p, m, h.upper(), "xEdit scratch copy identical to game/MO2 original"])
-with open(r"D:\Claude\_cleanup-log.csv", "a", newline="", encoding="utf-8") as fh:
+with open(CLEANUP_LOG, "a", newline="", encoding="utf-8") as fh:
     csv.writer(fh, quoting=csv.QUOTE_ALL).writerows(rows)
 print("removed %d scratch copies, %.2f GB" % (len(rows), freed / 1e9))

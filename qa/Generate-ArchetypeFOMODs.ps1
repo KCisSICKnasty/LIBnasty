@@ -1,8 +1,9 @@
 #!/usr/bin/env pwsh
 param(
-    [string]$OutputRoot = "F:\Claude\Staging\MO2_Suite_Release",
-    [string]$TemplateRoot = "F:\Claude\Staging\MO2_Suite_Release\HarmCity\fomod"
+    [string]$OutputRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "Staging\MO2_Suite_Release" } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Staging\MO2_Suite_Release" }),
+    [string]$TemplateRoot = ""
 )
+if (-not $TemplateRoot) { $TemplateRoot = Join-Path $OutputRoot "HarmCity\fomod" }
 
 $archetypes = @(
     @{ Name = "TheAbomination"; DisplayName = "The Abomination"; Plugin = "the_abomination_Core.esp"; Description = "Abomination archetype - mutated horror build" },

@@ -9,8 +9,13 @@ import sys
 from pathlib import Path
 from datetime import datetime
 
-ARCHIVE_DIR = Path(r"F:\Claude\Staging\MO2_Dist_Archives")
-OUTPUT_DIR = Path(r"F:\Claude\Staging\MO2_Dist_Archives\Nexus_Upload_Packets")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+ARCHIVE_DIR = get_path("outputs_root", ".") / "Staging" / "MO2_Dist_Archives"
+OUTPUT_DIR = ARCHIVE_DIR / "Nexus_Upload_Packets"
 MANIFEST_FILE = OUTPUT_DIR / "upload_manifest.json"
 
 MOD_METADATA = {

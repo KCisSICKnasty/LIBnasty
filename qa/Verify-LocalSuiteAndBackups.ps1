@@ -2,17 +2,20 @@ param()
 
 $ErrorActionPreference = "Stop"
 
+$toolsRoot = if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Tools" }
+$cleanupLogPath = Join-Path $toolsRoot "_cleanup-log.csv"
+
 function Write-Log {
     param([string]$Message)
     $timestamp = Get-Date -Format "yyyy-MM-ddTHH:mm:ss.fffZ"
     $line = "$timestamp $Message"
     Write-Host $line
-    $line | Out-File -FilePath "F:\Claude\Tools\_cleanup-log.csv" -Append -Encoding utf8
+    $line | Out-File -FilePath $cleanupLogPath -Append -Encoding utf8
 }
 
 Write-Log "VERIFY_LOCAL_SUITE Starting verification"
 
-$duckdb = "D:\Claude\suite-index.duckdb"
+$duckdb = if ($env:LIBNASTY_DUCKDB_PATH) { $env:LIBNASTY_DUCKDB_PATH } else { "suite-index.duckdb" }
 $tables = @(
     "suite_libs_catalog",
     "github_catalog",
@@ -78,7 +81,9 @@ else {
     Write-Log "VERIFY_LOCAL_SUITE Fallout 34 RETIRED confirmed"
 }
 
-$archivePath = "E:\Claude\Backups\Retired_Mods"
+$backupRoot = if ($env:LIBNASTY_BACKUP_ROOT) { $env:LIBNASTY_BACKUP_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "backup" }
+$outputsRoot = if ($env:LIBNASTY_OUTPUTS_ROOT) { $env:LIBNASTY_OUTPUTS_ROOT } else { Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
+$archivePath = Join-Path $backupRoot "Retired_Mods"
 if (Test-Path $archivePath) {
     $archives = Get-ChildItem "$archivePath\Fallout_34_retired_*.zip"
     if ($archives.Count -gt 0) {
@@ -94,7 +99,7 @@ else {
     $allPassed = $false
 }
 
-$distArchives = "F:\Claude\Staging\MO2_Dist_Archives"
+$distArchives = Join-Path $outputsRoot "Staging\MO2_Dist_Archives"
 if (Test-Path $distArchives) {
     $manifestPath = "$distArchives\release_bundle_manifest.json"
     if (Test-Path $manifestPath) {
@@ -118,7 +123,7 @@ if (Test-Path $distArchives) {
     }
 }
 
-$backupPath = "E:\Claude\Backups\DuckDB"
+$backupPath = Join-Path $backupRoot "DuckDB"
 if (Test-Path $backupPath) {
     $parquetFiles = Get-ChildItem "$backupPath\*.parquet.zst"
     if ($parquetFiles.Count -gt 0) {

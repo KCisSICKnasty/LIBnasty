@@ -9,7 +9,7 @@ if _REPO_ROOT not in sys.path:
 from config.libnasty_paths import get_path
 
 ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)
-OUT = str(get_path("outputs_root", r"F:\Claude\Claude outputs"))
+OUT = str(get_path("outputs_root", "."))
 TESTERS = ["dovakhin1998", "lexinight", "soupsavior", "Just-Bosmer-Thingss"]
 README = re.compile(r"(^|/)(read ?me|readme)[^/]*\.(txt|md|pdf|html?)$", re.I)
 
@@ -171,4 +171,4 @@ for t in targets:
         r["folder"] = folder_checks(folder)
     report.append(r)
     print(json.dumps({k: r[k] for k in r if k not in ("sha256",)}, ensure_ascii=False), flush=True)
-json.dump(report, open(r"D:\Claude\Working Notes\release-qc-1.0.0-2026-11-30.json", "w", encoding="utf-8"), indent=1)
+json.dump(report, open(os.path.join(str(get_path("workspace_root", ".")), "Working Notes", "release-qc-1.0.0-2026-11-30.json"), "w", encoding="utf-8"), indent=1)
