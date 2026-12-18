@@ -1,8 +1,15 @@
 import os, sys, zipfile, hashlib, re, json, ctypes
 import xml.etree.ElementTree as ET
 
+from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
 ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)
-OUT = r"F:\Claude\Claude outputs"
+OUT = str(get_path("outputs_root", r"F:\Claude\Claude outputs"))
 TESTERS = ["dovakhin1998", "lexinight", "soupsavior", "Just-Bosmer-Thingss"]
 README = re.compile(r"(^|/)(read ?me|readme)[^/]*\.(txt|md|pdf|html?)$", re.I)
 
