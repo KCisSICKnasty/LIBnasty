@@ -4,8 +4,14 @@ import datetime
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 import duckdb
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 EXCLUDE_DIRS = {".git", "node_modules", "__pycache__", "build", ".venv", "venv", "dist", "target"}
@@ -120,11 +126,13 @@ def upsert_audits(con: duckdb.DuckDBPyConnection, results: list[dict], utc_now: 
 
 
 def main() -> None:
+    tools_root = get_path("tools_root", r"D:\Claude")
+    script_lib = get_path("script_library", r"F:\Claude\Script Library")
     parser = argparse.ArgumentParser(description="Verify all manifest files across workspace roots.")
-    parser.add_argument("--roots", nargs="+", default=[r"D:\Claude", r"E:\Claude", r"F:\Claude"])
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--out-json", default=r"F:\Claude\Script Library\workspace_manifest_integrity.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--roots", nargs="+", default=[str(tools_root), r"E:\Claude", str(script_lib.parent)])
+    parser.add_argument("--db", default=str(get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")))
+    parser.add_argument("--out-json", default=str(script_lib / "workspace_manifest_integrity.json"))
+    parser.add_argument("--cleanup-log", default=str(script_lib.parent / "Tools" / "_cleanup-log.csv"))
     parser.add_argument("--fail-on-tamper", action="store_true")
     args = parser.parse_args()
 

@@ -27,8 +27,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, List, Optional, Set, Tuple
 
-DEFAULT_RESOLVER = Path(r"D:\Claude\resolve_tools.py")
-DEFAULT_TOOLS_JSON = Path(r"D:\Claude\tools.json")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_TOOLS_ROOT = get_path("tools_root", r"D:\Claude")
+DEFAULT_RESOLVER = _TOOLS_ROOT / "resolve_tools.py"
+DEFAULT_TOOLS_JSON = _TOOLS_ROOT / "tools.json"
 
 RE_ASSET_PATH = re.compile(
     rb"(?:[A-Za-z]:[\\/])?(?:textures|materials|meshes)[\\/][A-Za-z0-9_\-./\\ ]+\.(?:dds|bgsm|bgem|nif)",
@@ -72,7 +78,7 @@ def resolve_workspace_dir(workspace_name: str) -> Optional[Path]:
                 if p.is_dir():
                     return p
 
-    fallback = Path(rf"D:\Claude\{workspace_name}")
+    fallback = _TOOLS_ROOT / workspace_name
     return fallback if fallback.is_dir() else None
 
 

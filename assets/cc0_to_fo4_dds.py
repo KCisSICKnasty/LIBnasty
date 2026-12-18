@@ -34,8 +34,14 @@ try:
 except ImportError:
     HAS_PIL = False
 
-DEFAULT_RESOLVER = Path(r"D:\Claude\resolve_tools.py")
-DEFAULT_TOOLS_JSON = Path(r"D:\Claude\tools.json")
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+_TOOLS_ROOT = get_path("tools_root", r"D:\Claude")
+DEFAULT_RESOLVER = _TOOLS_ROOT / "resolve_tools.py"
+DEFAULT_TOOLS_JSON = _TOOLS_ROOT / "tools.json"
 
 
 def sha256_file(path: Path) -> str:
