@@ -2,6 +2,12 @@
 
 Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_reference`, and **13** `prune_keep_separate` forks.
 
+## Authored SICKnasty Repositories
+- `KCisSICKnasty/CURATEnasty` — MO2 instance curation, safety, and profile authoring suite
+- `KCisSICKnasty/STAGEnasty` — standalone screenshot/scene staging studio
+- `KCisSICKnasty/MERGEnasty` — plugin merge and conflict-resolution toolkit
+- `KCisSICKnasty/Coyote-Tobacco-Chew` — Fallout 4 native F4SE mod source repository
+
 ## Core Forks to Customize (`core_edit`)
 
 ### agent_mcp (1)
