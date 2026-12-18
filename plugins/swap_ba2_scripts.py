@@ -1,5 +1,5 @@
 import sys, os, json, hashlib, zipfile, shutil
-sys.path.insert(0, 'D:/Claude/MERGEnasty/src')
+sys.path.insert(0, os.environ.get('LIBNASTY_MERGENASTY_SRC') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'MERGEnasty', 'src')))
 from mergenasty.ba2.archive import Ba2File, write_archive_gnrl, patch_archive_version, read_archive, archive_type_and_version
 
 

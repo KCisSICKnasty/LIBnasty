@@ -1,7 +1,13 @@
-import sys, struct, collections
-sys.path.insert(0, r'D:\Claude\tools')
+import os, sys, struct, collections
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+_TOOLS_DIR = str(get_path('tools_root', '.'))
+sys.path.insert(0, _TOOLS_DIR)
 import importlib.util
-spec = importlib.util.spec_from_file_location('fr', r'D:\Claude\tools\form_refs.py')
+spec = importlib.util.spec_from_file_location('fr', os.path.join(_TOOLS_DIR, 'form_refs.py'))
 
 def load(path):
     import zlib

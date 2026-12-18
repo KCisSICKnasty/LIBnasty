@@ -1,5 +1,5 @@
 import os, sys, struct, collections
-sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC", r"D:\Claude\MERGEnasty\src"))
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
 from mergenasty.esp.binary import load_plugin
 
 path = sys.argv[1]

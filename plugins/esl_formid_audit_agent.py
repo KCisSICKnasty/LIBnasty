@@ -15,6 +15,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
 try:
     import duckdb
 except ImportError as exc:
@@ -244,7 +249,7 @@ def main() -> int:
     parser.add_argument(
         "--db",
         type=Path,
-        default=Path(r"D:\Claude\suite-index.duckdb"),
+        default=get_path("duckdb_path", "suite-index.duckdb"),
         help="Path to suite-index.duckdb",
     )
     parser.add_argument(

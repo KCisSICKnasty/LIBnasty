@@ -1,7 +1,13 @@
 import os, sys, csv, datetime, ctypes, json
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
-SOURCES = [r"D:\SteamLibrary\steamapps\common\Fallout 4\Data", r"D:\SICKnasty Suite\mods"]
+SOURCES = [str(get_path("fo4_root", ".") / "Data"), str(get_path("mo2_root", ".") / "mods")]
+CLEANUP_LOG = str(get_path("tools_root", ".") / "_cleanup-log.csv")
 TARGETS = sys.argv[1:]
 APPLY = os.environ.get("APPLY") == "1"
 CHUNK = 4 << 20
@@ -73,6 +79,6 @@ for t in TARGETS:
                 os.replace(tmp, d)
                 rows.append([datetime.datetime.now().isoformat(timespec="seconds"), "relink-dupe", d, src, "", "BA2 copy replaced by hardlink to identical file (name + size + sampled bytes); %d bytes freed" % sz])
 if APPLY:
-    with open(r"D:\Claude\_cleanup-log.csv", "a", newline="", encoding="utf-8") as fh:
+    with open(CLEANUP_LOG, "a", newline="", encoding="utf-8") as fh:
         csv.writer(fh, quoting=csv.QUOTE_ALL).writerows(rows)
 print("%s %d BA2 copies, %.2f GB; unmatched %d" % ("relinked" if APPLY else "would relink", n, freed / 1e9, nomatch))

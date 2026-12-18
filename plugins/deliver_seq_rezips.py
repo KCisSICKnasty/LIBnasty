@@ -1,18 +1,27 @@
 import sys, os, shutil, hashlib, json, csv, datetime, re
+from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 import seq_audit
 
-O = r'D:\Claude\Claude outputs'
+O = str(get_path('outputs_root', '.'))
+WORK = str(get_path('workspace_root', '.'))
+BACKUP_ROOT = str(get_path('backup_root', '.'))
+CLEANUP_LOG = str(get_path('tools_root', '.') / '_cleanup-log.csv')
+DELIVERIES_JSON = os.environ.get('LIBNASTY_SEQ_DELIVERIES_JSON') or os.path.join(WORK, 'Working Notes', 'Deep Review 2026-11-21', 'seq-fix-deliveries.json')
 JOBS = [
-    ('CODEX', r'CODEX 1.0.0\CODEX.zip', r'D:\Claude\codex\build\seq-2026-11-22\CODEX.zip', 'Broken Steel Gains option: its start-up quest file was missing, so its distribution quest never started.'),
-    ('GLOSS', r'GLOSS\GLOSS.zip', r'D:\Claude\gloss\build\seq-2026-11-22\GLOSS.zip', 'Two start-up quests never ran (including the colorful fusion cell pickup) because the start-up file still listed pre-ESL IDs. Fixed in all four main archives.'),
-    ('CCCCC', r'CCCCC 2.0.0\CCCCC.zip', r'D:\Claude\ccccc\build\seq-2026-11-22\CCCCC.zip', 'Start-up quest file pointed at the wrong plugin index (left over from master cleanup) and missed two start-up quest edits, so those quests never started.'),
-    ('SERVO', r'SERVO 1.0.0\SERVO.zip', r'D:\Claude\servo\build\seq-2026-11-22\SERVO.zip', 'X-02, Hellfire X-03 and T-49 patches: their start-up quest files were missing, so their distribution quests never started.'),
-    ('DESPAIR', r'DESPAIR\DESPAIR.zip', r'D:\Claude\despair\build\seq-2026-11-22\DESPAIR.zip', 'America Rising 2, Remnants and Munitions patches: their start-up quest files were missing, so their start-up quests never ran.'),
-    ('Pressure Washer', r'Pressure Washer\Reappliances - The Abraxo Pressure Washer 1.0.0.zip', r'D:\Claude\Pressure Washer\build\seq-2026-11-22\Reappliances - The Abraxo Pressure Washer 1.0.0.zip', 'Start-up quest file was missing, so its start-up quest never ran.'),
-    ('Radhorses', r'Radhorses 1.0.0\Radhorses.zip', r'D:\Claude\radhorses\build\seq-2026-11-22\Radhorses.zip', 'Start-up quest file was missing, so its start-up quest never ran.'),
-    ('Necessity', r'Necessity 2.0.5\Necessity 2.0.5.zip', r'D:\Claude\necessity\build\seq-2026-11-22\Necessity 2.0.5.zip', "Eli's Faction Housing Overhaul patch and Disable Mirelurks - Hardcore: their start-up quest files were missing, so those quests never started."),
-    ('EAGLE', r'EAGLE 1.0.0\EAGLE.zip', r'D:\Claude\eagle\build\seq-2026-11-22\EAGLE.zip', 'eagle.esp had no start-up quest file in any of the 12 variants, so none of its nine or ten start-up quests ever started.'),
+    ('CODEX', r'CODEX 1.0.0\CODEX.zip', os.path.join(WORK, 'codex', 'build', 'seq-2026-11-22', 'CODEX.zip'), 'Broken Steel Gains option: its start-up quest file was missing, so its distribution quest never started.'),
+    ('GLOSS', r'GLOSS\GLOSS.zip', os.path.join(WORK, 'gloss', 'build', 'seq-2026-11-22', 'GLOSS.zip'), 'Two start-up quests never ran (including the colorful fusion cell pickup) because the start-up file still listed pre-ESL IDs. Fixed in all four main archives.'),
+    ('CCCCC', r'CCCCC 2.0.0\CCCCC.zip', os.path.join(WORK, 'ccccc', 'build', 'seq-2026-11-22', 'CCCCC.zip'), 'Start-up quest file pointed at the wrong plugin index (left over from master cleanup) and missed two start-up quest edits, so those quests never started.'),
+    ('SERVO', r'SERVO 1.0.0\SERVO.zip', os.path.join(WORK, 'servo', 'build', 'seq-2026-11-22', 'SERVO.zip'), 'X-02, Hellfire X-03 and T-49 patches: their start-up quest files were missing, so their distribution quests never started.'),
+    ('DESPAIR', r'DESPAIR\DESPAIR.zip', os.path.join(WORK, 'despair', 'build', 'seq-2026-11-22', 'DESPAIR.zip'), 'America Rising 2, Remnants and Munitions patches: their start-up quest files were missing, so their start-up quests never ran.'),
+    ('Pressure Washer', r'Pressure Washer\Reappliances - The Abraxo Pressure Washer 1.0.0.zip', os.path.join(WORK, 'Pressure Washer', 'build', 'seq-2026-11-22', 'Reappliances - The Abraxo Pressure Washer 1.0.0.zip'), 'Start-up quest file was missing, so its start-up quest never ran.'),
+    ('Radhorses', r'Radhorses 1.0.0\Radhorses.zip', os.path.join(WORK, 'radhorses', 'build', 'seq-2026-11-22', 'Radhorses.zip'), 'Start-up quest file was missing, so its start-up quest never ran.'),
+    ('Necessity', r'Necessity 2.0.5\Necessity 2.0.5.zip', os.path.join(WORK, 'necessity', 'build', 'seq-2026-11-22', 'Necessity 2.0.5.zip'), "Eli's Faction Housing Overhaul patch and Disable Mirelurks - Hardcore: their start-up quest files were missing, so those quests never started."),
+    ('EAGLE', r'EAGLE 1.0.0\EAGLE.zip', os.path.join(WORK, 'eagle', 'build', 'seq-2026-11-22', 'EAGLE.zip'), 'eagle.esp had no start-up quest file in any of the 12 variants, so none of its nine or ten start-up quests ever started.'),
 ]
 
 
@@ -32,7 +41,7 @@ for mod, rel, staged, note in JOBS:
         raise SystemExit('%s still has seq problems: %s' % (mod, out))
     dst = os.path.join(O, rel)
     old = sha(dst)
-    bk = os.path.join(r'F:\Claude\backup', mod, 'superseded 2026-11-22 seq fix (%s)' % old[:8])
+    bk = os.path.join(BACKUP_ROOT, mod, 'superseded 2026-11-22 seq fix (%s)' % old[:8])
     os.makedirs(bk, exist_ok=True)
     bkf = os.path.join(bk, os.path.basename(dst))
     shutil.copy2(dst, bkf)
@@ -75,7 +84,7 @@ for mod, rel, staged, note in JOBS:
             t = t.replace('\n', '\r\n')
         open(cl, 'wb').write(t.encode('utf-8'))
     log.append({'mod': mod, 'zip': dst, 'old': old, 'new': new, 'size': os.path.getsize(dst), 'backup': bkf, 'changelog': cl})
-    with open(r'D:\Claude\_cleanup-log.csv', 'a', newline='', encoding='utf-8') as f:
+    with open(CLEANUP_LOG, 'a', newline='', encoding='utf-8') as f:
         csv.writer(f).writerow([datetime.datetime.now().isoformat(timespec='seconds'), 'copy+verify', dst, bkf, old, 'superseded by seq fix %s' % new[:8]])
     print(mod, old[:8], '->', new[:8], os.path.getsize(dst), 'changelog' if cl else 'no changelog')
-json.dump(log, open(r'D:\Claude\Working Notes\Deep Review 2026-11-21\seq-fix-deliveries.json', 'w'), indent=1)
+json.dump(log, open(DELIVERIES_JSON, 'w'), indent=1)

@@ -1,17 +1,25 @@
 import sys, os, glob, shutil, subprocess, hashlib
-sys.path.insert(0, r"D:\Claude\MERGEnasty\src")
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src")))
 from mergenasty.esp.binary import load_plugin
 
-X = r"D:\Claude\f34-retool\xdata\Data"
-MODS = r"D:\SICKnasty Suite\mods"
-GAME = r"D:\SteamLibrary\steamapps\common\Fallout 4\Data"
-PS = r"F:\Claude\Script Library\Agent Work Scripts\Project Working Assets Tools\xedit-check.ps1"
-KCDIR = r"D:\Claude\tools\xedit-kc"
+_WORK = str(get_path("workspace_root", "."))
+_TOOLS = str(get_path("tools_root", "."))
+_XDATA = os.environ.get("LIBNASTY_XEDIT_DATA") or os.path.join(_WORK, "f34-retool", "xdata")
+X = os.path.join(_XDATA, "Data")
+MODS = str(get_path("mo2_root", ".") / "mods")
+GAME = str(get_path("fo4_root", ".") / "Data")
+PS = os.environ.get("LIBNASTY_XEDIT_CHECK_PS1") or os.path.join(_REPO_ROOT, "Agent Work Scripts", "Project Working Assets Tools", "xedit-check.ps1")
+KCDIR = os.environ.get("LIBNASTY_XEDIT_KC_DIR") or os.path.join(_TOOLS, "xedit-kc")
 SCRIPT = os.path.join(KCDIR, "KC Remove Masters.pas")
 src, out, drop = sys.argv[1], sys.argv[2], sys.argv[3:]
 name = os.path.basename(src)
 tag = "rm-" + os.path.splitext(name)[0].replace(" ", "_")
-bk = os.path.join(r"D:\Claude\f34-retool\xdata", "bak-" + tag)
+bk = os.path.join(_XDATA, "bak-" + tag)
 os.makedirs(bk, exist_ok=True)
 have = {f.lower(): f for f in os.listdir(X)}
 placed, order, seen = [], [], set()
@@ -37,7 +45,8 @@ def locate(m):
     g = os.path.join(GAME, m)
     if os.path.exists(g):
         return g
-    extra = {"armorkeywords.esm": r"F:\Claude\Sources\AWKCR\Armor and Weapon Keywords Community Resource 9.2.1-6091-v9-2-1-1772676552\Armor and Weapon Keywords Community Resource v9.2.1\ArmorKeywords.esm"}
+    awkcr = os.environ.get("LIBNASTY_AWKCR_ESM", "")
+    extra = {"armorkeywords.esm": awkcr} if awkcr else {}
     return extra.get(m.lower())
 
 
@@ -59,7 +68,7 @@ def need(m):
 for mm in load_plugin(open(src, "rb").read(), name).masters:
     need(str(mm))
 place(src, name)
-pl = os.path.join(r"D:\Claude\f34-retool\xdata", "plugins-%s.txt" % tag)
+pl = os.path.join(_XDATA, "plugins-%s.txt" % tag)
 open(pl, "w").write("\n".join("*" + n for n in order + [name]) + "\n")
 open(os.path.join(KCDIR, "KC_Remove_Masters.txt"), "w").write("\n".join([name] + drop) + "\n")
 done = os.path.join(KCDIR, "KC_Remove_Masters_done.txt")

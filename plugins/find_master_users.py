@@ -1,6 +1,13 @@
 import os, sys, struct, glob
-names = {os.path.basename(p).lower() for p in glob.glob("D:/Claude/_scratch_jaymach/*/*.es[pml]")}
-roots = ["D:/SICKnasty Suite/mods", "D:/Claude"]
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+_WORK = str(get_path("workspace_root", "."))
+_MODS = str(get_path("mo2_root", ".") / "mods")
+names = {os.path.basename(p).lower() for p in glob.glob(os.path.join(_WORK, "_scratch_jaymach", "*", "*.es[pml]"))}
+roots = [_MODS, _WORK]
 skip = ("previs81", "_scratch_jaymach", "_lightbox", "backup", "_xedit_data", "_scratch", "hub114", "zip")
 hits = {}
 for root in roots:

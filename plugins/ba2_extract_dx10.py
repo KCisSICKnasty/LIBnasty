@@ -1,5 +1,5 @@
 import sys, os, mmap, re
-sys.path.insert(0, os.environ.get('LIBNASTY_MERGENASTY_SRC', r'D:\Claude\MERGEnasty\src'))
+sys.path.insert(0, os.environ.get('LIBNASTY_MERGENASTY_SRC') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'MERGEnasty', 'src')))
 from mergenasty.ba2.archive import _HEADER, _DX10_HEADER, _DX10_CHUNK, _read_name_table, _build_dds
 
 def extract(ba2, wanted, out):
