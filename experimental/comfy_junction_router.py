@@ -136,11 +136,18 @@ def route_verified_weights(
 
 
 def main() -> None:
+    import sys
+    _repo_root = str(Path(__file__).resolve().parent.parent)
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
+    from config.libnasty_paths import get_path
+    script_lib = get_path("script_library")
+    tools_root = get_path("tools_root")
     parser = argparse.ArgumentParser(description="Route verified weights into ComfyUI models/ via directory junctions.")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\hf_weights_manifest.json")
-    parser.add_argument("--comfy-models", default=r"F:\Claude\Tools\ComfyUI\models")
-    parser.add_argument("--out-manifest", default=r"F:\Claude\Script Library\comfy_junction_manifest.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--manifest", default=str(script_lib / "hf_weights_manifest.json"))
+    parser.add_argument("--comfy-models", default=str(tools_root / "ComfyUI" / "models"))
+    parser.add_argument("--out-manifest", default=str(script_lib / "comfy_junction_manifest.json"))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 

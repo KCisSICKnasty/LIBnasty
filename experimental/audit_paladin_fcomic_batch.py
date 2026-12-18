@@ -11,10 +11,12 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import os
 from pathlib import Path
 
+_WORKSPACE_ROOT = Path(os.environ.get("LIBNASTY_WORKSPACE_ROOT") or Path.cwd())
 AUDIT_COLUMNS = ["Time", "Action", "Path", "KeptCopy", "SHA256", "Result"]
-DEFAULT_ROOTS = (Path(r"D:\Claude\paladin"), Path(r"D:\Claude\fcomic"))
+DEFAULT_ROOTS = (_WORKSPACE_ROOT / "paladin", _WORKSPACE_ROOT / "fcomic")
 PLUGIN_SUFFIXES = {".esp", ".esl", ".esm"}
 
 
@@ -67,7 +69,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Dry-run batch auditor for PALADIN and FCOMiC plugin workspaces.")
     parser.add_argument("--root", type=Path, action="append", default=None,
                         help="Workspace root to scan (repeatable; defaults to paladin + fcomic)")
-    parser.add_argument("--ledger", type=Path, default=Path(r"D:\Claude\audit_ledger.csv"))
+    parser.add_argument("--ledger", type=Path, default=_WORKSPACE_ROOT / "audit_ledger.csv")
     parser.add_argument("--json-out", type=Path, default=None)
     parser.add_argument("--apply", action="store_true", help="Record results as an applied run instead of dry-run.")
     args = parser.parse_args()

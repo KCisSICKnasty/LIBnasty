@@ -111,7 +111,12 @@ REPOS = [
 ]
 
 def main():
-    base_dir = Path(r"F:\Claude\Script Library\hf_repos")
+    import sys
+    _repo_root = str(Path(__file__).resolve().parent.parent)
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
+    from config.libnasty_paths import get_path
+    base_dir = get_path("script_library") / "hf_repos"
     base_dir.mkdir(parents=True, exist_ok=True)
 
     for repo in REPOS:

@@ -1,8 +1,9 @@
 import sys, os, struct, copy, json, hashlib
-sys.path.insert(0, 'D:/Claude/MERGEnasty/src')
+_MERGENASTY_SRC = os.environ.get("LIBNASTY_MERGENASTY_SRC") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "MERGEnasty", "src"))
+sys.path.insert(0, _MERGENASTY_SRC)
 from mergenasty.esp.binary import load_plugin, save_plugin, Group, Subrecord, Record
 
-TEMPLATE = r'D:\Claude\fcomic\fallout34-patch\fcomic - fallout 34.esp'
+TEMPLATE = os.environ.get("LIBNASTY_F34_TEMPLATE", "")
 
 
 def ws(s):

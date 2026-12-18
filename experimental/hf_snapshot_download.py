@@ -164,10 +164,17 @@ def verify_and_download(
 
 
 def main() -> None:
+    import sys
+    _repo_root = str(Path(__file__).resolve().parent.parent)
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
+    from config.libnasty_paths import get_path
+    script_lib = get_path("script_library")
+    tools_root = get_path("tools_root")
     parser = argparse.ArgumentParser(description="Download and SHA-256 verify staged Hugging Face repositories.")
-    parser.add_argument("--script-lib", default=r"F:\Claude\Script Library")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\hf_weights_manifest.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--script-lib", default=str(script_lib))
+    parser.add_argument("--manifest", default=str(script_lib / "hf_weights_manifest.json"))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
     parser.add_argument("--revision", default="main")
     parser.add_argument("--token", default=os.environ.get("HF_TOKEN"))
     parser.add_argument("--dry-run", action="store_true")

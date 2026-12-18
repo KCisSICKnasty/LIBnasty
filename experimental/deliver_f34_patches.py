@@ -1,8 +1,13 @@
-import os, shutil, hashlib, csv, datetime, json
-S = r"C:\Users\User\AppData\Local\Temp\claude\b70d0e96dfc39538\2216de15-19aa-4c77-8940-2d296d212484\scratchpad\zips"
-OUT = r"F:\Claude\Claude outputs"
-BK = r"F:\Claude\backup"
-LOG = r"D:\Claude\_cleanup-log.csv"
+import os, sys, shutil, hashlib, csv, datetime, json
+from pathlib import Path
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+S = os.environ.get("LIBNASTY_F34_ZIPS_DIR", "")
+OUT = str(get_path("outputs_root"))
+BK = os.environ.get("LIBNASTY_BACKUP_ROOT") or str(Path(OUT).parent / "backup")
+LOG = os.environ.get("LIBNASTY_CLEANUP_LOG") or str(get_path("tools_root") / "_cleanup-log.csv")
 
 
 def sha(p):

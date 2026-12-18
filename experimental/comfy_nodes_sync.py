@@ -104,11 +104,18 @@ def sync_nodes(
 
 
 def main() -> None:
+    import sys
+    _repo_root = str(Path(__file__).resolve().parent.parent)
+    if _repo_root not in sys.path:
+        sys.path.insert(0, _repo_root)
+    from config.libnasty_paths import get_path
+    script_lib = get_path("script_library")
+    tools_root = get_path("tools_root")
     parser = argparse.ArgumentParser(description="Clone and link ComfyUI custom_nodes via directory junctions.")
-    parser.add_argument("--staging-dir", default=r"F:\Claude\Script Library\comfy_nodes")
-    parser.add_argument("--comfy-nodes", default=r"F:\Claude\Tools\ComfyUI\custom_nodes")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\comfy_nodes_manifest.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--staging-dir", default=str(script_lib / "comfy_nodes"))
+    parser.add_argument("--comfy-nodes", default=str(tools_root / "ComfyUI" / "custom_nodes"))
+    parser.add_argument("--manifest", default=str(script_lib / "comfy_nodes_manifest.json"))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
     parser.add_argument("--install-reqs", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

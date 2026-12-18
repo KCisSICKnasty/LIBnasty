@@ -1,5 +1,5 @@
 import sqlite3, sys, re, json, shutil, os
-src = r'C:\Users\User\.local\share\opencode\opencode.db'
+src = os.environ.get("OPENCODE_DB") or os.path.join(os.path.expanduser("~"), ".local", "share", "opencode", "opencode.db")
 tmp = os.path.join(sys.argv[2], 'opencode-copy.db')
 for ext in ('', '-wal', '-shm'):
     if os.path.exists(src + ext): shutil.copy2(src + ext, tmp + ext)
