@@ -1,7 +1,7 @@
 param(
     [string]$RepoRoot = (Get-Item ".").FullName,
-    [string]$LogFile = "F:\Claude\Resource Library\agent_sync.log",
-    [string]$InboxDir = "F:\Claude\Resource Library\nowledge_mem_inbox"
+    [string]$LogFile = $(if ($env:LIBNASTY_SYNC_LOG) { $env:LIBNASTY_SYNC_LOG } else { [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\Resource Library\agent_sync.log")) }),
+    [string]$InboxDir = $(if ($env:LIBNASTY_INBOX_DIR) { $env:LIBNASTY_INBOX_DIR } else { [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\Resource Library\nowledge_mem_inbox")) })
 )
 
 try {
@@ -21,7 +21,7 @@ try {
     try {
         if (-not (Test-Path $InboxDir)) { New-Item -ItemType Directory -Path $InboxDir -Force | Out-Null }
         $safeBranch = $branch -replace '[^A-Za-z0-9._-]', '_'
-        $noteName = "libnasty_push_$safeBranch_$commit.mem.md"
+        $noteName = "libnasty_push_${safeBranch}_$commit.mem.md"
         $notePath = Join-Path $InboxDir $noteName
         $frontmatter = @"
 ---
@@ -33,7 +33,7 @@ commit: $commit
 branch: $branch
 timestamp: $timestamp
 ---
-LIBnasty post-push log: commit `$commit` on branch `$branch` pushed at `$timestamp`.
+LIBnasty post-push log: commit $commit on branch $branch pushed at $timestamp.
 
 Repo: $RepoRoot
 "@
