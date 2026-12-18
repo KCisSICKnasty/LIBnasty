@@ -83,10 +83,20 @@ def print_inventory_table(inventory: list[dict]) -> None:
 
 
 def main() -> None:
+    import sys
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from config.libnasty_paths import get_path
+
+    duckdb_default = get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")
+    script_lib = get_path("script_library", r"F:\Claude\Script Library")
+    tools_root = get_path("tools_root", r"F:\Claude\Tools")
+
     parser = argparse.ArgumentParser(description="Audit DuckDB tables, row counts, and latest timestamps.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--out-json", default=r"F:\Claude\Script Library\duckdb_inventory_manifest.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--db", default=str(duckdb_default))
+    parser.add_argument("--out-json", default=str(script_lib / "duckdb_inventory_manifest.json"))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
     args = parser.parse_args()
 
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()

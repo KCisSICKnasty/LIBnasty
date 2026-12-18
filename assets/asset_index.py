@@ -1,8 +1,14 @@
 import os, sys, struct, gzip, json, time
+from pathlib import Path
 
-GAME = r'D:\SteamLibrary\steamapps\common\Fallout 4\Data'
-MO2 = r'D:\SICKnasty Suite\mods'
-OUT = r'D:\Claude\tools\cache\asset_index.json.gz'
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+GAME = str(get_path('fo4_root', r'D:\SteamLibrary\steamapps\common\Fallout 4') / 'Data')
+MO2 = str(get_path('mo2_root', r'D:\SICKnasty Suite') / 'mods')
+OUT = str(get_path('tools_root', r'D:\Claude\tools') / 'cache' / 'asset_index.json.gz')
 
 def ba2_names(path):
     with open(path, 'rb') as f:

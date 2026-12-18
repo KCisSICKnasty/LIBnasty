@@ -63,13 +63,24 @@ def verify_plugin_master_order(plugins_txt: Path, mo2_mods_dir: Path) -> list[di
 
 
 def main() -> None:
+    import sys
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from config.libnasty_paths import get_path
+
+    duckdb_default = get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")
+    script_lib = get_path("script_library", r"F:\Claude\Script Library")
+    tools_root = get_path("tools_root", r"F:\Claude\Tools")
+    mo2_root = get_path("mo2_root", r"D:\Fallout 4 Instance")
+
     parser = argparse.ArgumentParser(description="Audit MO2 profile sync against deploy manifest")
     parser.add_argument("--deploy-manifest", default=r"F:\Claude\Staging\MO2_Suite_Release\mo2_deploy_manifest.json")
     parser.add_argument("--mo2-mods-dir", default=r"")
     parser.add_argument("--mo2-profile-dir", default=r"")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--out-json", default=r"F:\Claude\Script Library\mo2_profile_audit_report.json")
+    parser.add_argument("--db", default=str(duckdb_default))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--out-json", default=str(script_lib / "mo2_profile_audit_report.json"))
     parser.add_argument("--fail-on-issues", action="store_true")
     args = parser.parse_args()
 
@@ -79,8 +90,8 @@ def main() -> None:
     deployed_mods = manifest.get("deployed_mods", [])
     deployed_plugins = manifest.get("deployed_plugins", [])
 
-    mo2_mods = Path(args.mo2_mods_dir) if args.mo2_mods_dir else Path(os.environ.get("MO2_MODS_DIR", r"D:\Fallout 4 Instance\mods"))
-    mo2_profile = Path(args.mo2_profile_dir) if args.mo2_profile_dir else Path(os.environ.get("MO2_PROFILE_DIR", r"D:\Fallout 4 Instance\profiles\SICKnasty"))
+    mo2_mods = Path(args.mo2_mods_dir) if args.mo2_mods_dir else Path(os.environ.get("MO2_MODS_DIR", str(mo2_root / "mods")))
+    mo2_profile = Path(args.mo2_profile_dir) if args.mo2_profile_dir else Path(os.environ.get("MO2_PROFILE_DIR", str(mo2_root / "profiles" / "SICKnasty")))
 
     modlist_txt = mo2_profile / "modlist.txt"
     plugins_txt = mo2_profile / "plugins.txt"
