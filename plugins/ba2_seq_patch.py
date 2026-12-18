@@ -1,5 +1,5 @@
 import sys, os, struct, zlib
-sys.path.insert(0, r'D:\Claude\MERGEnasty\src')
+sys.path.insert(0, os.environ.get('LIBNASTY_MERGENASTY_SRC', r'D:\Claude\MERGEnasty\src'))
 from mergenasty.ba2.writer import bs_hash, _split_name, _ext4
 
 TAIL = 0xBAADF00D

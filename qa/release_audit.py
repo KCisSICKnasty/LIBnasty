@@ -1,9 +1,16 @@
 import sys, os, re, glob, struct, zlib, zipfile, gzip, json, collections, io
 import xml.etree.ElementTree as ET
 
-INDEX = r'D:\Claude\tools\cache\asset_index.json.gz'
-GAME = r'D:\SteamLibrary\steamapps\common\Fallout 4\Data'
-MO2 = r'D:\SICKnasty Suite\mods'
+from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
+
+INDEX = str(get_path('tools_root', r'D:\Claude\tools') / 'cache' / 'asset_index.json.gz')
+GAME = str(get_path('fo4_root', r'D:\SteamLibrary\steamapps\common\Fallout 4') / 'Data')
+MO2 = str(get_path('mo2_root', r'D:\SICKnasty Suite') / 'mods')
 PATH_SUBS = {'MODL': 'meshes', 'MOD2': 'meshes', 'MOD3': 'meshes', 'MOD4': 'meshes', 'MOD5': 'meshes',
              'TX00': 'textures', 'TX01': 'textures', 'TX02': 'textures', 'TX03': 'textures', 'TX04': 'textures',
              'TX05': 'textures', 'TX06': 'textures', 'TX07': 'textures', 'ICON': 'textures', 'MICO': 'textures'}

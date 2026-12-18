@@ -1,5 +1,5 @@
-import sys, collections
-sys.path.insert(0, r"D:\Claude\MERGEnasty\src")
+import os, sys, collections
+sys.path.insert(0, os.environ.get("LIBNASTY_MERGENASTY_SRC", r"D:\Claude\MERGEnasty\src"))
 from mergenasty.esp.binary import load_plugin
 
 for path in sys.argv[1:]:

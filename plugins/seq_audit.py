@@ -1,6 +1,6 @@
 import sys, os, struct, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, r'D:\Claude\MERGEnasty\src')
+sys.path.insert(0, os.environ.get('LIBNASTY_MERGENASTY_SRC', r'D:\Claude\MERGEnasty\src'))
 from release_audit import parse_plugin, sub_iter
 from mergenasty.ba2.archive import read_archive
 
