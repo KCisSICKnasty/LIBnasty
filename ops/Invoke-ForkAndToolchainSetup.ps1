@@ -1,23 +1,27 @@
 param(
-    [string[]]$RepoRoots = @("F:\Claude\Script Library", "F:\Claude\Resource Library", "F:\Claude\Tools"),
+    [string[]]$RepoRoots = @(
+        $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { $env:LIBNASTY_SCRIPT_LIBRARY } else { Split-Path $PSScriptRoot -Parent }),
+        $(if ($env:LIBNASTY_RESOURCE_LIBRARY) { $env:LIBNASTY_RESOURCE_LIBRARY } else { Join-Path (Split-Path $PSScriptRoot -Parent) "Resource Library" }),
+        $(if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path $PSScriptRoot "tools" })
+    ),
     [string]$GitHubOwner = "KCisSICKnasty",
     [string[]]$IncludeRepos = @(),
     [string]$PatchBranch = "sicknasty-patches",
     [switch]$PushOrigin,
     [switch]$SetUserEnvVars,
     [switch]$ForceOverwritePresets,
-    [string]$DuckDbPath = "D:\Claude\suite-index.duckdb",
-    [string]$CleanupLogPath = "F:\Claude\Tools\_cleanup-log.csv",
-    [string]$ManifestOutPath = "F:\Claude\Script Library\fork_toolchain_master_manifest.json"
+    [string]$DuckDbPath = $(if ($env:LIBNASTY_DUCKDB) { $env:LIBNASTY_DUCKDB } else { Join-Path $PSScriptRoot "..\suite-index.duckdb" }),
+    [string]$CleanupLogPath = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "_cleanup-log.csv" } else { Join-Path $PSScriptRoot "_cleanup-log.csv" }),
+    [string]$ManifestOutPath = $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { Join-Path $env:LIBNASTY_SCRIPT_LIBRARY "fork_toolchain_master_manifest.json" } else { Join-Path $PSScriptRoot "fork_toolchain_master_manifest.json" })
 )
 
 $ErrorActionPreference = "Stop"
 
-$ForkScript = "F:\Claude\Script Library\fork_essential_repos.py"
-$PatchBranchScript = "F:\Claude\Script Library\create_sicknasty_patch_branch.py"
-$SyncForksScript = "F:\Claude\Script Library\sync_forked_repos.py"
-$BootstrapScript = "F:\Claude\Script Library\Invoke-SICKnastyToolchainBootstrap.ps1"
-$HealthScript = "F:\Claude\Script Library\query_suite_health.py"
+$ForkScript = Join-Path $PSScriptRoot "fork_essential_repos.py"
+$PatchBranchScript = Join-Path $PSScriptRoot "create_sicknasty_patch_branch.py"
+$SyncForksScript = Join-Path $PSScriptRoot "sync_forked_repos.py"
+$BootstrapScript = Join-Path $PSScriptRoot "Invoke-SICKnastyToolchainBootstrap.ps1"
+$HealthScript = Join-Path $PSScriptRoot "query_suite_health.py"
 
 foreach ($reqFile in @($ForkScript, $PatchBranchScript, $SyncForksScript, $BootstrapScript, $HealthScript)) {
     if (-not (Test-Path -LiteralPath $reqFile)) {

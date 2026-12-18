@@ -1,8 +1,8 @@
 param(
-    [string]$CleanupLogPath = "F:\Claude\Tools\_cleanup-log.csv",
-    [string]$DuckDbPath = "D:\Claude\suite-index.duckdb",
+    [string]$CleanupLogPath = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "_cleanup-log.csv" } else { Join-Path $PSScriptRoot "_cleanup-log.csv" }),
+    [string]$DuckDbPath = $(if ($env:LIBNASTY_DUCKDB) { $env:LIBNASTY_DUCKDB } else { Join-Path $PSScriptRoot "..\suite-index.duckdb" }),
     [int]$TailLines = 25,
-    [string]$OutJson = "F:\Claude\Script Library\pipeline_live_snapshot.json"
+    [string]$OutJson = $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { Join-Path $env:LIBNASTY_SCRIPT_LIBRARY "pipeline_live_snapshot.json" } else { Join-Path $PSScriptRoot "pipeline_live_snapshot.json" })
 )
 
 $ErrorActionPreference = "Stop"
@@ -50,7 +50,7 @@ if (Test-Path -LiteralPath $DuckDbPath) {
     foreach ($table in $tableNames) {
         $countQuery = "SELECT COUNT(*) FROM $table"
         $count = & py -3 -c "import duckdb; con=duckdb.connect(r'$DuckDbPath', read_only=True); r=con.execute('$countQuery').fetchone()[0]; con.close(); print(r)"
-        $tsCols = & py -3 "F:\Claude\Script Library\get_ts_columns.py" $DuckDbPath $table
+        $tsCols = & py -3 (Join-Path $PSScriptRoot "get_ts_columns.py") $DuckDbPath $table
         $tsColNames = $tsCols.Trim().Split("`n") | Where-Object { $_ -and $_ -ne '' }
         $latestTs = $null
         foreach ($tsCol in $tsColNames) {

@@ -8,16 +8,16 @@ param(
     [switch]$DryRun,
 
     [Parameter(Mandatory = $false)]
-    [string]$ToolsRoot = "D:\Tools\Extended100",
+    [string]$ToolsRoot = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "Extended100" } else { Join-Path $PSScriptRoot "tools\Extended100" }),
 
     [Parameter(Mandatory = $false)]
-    [string]$ScriptLibrary = "F:\Claude\Script Library",
+    [string]$ScriptLibrary = $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { $env:LIBNASTY_SCRIPT_LIBRARY } else { Split-Path $PSScriptRoot -Parent }),
 
     [Parameter(Mandatory = $false)]
-    [string]$ResourceLibrary = "F:\Claude\Resource Library\Extended100_Repos",
+    [string]$ResourceLibrary = $(if ($env:LIBNASTY_RESOURCE_LIBRARY) { Join-Path $env:LIBNASTY_RESOURCE_LIBRARY "Extended100_Repos" } else { Join-Path (Split-Path $PSScriptRoot -Parent) "Resource Library\Extended100_Repos" }),
 
     [Parameter(Mandatory = $false)]
-    [string]$AuditLogCsv = "D:\Claude\_cleanup-log.csv"
+    [string]$AuditLogCsv = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "_cleanup-log.csv" } else { Join-Path $PSScriptRoot "_cleanup-log.csv" })
 )
 
 Set-StrictMode -Version Latest

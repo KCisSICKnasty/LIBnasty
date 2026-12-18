@@ -1,11 +1,11 @@
 param(
-    [string]$ScriptLibDir = "F:\Claude\Script Library",
-    [string]$ResourceLibDir = "F:\Claude\Resource Library",
-    [string]$ToolsDir = "F:\Claude\Tools",
-    [string]$XmakeRootDir = "F:\Claude\Tools\xmake",
-    [string]$WorkspaceRoot = "D:\Claude",
-    [string]$DuckDbPath = "D:\Claude\suite-index.duckdb",
-    [string]$CleanupLogPath = "F:\Claude\Tools\_cleanup-log.csv",
+    [string]$ScriptLibDir = $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { $env:LIBNASTY_SCRIPT_LIBRARY } else { Split-Path $PSScriptRoot -Parent }),
+    [string]$ResourceLibDir = $(if ($env:LIBNASTY_RESOURCE_LIBRARY) { $env:LIBNASTY_RESOURCE_LIBRARY } else { Join-Path (Split-Path $PSScriptRoot -Parent) "Resource Library" }),
+    [string]$ToolsDir = $(if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path $PSScriptRoot "tools" }),
+    [string]$XmakeRootDir = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "xmake" } else { Join-Path $PSScriptRoot "tools\xmake" }),
+    [string]$WorkspaceRoot = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { $env:LIBNASTY_OUTPUTS_ROOT } else { Split-Path $PSScriptRoot -Parent }),
+    [string]$DuckDbPath = $(if ($env:LIBNASTY_DUCKDB) { $env:LIBNASTY_DUCKDB } else { Join-Path $PSScriptRoot "..\suite-index.duckdb" }),
+    [string]$CleanupLogPath = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "_cleanup-log.csv" } else { Join-Path $PSScriptRoot "_cleanup-log.csv" }),
     [switch]$SetUserEnvVars
 )
 

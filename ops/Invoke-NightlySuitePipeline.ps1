@@ -1,9 +1,10 @@
 param(
-    [string]$ScriptLibDir = "F:\Claude\Script Library",
-    [string]$LogDir = "D:\Claude\MERGEnasty\logs",
-    [string]$DuckDbPath = "D:\Claude\suite-index.duckdb",
-    [string]$CleanupLogPath = "F:\Claude\Tools\_cleanup-log.csv",
-    [string]$ManifestOutPath = "F:\Claude\Script Library\nightly_pipeline_manifest.json"
+    [string]$ScriptLibDir = $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { $env:LIBNASTY_SCRIPT_LIBRARY } else { Split-Path $PSScriptRoot -Parent }),
+    [string]$LogDir = $(if ($env:LIBNASTY_OUTPUTS_ROOT) { Join-Path $env:LIBNASTY_OUTPUTS_ROOT "MERGEnasty\logs" } else { Join-Path $PSScriptRoot "logs" }),
+    [string]$DuckDbPath = $(if ($env:LIBNASTY_DUCKDB) { $env:LIBNASTY_DUCKDB } else { Join-Path $PSScriptRoot "..\suite-index.duckdb" }),
+    [string]$CleanupLogPath = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "_cleanup-log.csv" } else { Join-Path $PSScriptRoot "_cleanup-log.csv" }),
+    [string]$ManifestOutPath = $(if ($env:LIBNASTY_SCRIPT_LIBRARY) { Join-Path $env:LIBNASTY_SCRIPT_LIBRARY "nightly_pipeline_manifest.json" } else { Join-Path $PSScriptRoot "nightly_pipeline_manifest.json" }),
+    [string]$AgentsDir = $(if ($env:LIBNASTY_AGENTS_DIR) { $env:LIBNASTY_AGENTS_DIR } else { Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "Agents" })
 )
 
 $ErrorActionPreference = "Stop"
@@ -39,19 +40,19 @@ function Invoke-Stage {
 }
 
 Invoke-Stage -StageName "0_preflight_routing_audit" -Action {
-    & pwsh -NoProfile -ExecutionPolicy Bypass -File "F:\Claude\Agents\tools\Test-AgentRoutingSync.ps1"
+    & pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $AgentsDir "tools\Test-AgentRoutingSync.ps1")
 }
 
 Invoke-Stage -StageName "1_suite_health_audit" -Action {
-    & py -3 "F:\Claude\Script Library\query_suite_health.py" --db $DuckDbPath --fail-on-issues
+    & py -3 (Join-Path $PSScriptRoot "query_suite_health.py") --db $DuckDbPath --fail-on-issues
 }
 
 Invoke-Stage -StageName "2_duckdb_backup" -Action {
-    & pwsh -NoProfile -ExecutionPolicy Bypass -File "F:\Claude\Script Library\Backup-SuiteDuckDB.ps1" -DuckDbPath $DuckDbPath -CleanupLogPath $CleanupLogPath
+    & pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Backup-SuiteDuckDB.ps1") -DuckDbPath $DuckDbPath -CleanupLogPath $CleanupLogPath
 }
 
 Invoke-Stage -StageName "3_manifest_integrity_audit" -Action {
-    & py -3 "F:\Claude\Script Library\verify_all_manifests.py" --fail-on-tamper
+    & py -3 (Join-Path (Split-Path $PSScriptRoot -Parent) "qa\verify_all_manifests.py") --fail-on-tamper
 }
 
 $StartTotal.Stop()

@@ -1,7 +1,7 @@
 param(
-    [string]$DuckDbPath = "D:\Claude\suite-index.duckdb",
-    [string]$BackupRoot = "E:\Claude\Backups\DuckDB",
-    [string]$CleanupLogPath = "F:\Claude\Tools\_cleanup-log.csv",
+    [string]$DuckDbPath = $(if ($env:LIBNASTY_DUCKDB) { $env:LIBNASTY_DUCKDB } else { Join-Path $PSScriptRoot "..\suite-index.duckdb" }),
+    [string]$BackupRoot = $(if ($env:LIBNASTY_DUCKDB_BACKUP_ROOT) { $env:LIBNASTY_DUCKDB_BACKUP_ROOT } else { Join-Path $PSScriptRoot "backups\duckdb" }),
+    [string]$CleanupLogPath = $(if ($env:LIBNASTY_TOOLS_ROOT) { Join-Path $env:LIBNASTY_TOOLS_ROOT "_cleanup-log.csv" } else { Join-Path $PSScriptRoot "_cleanup-log.csv" }),
     [int]$RetainCount = 14
 )
 
