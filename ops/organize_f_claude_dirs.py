@@ -144,14 +144,24 @@ def process_root(root: Path, utc_now: str, cleanup_log: Path, dry_run: bool, db_
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Organize F:\Claude directories (top-level only).")
+    import sys
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", r"F:\Claude\Script Library")
+    tools_root = get_path("tools_root", r"F:\Claude\Tools")
+    duckdb_default = get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")
+
+    parser = argparse.ArgumentParser(description=r"Organize F:\Claude directories (top-level only).")
     parser.add_argument("--roots", nargs="+", default=[
-        r"F:\Claude\Sources", r"F:\Claude\Tools", r"F:\Claude\Agents",
-        r"F:\Claude\Installers", r"F:\Claude\Resource Library", r"F:\Claude\Script Library"
+        r"F:\Claude\Sources", str(tools_root), r"F:\Claude\Agents",
+        r"F:\Claude\Installers", r"F:\Claude\Resource Library", str(script_lib)
     ])
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\f_claude_organization_manifest.json")
+    parser.add_argument("--db", default=str(duckdb_default))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--manifest", default=str(script_lib / "f_claude_organization_manifest.json"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
