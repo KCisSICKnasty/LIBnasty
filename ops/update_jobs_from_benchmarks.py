@@ -260,9 +260,9 @@ def write_mossy_lesson(lesson_dir: Path, promotion: dict, utc_now: str) -> tuple
     return lesson_path, manifest_sha256
 
 
-def run_sync_jobs_routing() -> dict:
+def run_sync_jobs_routing(sync_script: Path) -> dict:
     result = subprocess.run(
-        ["py", "-3", r"F:\Claude\Script Library\sync_jobs_routing.py"],
+        ["py", "-3", str(sync_script)],
         capture_output=True,
         text=True,
     )
@@ -270,12 +270,21 @@ def run_sync_jobs_routing() -> dict:
 
 
 def main() -> None:
+    import os
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", ".")
+    tools_root = get_path("tools_root", ".")
+    agents_dir = Path(os.environ.get("LIBNASTY_AGENTS_DIR", str(script_lib.parent / "Agents")))
+
     parser = argparse.ArgumentParser(description="Promote benchmark winners into JOBS.md and registry\\jobs.csv with Mossy lesson proposals.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--jobs-csv", default=r"F:\Claude\Agents\registry\jobs.csv")
-    parser.add_argument("--jobs-md", default=r"F:\Claude\Agents\JOBS.md")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\jobs_promotion_manifest.json")
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
+    parser.add_argument("--jobs-csv", default=str(agents_dir / "registry" / "jobs.csv"))
+    parser.add_argument("--jobs-md", default=str(agents_dir / "JOBS.md"))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--manifest", default=str(script_lib / "jobs_promotion_manifest.json"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -312,7 +321,7 @@ def main() -> None:
             Path(args.jobs_md).write_text(new_md_content, encoding="utf-8")
             append_decision_log(Path(args.jobs_md), promotions, utc_now)
 
-            lesson_dir = Path(r"F:\Claude\Script Library")
+            lesson_dir = script_lib
             for p in promotions:
                 lesson_path, lesson_sha = write_mossy_lesson(lesson_dir, p, utc_now)
                 append_cleanup_log(Path(args.cleanup_log), utc_now, lesson_path, lesson_sha)
@@ -322,7 +331,7 @@ def main() -> None:
                     "job": p["job"],
                 })
 
-            sync_result = run_sync_jobs_routing()
+            sync_result = run_sync_jobs_routing(Path(__file__).resolve().parent / "sync_jobs_routing.py")
         else:
             sync_result = {"returncode": 0, "stdout": "dry_run_skipped", "stderr": ""}
 

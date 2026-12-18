@@ -1,8 +1,18 @@
 import os, re, json, subprocess, urllib.request, urllib.error, time, shutil, hashlib, zipfile, io, datetime, sys, http.client
-REPOS = r'D:\Claude\tools\cache\github_repos.txt'
-MAN = r'D:\Claude\tools\cache\github_sweep.json'
-ROOT = r'F:\Claude\Sources\GitHub'
-SCAN = [r'F:\Claude\Sources', r'F:\Claude\Script Library', r'F:\Claude\backup\Downloaded Archives']
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.libnasty_paths import get_path
+
+_SCRIPT_LIB = get_path('script_library', '.')
+_TOOLS = get_path('tools_root', '.')
+_CACHE = _TOOLS / 'cache'
+_BASE = _SCRIPT_LIB.parent
+
+REPOS = os.environ.get('LIBNASTY_SWEEP_REPOS', str(_CACHE / 'github_repos.txt'))
+MAN = os.environ.get('LIBNASTY_SWEEP_MANIFEST', str(_CACHE / 'github_sweep.json'))
+ROOT = os.environ.get('LIBNASTY_SWEEP_ROOT', str(_BASE / 'Sources' / 'GitHub'))
+SCAN = [str(_BASE / 'Sources'), str(_SCRIPT_LIB), str(_BASE / 'backup' / 'Downloaded Archives')]
 CAP = 150 * 1024 * 1024
 REPO_CAP = 300 * 1024 * 1024
 FLOOR = 45e9
@@ -10,7 +20,7 @@ UA = {'User-Agent': 'kc-toolkit-sweep'}
 ASSET_OK = re.compile(r'\.(zip|7z|rar|exe|msi|dll)$', re.I)
 ASSET_BAD = re.compile(r'(linux|macos|darwin|osx|\.dmg|aarch64|arm64|ppc|\.deb|\.rpm|appimage|source code|symbols|debug|pdb)', re.I)
 
-def free(): return shutil.disk_usage('F:/').free
+def free(): return shutil.disk_usage(Path(ROOT).anchor or '.').free
 
 def get(url, method='GET', limit=None, follow=True):
     req = urllib.request.Request(url, headers=UA, method=method)

@@ -1,13 +1,21 @@
 import os, re, sys, json, zipfile, shutil, hashlib, csv, datetime, urllib.request, urllib.error
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.libnasty_paths import get_path
+
+_SCRIPT_LIB = get_path("script_library", ".")
+_OUTPUTS = get_path("outputs_root", ".")
+_SOURCES = Path(os.environ.get("LIBNASTY_SOURCES_ROOT", str(_SCRIPT_LIB.parent / "Sources")))
 
 APPLY = os.environ.get("APPLY") == "1"
-REPORT = r"D:\Claude\Working Notes\github-update-check-2026-11-30.json"
-SOURCES = r"F:\Claude\Sources"
-BACKUP = r"F:\Claude\backup\GitHub snapshots superseded 2026-11-30"
-CATALOG = r"F:\Claude\Script Library\catalog.json"
-README = r"F:\Claude\Script Library\README.md"
-LOG = r"D:\Claude\_cleanup-log.csv"
-PLAN = r"D:\Claude\Working Notes\github-intake-plan-2026-11-30.json"
+REPORT = os.environ.get("LIBNASTY_GITHUB_REPORT", str(_OUTPUTS / "Working Notes" / "github-update-check-2026-11-30.json"))
+SOURCES = str(_SOURCES)
+BACKUP = os.environ.get("LIBNASTY_GITHUB_BACKUP", str(_SCRIPT_LIB.parent / "backup" / "GitHub snapshots superseded 2026-11-30"))
+CATALOG = str(_SCRIPT_LIB / "catalog.json")
+README = str(_SCRIPT_LIB / "README.md")
+LOG = str(_OUTPUTS / "_cleanup-log.csv")
+PLAN = os.environ.get("LIBNASTY_GITHUB_PLAN", str(_OUTPUTS / "Working Notes" / "github-intake-plan-2026-11-30.json"))
 SKIP = {"kcissicknasty/sicknasty-fo4"}
 UA = {"User-Agent": "kc-toolkit-updater", "Accept": "application/vnd.github+json"}
 SEARCH_ROOTS = [SOURCES, os.path.join(SOURCES, "Tools"), os.path.join(SOURCES, "Imported Donor Mods", "downloads"),
@@ -86,7 +94,8 @@ def zip_commits(folder):
 
 
 RELEASE_TRACKED = {"fireundubh/pyro", "jindrapetrik/jpexs-decompiler", "orvid/jsonserialization", "enclaveshrew/habcr"}
-LINKS_TEXT = open(r"D:\Claude\Working Notes\Resource Catalog\LINKS.md", encoding="utf-8").read().lower()
+_LINKS_PATH = Path(os.environ.get("LIBNASTY_LINKS_MD", str(_OUTPUTS / "Working Notes" / "Resource Catalog" / "LINKS.md")))
+LINKS_TEXT = _LINKS_PATH.read_text(encoding="utf-8").lower() if _LINKS_PATH.is_file() else ""
 
 
 def newest_mtime(paths):

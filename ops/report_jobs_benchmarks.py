@@ -123,10 +123,18 @@ def print_comparison_table(comparisons: list[dict]) -> None:
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_out = str(get_path("script_library", ".") / "jobs_benchmark_comparison.json")
+    default_log = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+
     parser = argparse.ArgumentParser(description="Generate head-to-head benchmark comparison report.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--out-json", default=r"F:\Claude\Script Library\jobs_benchmark_comparison.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--out-json", default=default_out)
+    parser.add_argument("--cleanup-log", default=default_log)
     args = parser.parse_args()
 
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()

@@ -1,6 +1,14 @@
 import sys, os, zipfile, json, subprocess, hashlib
-sys.path.insert(0, r"D:\Claude\MERGEnasty\src")
-sys.path.insert(0, r"D:\Claude\tools")
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.libnasty_paths import get_path
+
+_OUTPUTS = get_path("outputs_root", ".")
+_TOOLS_DIR = Path(os.environ.get("LIBNASTY_FO4_TOOLS_DIR", str(_OUTPUTS / "tools")))
+_MERGENASTY_SRC = Path(os.environ.get("LIBNASTY_MERGENASTY_SRC", str(_OUTPUTS / "MERGEnasty" / "src")))
+sys.path.insert(0, str(_MERGENASTY_SRC))
+sys.path.insert(0, str(_TOOLS_DIR))
 from mergenasty.esp.binary import load_plugin, save_plugin
 import esp_delete as ED
 
@@ -31,7 +39,7 @@ for member, ops in spec["members"].items():
             src = os.path.join(stage, "_tmp_renumber.esp")
             os.makedirs(stage, exist_ok=True)
             open(src, "wb").write(data)
-            r = subprocess.run([sys.executable, r"D:\Claude\tools\esl_renumber_low.py", src, src + ".out"], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, str(_TOOLS_DIR / "esl_renumber_low.py"), src, src + ".out"], capture_output=True, text=True)
             assert r.returncode == 0, (member, r.stdout, r.stderr)
             data = open(src + ".out", "rb").read()
             os.remove(src)

@@ -212,13 +212,24 @@ def fork_essential_repositories(
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", ".")
+    tools_root = get_path("tools_root", ".")
+    default_roots = [str(script_lib), str(script_lib.parent / "Resource Library"), str(tools_root)]
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_log = str(tools_root / "_cleanup-log.csv")
+    default_manifest = str(script_lib / "github_forks_manifest.json")
+
     parser = argparse.ArgumentParser(description="Fork essential Fallout 4 and AI toolchain repos to KCisSICKnasty and re-anchor git remotes.")
-    parser.add_argument("--roots", nargs="+", default=[r"F:\Claude\Script Library", r"F:\Claude\Resource Library", r"F:\Claude\Tools"])
+    parser.add_argument("--roots", nargs="+", default=default_roots)
     parser.add_argument("--github-owner", default="KCisSICKnasty")
     parser.add_argument("--include-list", nargs="*", default=[])
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\github_forks_manifest.json")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--cleanup-log", default=default_log)
+    parser.add_argument("--manifest", default=default_manifest)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 

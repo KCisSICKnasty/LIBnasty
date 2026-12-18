@@ -72,11 +72,20 @@ def select_for_deletion(groups: dict[str, list[Path]]) -> list[Path]:
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", ".")
+    outputs_root = get_path("outputs_root", ".")
+    tools_root = get_path("tools_root", ".")
+    default_roots = [str(outputs_root), str(script_lib.parent)]
+
     parser = argparse.ArgumentParser(description="Sweep stale backup artifacts across workspace roots.")
-    parser.add_argument("--roots", nargs="+", default=[r"D:\Claude", r"E:\Claude", r"F:\Claude"])
+    parser.add_argument("--roots", nargs="+", default=default_roots)
     parser.add_argument("--max-age-days", type=int, default=30)
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--out-json", default=r"F:\Claude\Script Library\stale_backup_sweep_manifest.json")
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--out-json", default=str(script_lib / "stale_backup_sweep_manifest.json"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 

@@ -173,10 +173,18 @@ def build_dependency_graph(
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_graph = str(get_path("script_library", ".") / "fork_dependency_graph.json")
+    default_log = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+
     parser = argparse.ArgumentParser(description="Export KCisSICKnasty fork dependency graph from manifest files.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--graph", default=r"F:\Claude\Script Library\fork_dependency_graph.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--graph", default=default_graph)
+    parser.add_argument("--cleanup-log", default=default_log)
     args = parser.parse_args()
 
     envelope = build_dependency_graph(

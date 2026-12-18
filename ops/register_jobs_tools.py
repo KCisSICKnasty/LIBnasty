@@ -46,33 +46,36 @@ def register_tools(
     tools_json_path: Path,
     cleanup_log: Path,
     manifest_path: Path,
+    db_path: Path,
+    script_lib: Path,
+    agents_dir: Path,
 ) -> dict:
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     tool_files = [
         {
             "key": "sync_jobs_routing",
-            "path": r"F:\Claude\Script Library\sync_jobs_routing.py",
+            "path": str(script_lib / "sync_jobs_routing.py"),
         },
         {
             "key": "invoke_routed_job",
-            "path": r"F:\Claude\Agents\tools\Invoke-RoutedJob.ps1",
+            "path": str(agents_dir / "tools" / "Invoke-RoutedJob.ps1"),
         },
         {
             "key": "benchmark_jobs_routes",
-            "path": r"F:\Claude\Script Library\benchmark_jobs_routes.py",
+            "path": str(script_lib / "benchmark_jobs_routes.py"),
         },
         {
             "key": "update_jobs_from_benchmarks",
-            "path": r"F:\Claude\Script Library\update_jobs_from_benchmarks.py",
+            "path": str(script_lib / "update_jobs_from_benchmarks.py"),
         },
         {
             "key": "register_jobs_tools",
-            "path": r"F:\Claude\Script Library\register_jobs_tools.py",
+            "path": str(script_lib / "register_jobs_tools.py"),
         },
         {
             "key": "test_agent_routing_sync",
-            "path": r"F:\Claude\Agents\tools\Test-AgentRoutingSync.ps1",
+            "path": str(agents_dir / "tools" / "Test-AgentRoutingSync.ps1"),
         },
     ]
 
@@ -99,7 +102,7 @@ def register_tools(
             "category": "multi-agent-job-routing",
             "path": str(p),
             "sha256": sha,
-            "telemetry_db": r"D:\Claude\suite-index.duckdb",
+            "telemetry_db": str(db_path),
             "registered_utc": utc_now,
         }
         existing_tools[tf["key"]] = entry
@@ -111,7 +114,7 @@ def register_tools(
     if tools_json_path.is_file() and bak.is_file():
         append_cleanup_log(cleanup_log, utc_now, tools_json_path, str(bak))
 
-    con = __import__("duckdb").connect(r"D:\Claude\suite-index.duckdb")
+    con = __import__("duckdb").connect(str(db_path))
     row_count = con.execute("SELECT COUNT(*) FROM agent_job_routes").fetchone()[0]
     con.close()
 
@@ -130,16 +133,31 @@ def register_tools(
 
 
 def main() -> None:
+    import os
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", ".")
+    outputs_root = get_path("outputs_root", ".")
+    tools_root = get_path("tools_root", ".")
+    db_path = get_path("duckdb_path", "suite-index.duckdb")
+    agents_dir = Path(os.environ.get("LIBNASTY_AGENTS_DIR", str(script_lib.parent / "Agents")))
+
     parser = argparse.ArgumentParser(description="Register JOBS routing and benchmark scripts in tools.json.")
-    parser.add_argument("--tools-json", default=r"D:\Claude\tools.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\tools_registry_jobs_manifest.json")
+    parser.add_argument("--tools-json", default=str(outputs_root / "tools.json"))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--manifest", default=str(script_lib / "tools_registry_jobs_manifest.json"))
+    parser.add_argument("--db", default=str(db_path))
     args = parser.parse_args()
 
     envelope = register_tools(
         tools_json_path=Path(args.tools_json),
         cleanup_log=Path(args.cleanup_log),
         manifest_path=Path(args.manifest),
+        db_path=Path(args.db),
+        script_lib=script_lib,
+        agents_dir=agents_dir,
     )
     payload = envelope["payload"]
     print(f"Registered {payload['tools_registered']} tools -> {args.manifest}")

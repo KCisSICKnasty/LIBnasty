@@ -198,14 +198,23 @@ def sync_routing_files(
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", ".")
+    outputs_root = get_path("outputs_root", ".")
+    tools_root = get_path("tools_root", ".")
+    agents_dir = Path(os.environ.get("LIBNASTY_AGENTS_DIR", str(script_lib.parent / "Agents")))
+
     parser = argparse.ArgumentParser(description="Inject JOBS.md and registry\\jobs.csv routing into AGENTS.md, CLAUDE.md, .kiro, and .gemini.")
-    parser.add_argument("--jobs-md", default=r"F:\Claude\Agents\JOBS.md")
-    parser.add_argument("--jobs-csv", default=r"F:\Claude\Agents\registry\jobs.csv")
-    parser.add_argument("--workspace", default=r"D:\Claude")
+    parser.add_argument("--jobs-md", default=str(agents_dir / "JOBS.md"))
+    parser.add_argument("--jobs-csv", default=str(agents_dir / "registry" / "jobs.csv"))
+    parser.add_argument("--workspace", default=str(outputs_root))
     parser.add_argument("--user-home", default=os.path.expanduser("~"))
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\jobs_routing_sync_manifest.json")
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--manifest", default=str(script_lib / "jobs_routing_sync_manifest.json"))
     args = parser.parse_args()
 
     envelope = sync_routing_files(

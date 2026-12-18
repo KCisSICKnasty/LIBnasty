@@ -90,15 +90,30 @@ def set_nested_value(obj, path: str, value: str):
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    script_lib = get_path("script_library", ".")
+    outputs_root = get_path("outputs_root", ".")
+    tools_root = get_path("tools_root", ".")
+    base_dir = script_lib.parent
+
+    default_roots = [
+        str(base_dir / "Sources"),
+        str(tools_root),
+        str(base_dir / "Agents"),
+        str(base_dir / "Installers"),
+        str(base_dir / "Resource Library"),
+        str(script_lib),
+    ]
+
     parser = argparse.ArgumentParser(description="Repair registry paths in tools.json and papyrus_imports.json")
-    parser.add_argument("--tools-json", default=r"D:\Claude\tools.json")
-    parser.add_argument("--papyrus-imports", default=r"F:\Claude\Script Library\papyrus_imports.json")
-    parser.add_argument("--roots", nargs="+", default=[
-        r"F:\Claude\Sources", r"F:\Claude\Tools", r"F:\Claude\Agents",
-        r"F:\Claude\Installers", r"F:\Claude\Resource Library", r"F:\Claude\Script Library"
-    ])
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\registry_path_repair_manifest.json")
+    parser.add_argument("--tools-json", default=str(outputs_root / "tools.json"))
+    parser.add_argument("--papyrus-imports", default=str(script_lib / "papyrus_imports.json"))
+    parser.add_argument("--roots", nargs="+", default=default_roots)
+    parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
+    parser.add_argument("--manifest", default=str(script_lib / "registry_path_repair_manifest.json"))
     args = parser.parse_args()
 
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()

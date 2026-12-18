@@ -525,16 +525,22 @@ def main() -> None:
     fork_slug_set = {s.strip().lower() for s in args.fork_slugs.split(",") if s.strip()}
     do_fork = bool(fork_slug_set)
 
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    tools_root = Path(r"F:\Claude\Tools\github")
-    scripts_root = Path(r"F:\Claude\Script Library\github")
+    tools_base = get_path("tools_root", ".")
+    script_lib = get_path("script_library", ".")
+    tools_root = tools_base / "github"
+    scripts_root = script_lib / "github"
     tools_root.mkdir(parents=True, exist_ok=True)
     scripts_root.mkdir(parents=True, exist_ok=True)
 
-    catalog_path = Path(r"F:\Claude\Script Library\catalog.json")
-    forks_path = Path(r"F:\Claude\Script Library\github_forks_manifest.json")
-    index_path = Path(r"F:\Claude\Script Library\github_index.json")
-    cleanup_log = Path(r"F:\Claude\Tools\_cleanup-log.csv")
+    catalog_path = script_lib / "catalog.json"
+    forks_path = script_lib / "github_forks_manifest.json"
+    index_path = script_lib / "github_index.json"
+    cleanup_log = tools_base / "_cleanup-log.csv"
 
     gh_authed = False
     if do_fork:
