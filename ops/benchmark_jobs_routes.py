@@ -9,6 +9,11 @@ from pathlib import Path
 import duckdb
 
 
+import os
+
+_MERGENASTY_LOGS = os.environ.get("LIBNASTY_MERGENASTY_LOGS", "<MERGEnasty>/logs")
+_STAGING_DIR = os.environ.get("LIBNASTY_STAGING_DIR", "<Staging>/MO2_Suite_Release")
+
 DEFAULT_BENCHMARKS = [
     {
         "benchmark_id": "xedit_fix_codex_vs_claude",
@@ -17,7 +22,7 @@ DEFAULT_BENCHMARKS = [
             {"agent": "Codex", "model": "gpt-6.3-astra", "cmd": ["codex", "exec", "--model", "gpt-6.3-astra"]},
             {"agent": "Claude Code", "model": "claude-fable-5.2", "cmd": ["claude", "--model", "claude-fable-5.2", "-p"]},
         ],
-        "prompt": "Inspect D:\\Claude\\MERGEnasty\\logs for any xEdit check anomalies, validate ESL 0x800-0xFFF bounds on Radhorses.esp, and output a JSON summary.",
+        "prompt": f"Inspect {_MERGENASTY_LOGS} for any xEdit check anomalies, validate ESL 0x800-0xFFF bounds on Radhorses.esp, and output a JSON summary.",
     },
     {
         "benchmark_id": "ba2_audit_opencode_vs_claude",
@@ -26,7 +31,7 @@ DEFAULT_BENCHMARKS = [
             {"agent": "OpenCode", "model": "deepseek-v4.1-flash", "cmd": ["opencode", "run", "--model", "deepseek-v4.1-flash"]},
             {"agent": "Claude Code", "model": "claude-fable-5.2", "cmd": ["claude", "--model", "claude-fable-5.2", "-p"]},
         ],
-        "prompt": "Audit staged BA2 and plugin manifests under F:\\Claude\\Staging\\MO2_Suite_Release for missing assets or FormID mismatches and output JSON.",
+        "prompt": f"Audit staged BA2 and plugin manifests under {_STAGING_DIR} for missing assets or FormID mismatches and output JSON.",
     },
 ]
 

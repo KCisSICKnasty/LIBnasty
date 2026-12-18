@@ -83,16 +83,17 @@ def load_jobs_rows(jobs_csv_path: Path, jobs_md_path: Path) -> list[dict]:
     return rows
 
 
-def render_routing_markdown(rows: list[dict], jobs_md_path: Path, jobs_csv_path: Path) -> str:
+def render_routing_markdown(rows: list[dict], jobs_md_path: Path, jobs_csv_path: Path, cleanup_log: Path) -> str:
+    agents_dir = jobs_md_path.parent
     out = [
         MARKER_START,
         "## Canonical Multi-Agent Routing Directive (`JOBS.md` & `registry\\jobs.csv`)",
         "",
         f"- **Authoritative Tool Source:** `{jobs_csv_path}`",
         f"- **Authoritative Context Source:** `{jobs_md_path}`",
-        "- **Discovery Commands:** Run `F:\\Claude\\Agents\\tools\\route.cmd \"<job>\"` or `F:\\Claude\\Agents\\tools\\find.cmd` before starting any task.",
-        "- **Handoff Protocol:** If the active agent/model does not match the winning row below, write a Markdown handoff in `F:\\Claude\\Agents\\handoffs\\` instead of executing with mismatched MCPs or tools.",
-        "- **Update Rule:** Modify rows only after an empirical `tested` or `measured` run on this machine, appending a dated entry to `JOBS.md` and logging mutations to `F:\\Claude\\Tools\\_cleanup-log.csv`.",
+        f"- **Discovery Commands:** Run `{agents_dir / 'tools' / 'route.cmd'} \"<job>\"` or `{agents_dir / 'tools' / 'find.cmd'}` before starting any task.",
+        f"- **Handoff Protocol:** If the active agent/model does not match the winning row below, write a Markdown handoff in `{agents_dir / 'handoffs'}` instead of executing with mismatched MCPs or tools.",
+        f"- **Update Rule:** Modify rows only after an empirical `tested` or `measured` run on this machine, appending a dated entry to `JOBS.md` and logging mutations to `{cleanup_log}`.",
         "",
         "| Job | Agent | Model | Skill | Tool / plugin | Basis |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
@@ -170,7 +171,7 @@ def sync_routing_files(
     if not rows:
         raise RuntimeError(f"No routing rows parsed from {jobs_csv_path} or {jobs_md_path}")
 
-    block_md = render_routing_markdown(rows, jobs_md_path, jobs_csv_path)
+    block_md = render_routing_markdown(rows, jobs_md_path, jobs_csv_path, cleanup_log)
     targets = [
         workspace_root / "AGENTS.md",
         workspace_root / "CLAUDE.md",

@@ -97,7 +97,7 @@ def update_github_forks_path(db_path: Path, old_path: str, new_path: str) -> int
         return 0
 
 
-def process_root(root: Path, utc_now: str, cleanup_log: Path, dry_run: bool, db_path: Path) -> tuple[list, int]:
+def process_root(root: Path, utc_now: str, cleanup_log: Path, dry_run: bool, db_path: Path, sources_dir: Path, tools_dir: Path, installers_dir: Path, resource_dir: Path) -> tuple[list, int]:
     moved = []
     reclaimed = 0
     if not root.is_dir():
@@ -115,13 +115,13 @@ def process_root(root: Path, utc_now: str, cleanup_log: Path, dry_run: bool, db_
         if entry.is_dir():
             name_lower = entry.name.lower()
             if any(sdk in name_lower for sdk in SDK_NAMES):
-                dst = Path(r"F:\Claude\Sources") / entry.name
+                dst = sources_dir / entry.name
                 if move_file(entry, dst, dry_run):
                     moved.append({"from": str(entry), "to": str(dst), "category": "Sources/SDK"})
                     update_github_forks_path(db_path, str(entry), str(dst))
                     append_cleanup_log(cleanup_log, utc_now, "move_sdk", entry.name, str(dst), "Sources")
             elif any(tool in name_lower for tool in TOOL_NAMES):
-                dst = Path(r"F:\Claude\Tools") / entry.name
+                dst = tools_dir / entry.name
                 if move_file(entry, dst, dry_run):
                     moved.append({"from": str(entry), "to": str(dst), "category": "Tools"})
                     append_cleanup_log(cleanup_log, utc_now, "move_tool", entry.name, str(dst), "Tools")
@@ -130,13 +130,13 @@ def process_root(root: Path, utc_now: str, cleanup_log: Path, dry_run: bool, db_
             name_lower = entry.name.lower()
             if ext in INSTALLER_EXTS:
                 category = categorize_installer(entry)
-                dst = Path(r"F:\Claude\Installers") / category / entry.name
+                dst = installers_dir / category / entry.name
                 if move_file(entry, dst, dry_run):
                     moved.append({"from": str(entry), "to": str(dst), "category": "Installer/" + category})
                     append_cleanup_log(cleanup_log, utc_now, "move_installer", entry.name, str(dst), category)
             elif ext in ASSET_EXTS or name_lower.endswith(tuple(ASSET_EXTS)):
                 asset_cat = categorize_asset(entry)
-                dst = Path(r"F:\Claude\Resource Library") / asset_cat / entry.name
+                dst = resource_dir / asset_cat / entry.name
                 if move_file(entry, dst, dry_run):
                     moved.append({"from": str(entry), "to": str(dst), "category": "Resource Library/" + asset_cat})
                     append_cleanup_log(cleanup_log, utc_now, "move_asset", entry.name, str(dst), asset_cat)
@@ -150,14 +150,19 @@ def main() -> None:
         sys.path.insert(0, repo_root)
     from config.libnasty_paths import get_path
 
-    script_lib = get_path("script_library", r"F:\Claude\Script Library")
-    tools_root = get_path("tools_root", r"F:\Claude\Tools")
-    duckdb_default = get_path("duckdb_path", r"D:\Claude\suite-index.duckdb")
+    script_lib = get_path("script_library", ".")
+    tools_root = get_path("tools_root", ".")
+    duckdb_default = get_path("duckdb_path", "suite-index.duckdb")
+    base_root = Path(os.environ.get("LIBNASTY_BASE_ROOT", str(script_lib.parent)))
+    sources_dir = Path(os.environ.get("LIBNASTY_SOURCES_DIR", str(base_root / "Sources")))
+    agents_dir = Path(os.environ.get("LIBNASTY_AGENTS_DIR", str(base_root / "Agents")))
+    installers_dir = Path(os.environ.get("LIBNASTY_INSTALLERS_DIR", str(base_root / "Installers")))
+    resource_dir = Path(os.environ.get("LIBNASTY_RESOURCE_DIR", str(base_root / "Resource Library")))
 
-    parser = argparse.ArgumentParser(description=r"Organize F:\Claude directories (top-level only).")
+    parser = argparse.ArgumentParser(description="Organize workspace directories (top-level only).")
     parser.add_argument("--roots", nargs="+", default=[
-        r"F:\Claude\Sources", str(tools_root), r"F:\Claude\Agents",
-        r"F:\Claude\Installers", r"F:\Claude\Resource Library", str(script_lib)
+        str(sources_dir), str(tools_root), str(agents_dir),
+        str(installers_dir), str(resource_dir), str(script_lib)
     ])
     parser.add_argument("--db", default=str(duckdb_default))
     parser.add_argument("--cleanup-log", default=str(tools_root / "_cleanup-log.csv"))
@@ -176,7 +181,7 @@ def main() -> None:
     total_reclaimed = 0
 
     for root in roots:
-        moved, reclaimed = process_root(root, utc_now, cleanup_log, args.dry_run, Path(args.db))
+        moved, reclaimed = process_root(root, utc_now, cleanup_log, args.dry_run, Path(args.db), sources_dir, tools_root, installers_dir, resource_dir)
         all_moved.extend(moved)
         total_reclaimed += reclaimed
         print(f"  {root}: {len(moved)} items moved")
