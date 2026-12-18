@@ -1,14 +1,21 @@
 param(
-    [string]$WorkspaceRoot = "D:\Claude",
-    [string]$ScriptLibDir = "F:\Claude\Script Library",
-    [string]$PropsSource = "F:\Claude\Script Library\SICKnasty_ScriptLibrary.props",
-    [string]$PresetsTemplate = "D:\Claude\coyote tobacco chew\CMakePresets.json",
-    [string]$CleanupLogPath = "F:\Claude\Tools\_cleanup-log.csv",
-    [string]$ManifestOutPath = "F:\Claude\Script Library\cpp_project_deploy_manifest.json",
+    [string]$WorkspaceRoot = $(if ($env:LIBNASTY_WORKSPACE_ROOT) { $env:LIBNASTY_WORKSPACE_ROOT } else { Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }),
+    [string]$ScriptLibDir = $(if ($env:LIBNASTY_SCRIPT_LIB) { $env:LIBNASTY_SCRIPT_LIB } else { Split-Path -Parent $PSScriptRoot }),
+    [string]$ResourceLibDir = $(if ($env:LIBNASTY_RESOURCE_LIB) { $env:LIBNASTY_RESOURCE_LIB } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Resource Library" }),
+    [string]$ToolsDir = $(if ($env:LIBNASTY_TOOLS_ROOT) { $env:LIBNASTY_TOOLS_ROOT } else { Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "Tools" }),
+    [string]$PropsSource = "",
+    [string]$PresetsTemplate = "",
+    [string]$CleanupLogPath = "",
+    [string]$ManifestOutPath = "",
     [switch]$ForceOverwritePresets
 )
 
 $ErrorActionPreference = "Stop"
+
+if (-not $PropsSource) { $PropsSource = Join-Path $ScriptLibDir "SICKnasty_ScriptLibrary.props" }
+if (-not $PresetsTemplate) { $PresetsTemplate = Join-Path $WorkspaceRoot "coyote tobacco chew\CMakePresets.json" }
+if (-not $CleanupLogPath) { $CleanupLogPath = Join-Path $ToolsDir "_cleanup-log.csv" }
+if (-not $ManifestOutPath) { $ManifestOutPath = Join-Path $ScriptLibDir "cpp_project_deploy_manifest.json" }
 
 if (-not (Test-Path -LiteralPath $PropsSource)) {
     throw "Property sheet not found: $PropsSource"
@@ -29,6 +36,10 @@ function Add-CleanupEntry {
     "$Ts,$Action,0,`"$Name`",`"$TargetPath`",`"$BackupOrSource`"" | Out-File -FilePath $CleanupLogPath -Append -Encoding utf8
 }
 
+$ScriptLibUnix = $ScriptLibDir.Replace('\', '/')
+$ResourceLibUnix = $ResourceLibDir.Replace('\', '/')
+$ToolsDirUnix = $ToolsDir.Replace('\', '/')
+
 $DefaultPresetsJson = @"
 {
   "version": 6,
@@ -46,13 +57,13 @@ $DefaultPresetsJson = @"
         "value": "x64",
         "strategy": "set"
       },
-      "toolchainFile": "F:/Claude/Script Library/sicknasty_toolchain.cmake",
+      "toolchainFile": "$ScriptLibUnix/sicknasty_toolchain.cmake",
       "binaryDir": "`${sourceDir}/build/`${presetName}",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "SICKNASTY_SCRIPT_LIBRARY": "F:/Claude/Script Library",
-        "SICKNASTY_RESOURCE_LIBRARY": "F:/Claude/Resource Library",
-        "SICKNASTY_TOOLS_DIR": "F:/Claude/Tools"
+        "SICKNASTY_SCRIPT_LIBRARY": "$ScriptLibUnix",
+        "SICKNASTY_RESOURCE_LIBRARY": "$ResourceLibUnix",
+        "SICKNASTY_TOOLS_DIR": "$ToolsDirUnix"
       }
     },
     {

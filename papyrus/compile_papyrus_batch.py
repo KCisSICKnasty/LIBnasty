@@ -1,4 +1,5 @@
 import argparse
+import csv
 import datetime
 import hashlib
 import json
@@ -8,6 +9,11 @@ import subprocess
 import sys
 from pathlib import Path
 import duckdb
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 def compute_sha256(file_path: Path) -> str:
@@ -29,24 +35,41 @@ def append_cleanup_log(log_path: Path, timestamp: str, project: str, target_path
 
 
 def find_compiler() -> Path:
-    candidate_dirs = [
-        Path(r"F:\Claude\Tools"),
-        Path(r"C:\Program Files (x86)\Steam\steamapps\common\Fallout 4\Papyrus Compiler"),
-        Path(r"C:\Program Files\Steam\steamapps\common\Fallout 4\Papyrus Compiler"),
-    ]
+    explicit = os.environ.get("LIBNASTY_PAPYRUS_COMPILER", "").strip()
+    if explicit:
+        exe = Path(explicit)
+        if exe.is_file():
+            return exe
+    configured = get_path("papyrus_compiler", "")
+    if str(configured) and configured.is_file():
+        return configured
+    candidate_dirs = [get_path("tools_root", ".")]
+    fo4_root = get_path("fo4_root", "")
+    if str(fo4_root):
+        candidate_dirs.append(fo4_root / "Papyrus Compiler")
+    for env_key in ("ProgramFiles(x86)", "ProgramFiles"):
+        pf = os.environ.get(env_key, "")
+        if pf:
+            candidate_dirs.append(Path(pf) / "Steam" / "steamapps" / "common" / "Fallout 4" / "Papyrus Compiler")
     for d in candidate_dirs:
         exe = d / "PapyrusCompiler.exe"
         if exe.is_file():
             return exe
-    raise FileNotFoundError("PapyrusCompiler.exe not found in known locations")
+    which_exe = shutil.which("PapyrusCompiler.exe")
+    if which_exe:
+        return Path(which_exe)
+    raise FileNotFoundError("PapyrusCompiler.exe not found; set LIBNASTY_PAPYRUS_COMPILER or configure papyrus_compiler")
 
 
 def find_vanilla_script_paths() -> list[Path]:
-    base_paths = [
-        Path(r"C:\Program Files (x86)\Steam\steamapps\common\Fallout 4\Data\Scripts\Source"),
-        Path(r"C:\Program Files\Steam\steamapps\common\Fallout 4\Data\Scripts\Source"),
-        Path(r"D:\Fallout 4\Data\Scripts\Source"),
-    ]
+    base_paths = []
+    fo4_root = get_path("fo4_root", "")
+    if str(fo4_root):
+        base_paths.append(fo4_root / "Data" / "Scripts" / "Source")
+    for env_key in ("ProgramFiles(x86)", "ProgramFiles"):
+        pf = os.environ.get(env_key, "")
+        if pf:
+            base_paths.append(Path(pf) / "Steam" / "steamapps" / "common" / "Fallout 4" / "Data" / "Scripts" / "Source")
     return [p for p in base_paths if p.is_dir()]
 
 
@@ -238,8 +261,8 @@ def main() -> None:
     parser.add_argument("--output-dir", default="")
     parser.add_argument("--compiler", default="")
     parser.add_argument("--flags", default=r"Institute_Papyrus_Flags.flg")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
+    parser.add_argument("--cleanup-log", default=str(get_path("tools_root", ".") / "_cleanup-log.csv"))
+    parser.add_argument("--db", default=str(get_path("duckdb_path", "suite-index.duckdb")))
     args = parser.parse_args()
 
     source_dir = Path(args.source_dir)
@@ -249,8 +272,7 @@ def main() -> None:
     if args.output_dir:
         output_dir = Path(args.output_dir)
     else:
-        output_dir = Path(rf"F:\Claude\Staging\MO2_{project}\Scripts")
-        output_dir = output_dir.replace("project", args.project)
+        output_dir = get_path("outputs_root", ".") / "Staging" / f"MO2_{args.project}" / "Scripts"
 
     if args.compiler:
         compiler_path = Path(args.compiler)
@@ -259,7 +281,7 @@ def main() -> None:
 
     flags_file = args.flags
     if not Path(flags_file).is_file():
-        candidate = Path(r"F:\Claude\Tools") / flags_file
+        candidate = get_path("tools_root", ".") / flags_file
         if candidate.is_file():
             flags_file = str(candidate)
 
@@ -267,7 +289,7 @@ def main() -> None:
     db_path = Path(args.db)
     init_papyrus_db(db_path)
 
-    imports_path = Path(r"F:\Claude\Script Library\papyrus_imports.json")
+    imports_path = get_path("script_lib", ".") / "papyrus_imports.json"
     import_paths = load_papyrus_imports(imports_path)
 
     envelope = compile_papyrus_batch(

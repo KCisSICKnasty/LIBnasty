@@ -9,10 +9,10 @@ recording SHA-256 hashes and CC0 provenance in LICENSE_LEDGER.csv.
 Usage:
   py -3 fetch_cc0_assets.py search --source both --type textures --query "rusted metal"
   py -3 fetch_cc0_assets.py search --source polyhaven --type models --query "lantern"
-  py -3 fetch_cc0_assets.py download --source polyhaven --id "rusty_metal_02" --res 2k --out "D:\\Claude\\radhorses\\stage_assets"
-  py -3 fetch_cc0_assets.py download --source ambientcg --id "Metal034" --res 2K-PNG --out "D:\\Claude\\radhorses\\stage_assets"
+  py -3 fetch_cc0_assets.py download --source polyhaven --id "rusty_metal_02" --res 2k --out "<out_dir>"
+  py -3 fetch_cc0_assets.py download --source ambientcg --id "Metal034" --res 2K-PNG --out "<out_dir>"
 
-Catalog reference: F:\\Claude\\Resource Library\\ASSET-SOURCES-100.md (rows 1, 2).
+Catalog reference: ASSET-SOURCES-100.md (rows 1, 2).
 """
 
 from __future__ import annotations

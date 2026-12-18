@@ -7,9 +7,9 @@ Outputs:
   - <name>_n.dds  -> BC5_UNORM (DirectX Tangent-Space Normal; auto-flips Y if OpenGL normal)
   - <name>_s.dds  -> BC5_UNORM (FO4 2-channel Specular/Gloss: R=Specular/Metal, G=1-Roughness)
 
-Resolves texconv.exe dynamically from D:\\Claude\\resolve_tools.py or D:\\Claude\\tools.json.
+Resolves texconv.exe dynamically from resolve_tools.py or tools.json.
 
-Catalog reference: F:\\Claude\\Resource Library\\ASSET-SOURCES-200.md (rows 1, 2, 141-150).
+Catalog reference: ASSET-SOURCES-200.md (rows 1, 2, 141-150).
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 from config.libnasty_paths import get_path
 
-_TOOLS_ROOT = get_path("tools_root", r"D:\Claude")
+_TOOLS_ROOT = get_path("tools_root", ".")
 DEFAULT_RESOLVER = _TOOLS_ROOT / "resolve_tools.py"
 DEFAULT_TOOLS_JSON = _TOOLS_ROOT / "tools.json"
 
@@ -82,7 +82,7 @@ def resolve_texconv(explicit_path: Optional[Path] = None) -> Path:
         return Path(found)
 
     raise FileNotFoundError(
-        "Unable to locate texconv.exe via D:\\Claude\\resolve_tools.py, D:\\Claude\\tools.json, or PATH."
+        "Unable to locate texconv.exe via resolve_tools.py, tools.json, or PATH."
     )
 
 

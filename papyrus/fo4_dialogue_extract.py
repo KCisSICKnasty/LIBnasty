@@ -3,8 +3,14 @@ import datetime
 import hashlib
 import json
 import struct
+import sys
 import zlib
 from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+from config.libnasty_paths import get_path
 
 
 def compute_sha256(file_path: Path) -> str:
@@ -438,8 +444,8 @@ def extract_plugin_lines(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Resolve NPC_/VTYP speakers from ESP/ESL and export per-VoiceType --lines-json folders.")
     parser.add_argument("--plugin", required=True)
-    parser.add_argument("--out-root", default=r"F:\Claude\Staging\MO2_AI_Voice\by_voicetype")
-    parser.add_argument("--manifest", default=r"F:\Claude\Staging\MO2_AI_Voice\dialogue_extract_manifest.json")
+    parser.add_argument("--out-root", default=str(get_path("outputs_root", ".") / "Staging" / "MO2_AI_Voice" / "by_voicetype"))
+    parser.add_argument("--manifest", default=str(get_path("outputs_root", ".") / "Staging" / "MO2_AI_Voice" / "dialogue_extract_manifest.json"))
     parser.add_argument("--default-vtyp", default="NPCMCustomVoice")
     parser.add_argument("--default-speaker", default="chet_ref")
     parser.add_argument("--vtyp-map", default="")

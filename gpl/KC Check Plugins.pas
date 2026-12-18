@@ -75,7 +75,7 @@ procedure Finalize;
 var
   logPath: string;
 begin
-  logPath := 'F:\Claude\Staging\xEdit_Sandbox\Logs\KC_Check_Plugins.txt';
+  logPath := ProgramPath + 'KC_Check_Plugins.txt';
   sl.Add('ERRORS ' + IntToStr(errs));
   sl.Add('WARNINGS ' + IntToStr(warns));
   sl.SaveToFile(logPath);

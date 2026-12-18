@@ -6,9 +6,9 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 from config.libnasty_paths import get_path
 
-GAME = str(get_path('fo4_root', r'D:\SteamLibrary\steamapps\common\Fallout 4') / 'Data')
-MO2 = str(get_path('mo2_root', r'D:\SICKnasty Suite') / 'mods')
-OUT = str(get_path('tools_root', r'D:\Claude\tools') / 'cache' / 'asset_index.json.gz')
+GAME = str(get_path('fo4_root', '.') / 'Data')
+MO2 = str(get_path('mo2_root', '.') / 'mods')
+OUT = str(get_path('tools_root', '.') / 'cache' / 'asset_index.json.gz')
 
 def ba2_names(path):
     with open(path, 'rb') as f:

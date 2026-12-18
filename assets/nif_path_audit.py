@@ -11,7 +11,7 @@ Scans .nif meshes and .bgsm/.bgem material files for:
 
 Read-only. Never modifies the target. Outputs JSON and/or CSV reports.
 
-Catalog reference: F:\\Claude\\Resource Library\\ASSET-SOURCES-200.md (rows 191-192).
+Catalog reference: ASSET-SOURCES-200.md (rows 191-192).
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 from config.libnasty_paths import get_path
 
-_TOOLS_ROOT = get_path("tools_root", r"D:\Claude")
+_TOOLS_ROOT = get_path("tools_root", ".")
 DEFAULT_RESOLVER = _TOOLS_ROOT / "resolve_tools.py"
 DEFAULT_TOOLS_JSON = _TOOLS_ROOT / "tools.json"
 
