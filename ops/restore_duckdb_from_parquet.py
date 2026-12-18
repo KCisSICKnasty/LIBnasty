@@ -82,11 +82,22 @@ def restore_from_parquet(payload: dict, target_db: Path, dry_run: bool) -> dict:
 
 
 def main() -> None:
+    import os
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_backup_root = os.environ.get("LIBNASTY_DUCKDB_BACKUP_ROOT", str(get_path("outputs_root", ".") / "Backups" / "DuckDB"))
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_log = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+    report_dir = get_path("script_library", ".")
+
     parser = argparse.ArgumentParser(description="Disaster recovery: restore DuckDB from Parquet backup.")
     parser.add_argument("--backup-manifest", default=None)
-    parser.add_argument("--backup-root", default=r"E:\Claude\Backups\DuckDB")
-    parser.add_argument("--target-db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--backup-root", default=default_backup_root)
+    parser.add_argument("--target-db", default=default_db)
+    parser.add_argument("--cleanup-log", default=default_log)
+    parser.add_argument("--report-dir", default=str(report_dir))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -116,7 +127,7 @@ def main() -> None:
     manifest_sha256 = hashlib.sha256(json.dumps(report, indent=2, sort_keys=True).encode("utf-8")).hexdigest().lower()
     envelope = {"manifest_sha256": manifest_sha256, "payload": report}
 
-    report_dir = Path(r"F:\Claude\Script Library")
+    report_dir = Path(args.report_dir)
     stamp = utc_now.replace(":", "-").replace(".", "-")
     report_path = report_dir / f"duckdb_restore_report_{stamp}.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)

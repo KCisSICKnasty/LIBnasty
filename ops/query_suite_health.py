@@ -24,9 +24,16 @@ def append_cleanup_log(log_path: Path, timestamp: str, report_path: Path, manife
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_log = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+
     parser = argparse.ArgumentParser(description="Audit KCisSICKnasty Suite health from DuckDB telemetry.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--cleanup-log", default=default_log)
     parser.add_argument("--fail-on-issues", action="store_true")
     args = parser.parse_args()
 

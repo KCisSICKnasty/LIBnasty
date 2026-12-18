@@ -1,10 +1,15 @@
 import os, re, sys, json, zipfile, shutil, hashlib, csv, datetime, subprocess, urllib.request, urllib.error
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.libnasty_paths import get_path
 
 REPOS = sys.argv[2:]
 DEST_ROOT = sys.argv[1]
-CATALOG = r"F:\Claude\Script Library\catalog.json"
-README = r"F:\Claude\Script Library\README.md"
-LOG = r"D:\Claude\_cleanup-log.csv"
+SCRIPT_LIB = get_path("script_library", ".")
+CATALOG = str(SCRIPT_LIB / "catalog.json")
+README = str(SCRIPT_LIB / "README.md")
+LOG = str(get_path("outputs_root", ".") / "_cleanup-log.csv")
 UA = {"User-Agent": "kc-toolkit-updater", "Accept": "application/vnd.github+json"}
 MAX_MB = 400
 SIG = [("GNU GENERAL PUBLIC LICENSE", "Version 3", "GPL-3.0"), ("GNU GENERAL PUBLIC LICENSE", "Version 2", "GPL-2.0"),

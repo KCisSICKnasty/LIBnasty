@@ -154,11 +154,20 @@ def sync_all_forks(
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_tools_json = str(get_path("outputs_root", ".") / "tools.json")
+    default_log = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+    default_manifest = str(get_path("script_library", ".") / "github_fork_sync_manifest.json")
+
     parser = argparse.ArgumentParser(description="Fetch upstream updates across forked KCisSICKnasty repositories and sync tools.json.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--tools-json", default=r"D:\Claude\tools.json")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\github_fork_sync_manifest.json")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--tools-json", default=default_tools_json)
+    parser.add_argument("--cleanup-log", default=default_log)
+    parser.add_argument("--manifest", default=default_manifest)
     parser.add_argument("--push-fork", action="store_true")
     args = parser.parse_args()
 

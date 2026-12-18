@@ -24,10 +24,19 @@ def append_cleanup_log(log_path: Path, timestamp: str, report_path: Path, manife
 
 
 def main() -> None:
+    import os
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_log = str(get_path("tools_root", ".") / "_cleanup-log.csv")
+    default_agents = os.environ.get("LIBNASTY_AGENTS_CONFIG", str(get_path("outputs_root", ".") / "Agents" / "registry" / "agents.json"))
+
     parser = argparse.ArgumentParser(description="Sync MCP configurations across all registered agents.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--cleanup-log", default=r"F:\Claude\Tools\_cleanup-log.csv")
-    parser.add_argument("--agents-config", default=r"F:\Claude\Agents\registry\agents.json")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--cleanup-log", default=default_log)
+    parser.add_argument("--agents-config", default=default_agents)
     args = parser.parse_args()
 
     utc_now = datetime.datetime.now(datetime.timezone.utc).isoformat()

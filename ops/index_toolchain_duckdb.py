@@ -258,9 +258,16 @@ def ingest_toolchain_manifest(db_path: Path, setup_manifest_path: Path) -> dict:
 
 
 def main() -> None:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from config.libnasty_paths import get_path
+
+    default_db = str(get_path("duckdb_path", "suite-index.duckdb"))
+    default_manifest = str(get_path("script_library", ".") / "toolchain_setup_manifest.json")
+
     parser = argparse.ArgumentParser(description="Ingest toolchain_setup_manifest.json into suite-index.duckdb and cross-link github_forks.")
-    parser.add_argument("--db", default=r"D:\Claude\suite-index.duckdb")
-    parser.add_argument("--manifest", default=r"F:\Claude\Script Library\toolchain_setup_manifest.json")
+    parser.add_argument("--db", default=default_db)
+    parser.add_argument("--manifest", default=default_manifest)
     args = parser.parse_args()
 
     stats = ingest_toolchain_manifest(

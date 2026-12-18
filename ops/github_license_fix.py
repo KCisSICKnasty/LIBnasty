@@ -1,6 +1,10 @@
-import json, zipfile, re
+import json, sys, zipfile, re
+from pathlib import Path
 
-CATALOG = r"F:\Claude\Script Library\catalog.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config.libnasty_paths import get_path
+
+CATALOG = str(Path(sys.argv[1]) if len(sys.argv) > 1 else get_path("script_library", ".") / "catalog.json")
 cat = json.load(open(CATALOG, encoding="utf-8"))
 SIG = [("GNU GENERAL PUBLIC LICENSE", "Version 3", "GPL-3.0"), ("GNU GENERAL PUBLIC LICENSE", "Version 2", "GPL-2.0"),
        ("GNU LESSER GENERAL PUBLIC LICENSE", "", "LGPL"), ("MIT License", "", "MIT"), ("Apache License", "", "Apache-2.0"),
