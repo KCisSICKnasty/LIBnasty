@@ -33,7 +33,9 @@ Script library for Fallout 4 modding, asset pipelines, plugin/BA2 inspection, au
 - `papyrus/CustomRemap.py` â€” Custom Papyrus/identifier remapping helper for Fallout 4 script workflows.
 
 ### QA & Validation (`qa/`)
-- `qa/Audit-SuiteIntegrity.py` â€” Binary plugin integrity scanner checking masters, ESL headers, model/script references, and suite-wide consistency.
+- `qa/Audit-SuiteIntegrity.py` â€” Binary plugin integrity scanner checking masters, ESL headers, model/script references, and suite-wide consistency. ITM check compares each override with the previous override in its master chain, so deliberate reverts are not flagged.
+- `gpl/KC ITM List.pas` — xEdit script listing each override's conflict status (ITM vs ITM that reverts a later master).
+- `gpl/KC Deep Audit.pas` — xEdit script running Check() on every element of the target plugins and listing links into non-base masters.
 - `qa/run_xedit_suite_check.py` â€” Headless sandboxed xEdit validation runner wrapping `KC Check Plugins.pas` with optional DuckDB recording and Mutagen fallback.
 - `qa/verify_all_manifests.py` â€” Verifies SHA-256 `manifest_sha256` envelopes across workspace roots and logs results to DuckDB.
 - `qa/release_audit.py` & `qa/release_qc.py` â€” Automated release packaging and QC checks parameterized via `config/libnasty_paths.py`.

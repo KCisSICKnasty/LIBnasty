@@ -257,41 +257,69 @@ def vanilla_assets():
     return names
 
 
-def itm_check(plugins):
-    want = defaultdict(set)
-    for p in plugins.values():
-        for (m, k), (t, _, _) in p.overrides.items():
-            if m in VANILLA and t.encode() not in SKIP_ITM_TYPES:
-                want[m].add(k)
+def scan_bodies(name, wanted):
+    path = DATA / name
+    if not path.exists():
+        return None
+    data = path.read_bytes()
+    size = struct.unpack_from("<I", data, 4)[0]
+    masters = []
+    i = 24
+    while i < 24 + size:
+        st = data[i:i + 4]
+        sl = struct.unpack_from("<H", data, i + 4)[0]
+        if st == b"MAST":
+            masters.append(data[i + 6:i + 6 + sl].rstrip(b"\0").decode("cp1252").lower())
+        i += 6 + sl
     found = {}
-    for m, keys in want.items():
-        path = DATA / m
-        if not path.exists():
+    pos = 24 + size
+    while pos < len(data):
+        if data[pos:pos + 4] == b"GRUP":
+            pos += 24
             continue
-        data = path.read_bytes()
-        size = struct.unpack_from("<I", data, 4)[0]
-        pos = 24 + size
-        stack = [len(data)]
-        while pos < len(data):
-            if data[pos:pos + 4] == b"GRUP":
-                pos += 24
-                continue
-            rsize, flags, fid = struct.unpack_from("<III", data, pos + 4)
-            k = fid & 0xFFFFFF
-            if k in keys:
-                body = data[pos + 24: pos + 24 + rsize]
-                if flags & 0x40000:
-                    try:
-                        body = zlib.decompress(body[4:])
-                    except zlib.error:
-                        body = None
-                found[(m, k)] = body
-            pos += 24 + rsize
-    itms = defaultdict(list)
+        rsize, flags, fid = struct.unpack_from("<III", data, pos + 4)
+        idx = fid >> 24
+        owner = masters[idx] if idx < len(masters) else name
+        key = (owner, fid & 0xFFFFFF)
+        if key in wanted:
+            body = data[pos + 24: pos + 24 + rsize]
+            if flags & 0x40000:
+                try:
+                    body = zlib.decompress(body[4:])
+                except zlib.error:
+                    body = None
+            found[key] = body
+        pos += 24 + rsize
+    return found
+
+
+def itm_check(plugins):
+    cands = []
     for p in plugins.values():
         for (m, k), (t, body, flags) in p.overrides.items():
-            if (m, k) in found and found[(m, k)] is not None and found[(m, k)] == body:
-                itms[p.name].append(f"{m}:{k:06X} {t}")
+            if m in VANILLA and t.encode() not in SKIP_ITM_TYPES and m in p.masters:
+                cands.append((p, m, k, t, body))
+    wanted = defaultdict(set)
+    for p, m, k, t, body in cands:
+        for mm in p.masters[p.masters.index(m):]:
+            if mm not in plugins:
+                wanted[mm].add((m, k))
+    scanned = {name: scan_bodies(name, keys) for name, keys in wanted.items()}
+    itms = defaultdict(list)
+    for p, m, k, t, body in cands:
+        prev = None
+        unknown = False
+        for mm in p.masters[p.masters.index(m):]:
+            if mm in plugins:
+                hit = plugins[mm].overrides.get((m, k))
+                if hit is not None:
+                    prev = hit[1]
+            elif scanned.get(mm) is None:
+                unknown = True
+            elif (m, k) in scanned[mm]:
+                prev = scanned[mm][(m, k)]
+        if not unknown and prev is not None and prev == body:
+            itms[p.name].append(f"{m}:{k:06X} {t}")
     return itms
 
 
