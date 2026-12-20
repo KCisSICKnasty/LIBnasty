@@ -1,0 +1,91 @@
+set windows-shell := ["pwsh", "-NoProfile", "-Command"]
+
+default:
+    @just --list
+
+health:
+    pwsh -NoProfile -File D:\Claude\Test-FO4Environment.ps1
+
+dry-run-installers:
+    pwsh -NoProfile -File D:\Claude\Install-FO4AgentStack.ps1 -DryRun
+    pwsh -NoProfile -File D:\Claude\Install-FO4ExtendedStack100.ps1 -DryRun
+
+dry-run-audit:
+    pwsh -NoProfile -File D:\Claude\Resolve-FO4Tools.ps1
+    pwsh -NoProfile -File D:\Claude\Invoke-SweepBatchAudit.ps1
+
+test-audit:
+    D:\Claude\.venv-audit\Scripts\pytest.exe -q D:\Claude\test_pydantic_ai_agent_offline_test_model.py
+
+sn := "D:\\Claude\\_Tools\\venv\\Scripts\\python.exe D:\\Claude\\_Tools\\scripts\\sn.py"
+audit := "D:\\Claude\\_Tools\\venv\\Scripts\\python.exe D:\\Claude\\_Tools\\scripts\\Audit-SuiteIntegrity.py"
+
+# Compile a project's .psc sources (verify only, output to _Tools\out)
+compile-papyrus mod:
+    {{sn}} compile-papyrus "{{mod}}"
+
+# rg over vanilla + F4SE script sources
+search-scripts pattern:
+    {{sn}} search-scripts "{{pattern}}"
+
+# Spriggit YAML dump of the project's plugin into <mod>\Spriggit
+serialize mod:
+    {{sn}} serialize "{{mod}}"
+
+serialize-esp mod: (serialize mod)
+
+verify-textures mod:
+    {{sn}} verify-textures "{{mod}}"
+
+convert-textures mod:
+    {{sn}} convert-textures "{{mod}}"
+
+optimize-textures mod: (convert-textures mod) (verify-textures mod)
+
+validate-nifs mod:
+    {{sn}} validate-nifs "{{mod}}"
+
+process-audio mod:
+    {{sn}} process-audio "{{mod}}"
+
+build-f4se mod:
+    {{sn}} build-f4se "{{mod}}"
+
+build-previs mod:
+    {{sn}} build-previs "{{mod}}"
+
+# Pack Main/Textures BA2 (v8) from <mod>\Data or a given stage folder
+pack-ba2 mod stage="":
+    {{sn}} pack-ba2 "{{mod}}" {{stage}}
+
+check-esl mod:
+    {{sn}} check-esl "{{mod}}"
+
+lint-assets mod:
+    {{sn}} lint-assets "{{mod}}"
+
+build mod:
+    {{sn}} build "{{mod}}"
+
+package mod:
+    {{sn}} package "{{mod}}"
+
+test-all mod:
+    {{sn}} test-all "{{mod}}"
+
+audit-workspace:
+    {{sn}} audit-workspace
+
+# Whole-Suite FormID/ESL/master/ITM/UDR/override/asset audit -> D:\Claude\SUITE_AUDIT_REPORT.md
+audit-suite:
+    {{audit}}
+
+check-conflicts mod:
+    {{audit}} --mod "{{mod}}"
+
+# Runtime smoke test. Launching the game needs KC's OK each time (the hidden launch grabs the mouse).
+smoketest mod:
+    pwsh -NoProfile -File D:\Claude\_Tools\scripts\Invoke-SmokeTest.ps1 -Mod "{{mod}}"
+
+smoketest-all:
+    pwsh -NoProfile -File D:\Claude\_Tools\scripts\Invoke-SmokeTest.ps1 -All

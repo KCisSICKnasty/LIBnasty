@@ -1,0 +1,39 @@
+repos:
+  - repo: local
+    hooks:
+      - id: spriggit-auto-serialize
+        name: spriggit auto-serialize
+        entry: pwsh -NoProfile -File D:/Claude/_Tools/hooks/check-spriggit-sync.ps1
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: papyrus-compile-check
+        name: papyrus compile check
+        entry: pwsh -NoProfile -File D:/Claude/_Tools/hooks/check-papyrus.ps1
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: nifscan-mesh-check
+        name: nif header check
+        entry: pwsh -NoProfile -File D:/Claude/_Tools/hooks/check-nif.ps1
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: dds-format-check
+        name: dds format check
+        entry: pwsh -NoProfile -File D:/Claude/_Tools/hooks/check-dds.ps1
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: config-and-fomod-lint
+        name: json/xml/ini/fomod lint
+        entry: pwsh -NoProfile -File D:/Claude/_Tools/hooks/check-configs.ps1
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: lfs-and-path-lint
+        name: path and binary lint
+        entry: pwsh -NoProfile -File D:/Claude/_Tools/hooks/check-lfs-and-paths.ps1
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,20 @@
+version: "3"
+
+tasks:
+  health:
+    cmds:
+      - pwsh -NoProfile -File D:\Claude\Test-FO4Environment.ps1
+
+  dry-run-installers:
+    cmds:
+      - pwsh -NoProfile -File D:\Claude\Install-FO4AgentStack.ps1 -DryRun
+      - pwsh -NoProfile -File D:\Claude\Install-FO4ExtendedStack100.ps1 -DryRun
+
+  dry-run-audit:
+    cmds:
+      - pwsh -NoProfile -File D:\Claude\Resolve-FO4Tools.ps1
+      - pwsh -NoProfile -File D:\Claude\Invoke-SweepBatchAudit.ps1
+
+  test-audit:
+    cmds:
+      - D:\Claude\.venv-audit\Scripts\pytest.exe -q D:\Claude\test_pydantic_ai_agent_offline_test_model.py
