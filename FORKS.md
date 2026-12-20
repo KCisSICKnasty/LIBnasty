@@ -73,3 +73,4 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/F4-FPInertiaF4SE` (branch `kc/sicknasty`, `84022ff`) — upstream: `DCCStudios/F4-FPInertiaF4SE`
 - `KCisSICKnasty/fallout4-house-rules` — upstream: `northaxosky/fallout4-house-rules`
 - `KCisSICKnasty/F4-FPCameraOverhaul` (branch `kc/sicknasty`) — upstream: `DCCStudios/F4-FPCameraOverhaul`
+- `haa-gg/fallout-london-installer` (fork `KCisSICKnasty/fallout-london-installer`, local clone `haa-gg__fallout-london-installer`, reference only, upstream push disabled) — reference for isolated OG/NG installs: DepotDownloader + SHA-1 verify, save/INI profile swapping, HangRescue/FixCanResumeStack DLLs
