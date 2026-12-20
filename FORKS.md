@@ -65,3 +65,11 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 ### system_utility (2)
 - [hdr-switch](https://github.com/KCisSICKnasty/hdr-switch.git) ? upstream: https://github.com/sayngwyn/hdr-switch.git
 - [refresh-switch](https://github.com/KCisSICKnasty/refresh-switch.git) ? upstream: https://github.com/sayngwyn/refresh-switch.git
+
+## Added 2026-12-20
+- `KCisSICKnasty/ENB-HelperAE-for-Fallout-4` (branch `kc/ae-1.11.240`, `7e1fbe1`) — upstream: `lelsliem/ENB-HelperAE-for-Fallout-4`
+- `KCisSICKnasty/fallout4-community-shaders` — upstream: `northaxosky/fallout4-community-shaders`
+- `KCisSICKnasty/F4Multiplayer` (local clone `Jolley71717__F4Multiplayer`, branch `kc/anachronist`) — upstream: `Jolley71717/F4Multiplayer`
+- `KCisSICKnasty/F4-FPInertiaF4SE` (branch `kc/sicknasty`, `84022ff`) — upstream: `DCCStudios/F4-FPInertiaF4SE`
+- `KCisSICKnasty/fallout4-house-rules` — upstream: `northaxosky/fallout4-house-rules`
+- `KCisSICKnasty/F4-FPCameraOverhaul` (branch `kc/sicknasty`) — upstream: `DCCStudios/F4-FPCameraOverhaul`
