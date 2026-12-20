@@ -39,9 +39,11 @@ Script library for Fallout 4 modding, asset pipelines, plugin/BA2 inspection, au
 - `qa/release_audit.py` & `qa/release_qc.py` — Automated release packaging and QC checks parameterized via `config/libnasty_paths.py`.
 - `qa/Test-FO4Environment.ps1` & `qa/Invoke-SweepBatchAudit.ps1` — Environment health checks and batch sweep auditing.
 
-### Ops & Setup (`ops/`)
+### Ops, Native & Setup (`ops/`, `native/`, root)
 - `ops/organize_f_claude_dirs.py` — Workspace directory organizer wired to `config/libnasty_paths.py`.
 - `ops/Install-FO4AgentStack.ps1` & `ops/Install-FO4ExtendedStack100.ps1` — Automated toolchain setup scripts.
+- `native/kc_collision.h` — Comment-free shared AE player/actor collision hook header for cross-DLL coordination (e.g., `Necessity` / `FCOMiC`).
+- `parse_nexus_permissions.py` & `test_permissions_trigger.ps1` — Nexus permissions sweep parser producing `permissions_manifest.v1.json` plus its dry-run/live verification script.
 
 ## Configuration & Companion Repos
 
@@ -54,4 +56,4 @@ Script library for Fallout 4 modding, asset pipelines, plugin/BA2 inspection, au
 - `gpl/` directory: **GPL-3.0-only** isolated boundary (`gpl/LICENSE`).
 - Author credit: `kcissicknasty`.
 - Code standard: zero inline/block comments across authored scripts (enforced by `.github/workflows/ci.yml`; shebangs, `#requires`, and here-string literals preserved).
-- Integrity manifest: `MANIFEST.sha256` (212 tracked entries).
+- Integrity manifest: `MANIFEST.sha256` (221 tracked entries).
