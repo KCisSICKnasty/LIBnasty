@@ -123,3 +123,17 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/what-am-i-looking-at` — FO4 + Skyrim mesh/texture console inspector — upstream: `sayngwyn/what-am-i-looking-at`
 - `KCisSICKnasty/sayngwyn-theme` — MO2 dark theme — upstream: `sayngwyn/sayngwyn-theme`
 - SKSE port references (kept): `dont-say-it-again`, `followers-follow`, `im-using-this-now` (`sayngwyn`)
+
+### Active Pushed Branches (2026-12-21)
+- `KCisSICKnasty/papyrus-lint-action` (`sicknasty` @ `39f43b5`) — configurable `repo` input, `sicknasty-fo4.config.json` v1.2.0 (`memory_backend: agents_inbox`, `backup_root: E:\Claude\backup`)
+- `KCisSICKnasty/what-am-i-looking-at` (`kc/sicknasty` @ `c4aff9b`) — `Build-FO4.ps1` zero-comment VS/cache auto-detecting wrapper
+- `KCisSICKnasty/fallout4-house-rules` (`kc/sicknasty` @ `adc2ab8`) — `package/frontends/dmui/F4SE/Plugins/HouseRules/Presets/SICKnasty.ini`
+- `KCisSICKnasty/Fallout4-SimpleAimAssist` (`kc/sicknasty` @ `04ce1d6`) — `Source/build_papyrus.ps1` path auto-detection
+- `KCisSICKnasty/CALIBER-Damage-Overhaul` (`kc/sicknasty` @ `e5a1321`) — `Settings.cs` typo fix + `Build-Caliber.ps1`
+- `KCisSICKnasty/Fallout4-AozoraLightGameplayTweaks` (`kc/sicknasty` @ `6d6fe8c`) — parameterized `tools/SetAozoraLGTGlobalDefaults.ps1` (`-Backup`, `-DryRun`)
+- `KCisSICKnasty/fallout4-lucy-ai-companion` (`kc/sicknasty` @ `0d3c9ea`) — `english_edition/Run-LucyBridge.ps1`
+- `KCisSICKnasty/FO4_RealThrowingWeapons` (`kc/sicknasty` @ `2b5e2ce`) — `Check-RTWDuplicates.ps1`
+- `KCisSICKnasty/RuntimeBaker` (`kc/sicknasty` @ `0c3df4a`) — `Build-RuntimeBaker.ps1`
+- `KCisSICKnasty/Faster-Shadows` (`kc/sicknasty` @ `75b9297`) — `Build-FasterShadows.ps1`
+- `KCisSICKnasty/PowerGridDoctor` (`kc/sicknasty` @ `b739c66`) — `Build-PowerGridDoctor.ps1`
+- `KCisSICKnasty/mo2-bulk-update-manager` (`kc/sicknasty` @ `01a711f`) — `Test-MO2BulkUpdateManager.ps1`
