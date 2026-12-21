@@ -141,3 +141,7 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/BuildingBudgetExtender` (`kc/sicknasty` @ `c74eee0`) — `Build-BuildingBudgetExtender.ps1`
 - `KCisSICKnasty/TPSAimFix` (`kc/sicknasty` @ `90b19c4`) — `Build-TPSAimFix.ps1`
 - `KCisSICKnasty/fo4-use-furniture-in-power-armor` (`kc/sicknasty` @ `1169922`) — `Build-UseFurnitureInPowerArmor.ps1`
+- `KCisSICKnasty/JumpVATS` (`kc/sicknasty` @ `a04f817`) — `Build-JumpVATS.ps1`
+- `KCisSICKnasty/DamageConsole` (`kc/sicknasty` @ `7cfdd78`) — `Build-DamageConsole.ps1`
+- `KCisSICKnasty/CollectiveModdingToolkit` (`kc/sicknasty` @ `871d515`) — `Build-CMT.ps1`
+- `KCisSICKnasty/F4Forge` (`kc/sicknasty` @ `cbae9c5`) — `Build-F4Forge.ps1`
