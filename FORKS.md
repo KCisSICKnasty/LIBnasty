@@ -74,3 +74,42 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/fallout4-house-rules` — upstream: `northaxosky/fallout4-house-rules`
 - `KCisSICKnasty/F4-FPCameraOverhaul` (branch `kc/sicknasty`) — upstream: `DCCStudios/F4-FPCameraOverhaul`
 - `haa-gg/fallout-london-installer` (fork `KCisSICKnasty/fallout-london-installer`, local clone `haa-gg__fallout-london-installer`, reference only, upstream push disabled) — reference for isolated OG/NG installs: DepotDownloader + SHA-1 verify, save/INI profile swapping, HangRescue/FixCanResumeStack DLLs
+
+### FO4/Modding Intake Batch (2026-12-20, `fork_fo4_candidates.ps1`)
+- `KCisSICKnasty/MentatsF4SE` (fo4_f4se, MIT, remote fork) ? upstream: `bransfl/MentatsF4SE`
+- `KCisSICKnasty/PowerGridDoctor` (fo4_f4se, GPL-3.0, remote fork) ? upstream: `eblettry/PowerGridDoctor`
+- `KCisSICKnasty/f4se-plugin-rs` (fo4_f4se, GPL-3.0, remote fork) ? upstream: `Elvyria/f4se-plugin-rs`
+- `KCisSICKnasty/AdvArrayLib` (fo4_papyrus, WTFPL, remote fork) ? upstream: `EyeDeck/AdvArrayLib`
+- `KCisSICKnasty/f4se-code` (fo4_f4se, MIT, remote fork) ? upstream: `icodei/f4se-code`
+- `KCisSICKnasty/FreezeLogger` (fo4_f4se, MIT, remote fork) ? upstream: `nwn900/FreezeLogger`
+- `KCisSICKnasty/ResaverPP` (fo4_save, Apache-2.0, already forked) ? upstream: `Tonycubed2/ResaverPP`
+- `KCisSICKnasty/HookMap` (fo4_f4se, MIT, already forked) ? upstream: `Tonycubed2/HookMap`
+- `KCisSICKnasty/LighthousePapyrusExtender` (fo4_papyrus, GPL-3.0, remote fork) ? upstream: `GELUXRUM/LighthousePapyrusExtender`
+- `KCisSICKnasty/BakaFramework` (fo4_f4se, GPL-3.0, remote fork) ? upstream: `shad0wshayd3-FO4/BakaFramework`
+- `KCisSICKnasty/F4Forge` (fo4_tooling, MIT, remote fork) ? upstream: `evgeniy-kryazhev/F4Forge`
+- `KCisSICKnasty/nifly` (fo4_mesh, GPL-3.0, remote fork) ? upstream: `ousnius/nifly`
+- `KCisSICKnasty/NiflySharp` (fo4_mesh, GPL-3.0, remote fork) ? upstream: `ousnius/NiflySharp`
+- `KCisSICKnasty/nifxml` (fo4_mesh, GPL-3.0, remote fork) ? upstream: `niftools/nifxml`
+- `KCisSICKnasty/fo76utils` (fo4_tool, MIT, remote fork) ? upstream: `fo76utils/fo76utils`
+- `KCisSICKnasty/Mutagen` (modding_framework, GPL-3.0, remote fork) ? upstream: `Mutagen-Modding/Mutagen`
+- `KCisSICKnasty/Spriggit` (fo4_plugin, GPL-3.0, remote fork) ? upstream: `Mutagen-Modding/Spriggit`
+- `KCisSICKnasty/TES5Edit` (xedit, MPL-2.0, remote fork) ? upstream: `TES5Edit/TES5Edit`
+- `KCisSICKnasty/jpexs-decompiler` (fo4_ui, GPL-3.0, remote fork) ? upstream: `jindrapetrik/jpexs-decompiler`
+- `KCisSICKnasty/Blender-DDS-Addon` (blender_3d, MIT, remote fork) ? upstream: `matyalatte/Blender-DDS-Addon`
+- `KCisSICKnasty/BGS` (fo4_tool, MIT, remote fork) ? upstream: `G-A-R-D-E-N/BGS`
+- `KCisSICKnasty/StarfieldVoiceTool` (audio_voice, MIT, remote fork) ? upstream: `yak3d/StarfieldVoiceTool`
+- `KCisSICKnasty/BehaviorNodeGraphTool` (fo4_anim, MIT, remote fork) ? upstream: `NeoExperiences/BehaviorNodeGraphTool`
+- `KCisSICKnasty/MipFlooding` (fo4_texture, AGPL-3.0, remote fork) ? upstream: `secarri/MipFlooding`
+- `KCisSICKnasty/FidelityFX-CLI` (graphics_tool, MIT, remote fork) ? upstream: `GPUOpen-Effects/FidelityFX-CLI`
+- `KCisSICKnasty/upscayl` (graphics_tool, AGPL-3.0, remote fork) ? upstream: `upscayl/upscayl`
+- `KCisSICKnasty/Real-ESRGAN` (graphics_tool, BSD-3-Clause, remote fork) ? upstream: `xinntao/Real-ESRGAN`
+- `KCisSICKnasty/OpenPapyrus` (fo4_papyrus, MIT, remote fork) ? upstream: `fireundubh/OpenPapyrus`
+- `KCisSICKnasty/libpapyrus` (fo4_papyrus, GPL-3.0, remote fork) ? upstream: `vasama/libpapyrus`
+- `KCisSICKnasty/PapyrusCommonLibraryF4` (fo4_papyrus, MIT, remote fork) ? upstream: `LucaDotGit/PapyrusCommonLibraryF4`
+- `KCisSICKnasty/Standalone_FOMOD_Installer_Dylbill` (modding_tool, GPL-3.0, remote fork) ? upstream: `Dylbill-Iroh/Standalone_FOMOD_Installer_Dylbill`
+- `KCisSICKnasty/FO4_Overlays` (fo4_ui, MIT, already forked) ? upstream: `Scrivener07/FO4_Overlays`
+- `KCisSICKnasty/Fallout4WheelMenu-Native` (fo4_ui, GPL-3.0, remote fork) ? upstream: `wushen233/Fallout4WheelMenu-Native`
+- `KCisSICKnasty/fo4-hud-messages-fix` (fo4_ui, Unlicense, remote fork) ? upstream: `victor-ai-mods/fo4-hud-messages-fix`
+- `KCisSICKnasty/pipboy` (fo4_ui, GPL-3.0, remote fork) ? upstream: `NimVek/pipboy`
+- `KCisSICKnasty/pipboycli` (fo4_ui, BSD-3-Clause, remote fork) ? upstream: `RobCoIndustries/pipboycli`
+- `KCisSICKnasty/pipboylib` (fo4_ui, Apache-2.0, remote fork) ? upstream: `RobCoIndustries/pipboylib`
