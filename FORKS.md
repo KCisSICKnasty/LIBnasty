@@ -145,3 +145,5 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/DamageConsole` (`kc/sicknasty` @ `7cfdd78`) — `Build-DamageConsole.ps1`
 - `KCisSICKnasty/CollectiveModdingToolkit` (`kc/sicknasty` @ `871d515`) — `Build-CMT.ps1`
 - `KCisSICKnasty/F4Forge` (`kc/sicknasty` @ `cbae9c5`) — `Build-F4Forge.ps1`
+- `KCisSICKnasty/Material-Map-Generator` (`kc/sicknasty` @ `8a9a581`) — `Invoke-MaterialMapGenerator.ps1`
+- `KCisSICKnasty/papyrus-lang` (`kc/sicknasty` @ `f6f7cd6`) — `Build-PapyrusLang.ps1`
