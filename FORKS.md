@@ -39,7 +39,6 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 
 ### fo4_f4se (4)
 - [Fallout4CoreFixes](https://github.com/KCisSICKnasty/Fallout4CoreFixes.git) ? upstream: https://github.com/Zzyxz/Fallout4CoreFixes.git
-- [GiddyUp2](https://github.com/KCisSICKnasty/GiddyUp2.git) ? upstream: https://github.com/Zzyxz/GiddyUp2.git
 - [PerformanceTuner](https://github.com/KCisSICKnasty/PerformanceTuner.git) ? upstream: https://github.com/Zzyxz/PerformanceTuner.git
 - [RobCo-Patcher](https://github.com/KCisSICKnasty/RobCo-Patcher.git) ? upstream: https://github.com/Zzyxz/RobCo-Patcher.git
 
@@ -113,3 +112,14 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/pipboy` (fo4_ui, GPL-3.0, remote fork) ? upstream: `NimVek/pipboy`
 - `KCisSICKnasty/pipboycli` (fo4_ui, BSD-3-Clause, remote fork) ? upstream: `RobCoIndustries/pipboycli`
 - `KCisSICKnasty/pipboylib` (fo4_ui, Apache-2.0, remote fork) ? upstream: `RobCoIndustries/pipboylib`
+
+### Integrated Tooling & Verified Reference Forks (2026-12-20)
+- `KCisSICKnasty/desktop-tutorial` — **Mossy AI Tutor** (Nexus `103695`, protected core fork) — upstream: `POINTYTHRUNDRA654/desktop-tutorial`
+- `KCisSICKnasty/papyrus-lint` — wired via `papyrus/Invoke-PapyrusLint.ps1` — upstream: `Idrinth/papyrus-lint`
+- `KCisSICKnasty/papyrus-lint-action` — CI lint reference — upstream: `Idrinth/papyrus-lint-action`
+- `KCisSICKnasty/K2040_xEdit_JSON_Exporter` — wired via `plugins/Export-PluginJson.ps1` — upstream: `Kamui2040/K2040_xEdit_JSON_Exporter`
+- `KCisSICKnasty/Converter.MarkdownToBBCode` — paired with `qa/Convert-NexusDescription.ps1` (wraps local `MarkdownToNexusModsBBCode`) — upstream: `BUTR/Converter.MarkdownToBBCode`
+- `KCisSICKnasty/K2040-QAM-Fusion` — Fusion Quick Attach Menu (Nexus `112806`) — upstream: `Kamui2040/K2040-QAM-Fusion`
+- `KCisSICKnasty/what-am-i-looking-at` — FO4 + Skyrim mesh/texture console inspector — upstream: `sayngwyn/what-am-i-looking-at`
+- `KCisSICKnasty/sayngwyn-theme` — MO2 dark theme — upstream: `sayngwyn/sayngwyn-theme`
+- SKSE port references (kept): `dont-say-it-again`, `followers-follow`, `im-using-this-now` (`sayngwyn`)
