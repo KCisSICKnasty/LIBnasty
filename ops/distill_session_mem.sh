@@ -2,7 +2,7 @@
 set -euo pipefail
 
 LOG_DIR="${1:-$HOME/.local/share/agent-sessions}"
-MEM_INBOX="/mnt/f/Claude/Resource Library/nowledge_mem_inbox"
+MEM_INBOX="/mnt/f/Claude/Agents/memory/inbox"
 STATE_FILE="$HOME/.local/state/distilled_sessions.idx"
 IDLE_MINUTES=15
 

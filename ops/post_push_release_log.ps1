@@ -1,7 +1,7 @@
 param(
     [string]$RepoRoot = (Get-Item ".").FullName,
     [string]$LogFile = $(if ($env:LIBNASTY_SYNC_LOG) { $env:LIBNASTY_SYNC_LOG } else { [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\Resource Library\agent_sync.log")) }),
-    [string]$InboxDir = $(if ($env:LIBNASTY_INBOX_DIR) { $env:LIBNASTY_INBOX_DIR } else { [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\Resource Library\nowledge_mem_inbox")) })
+    [string]$InboxDir = $(if ($env:LIBNASTY_INBOX_DIR) { $env:LIBNASTY_INBOX_DIR } else { [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\..\Agents\memory\inbox")) })
 )
 
 try {
