@@ -1,12 +1,12 @@
-# LIBnasty Companion Forks
+﻿# LIBnasty Companion Forks
 
 Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_reference`, and **13** `prune_keep_separate` forks.
 
 ## Authored SICKnasty Repositories
-- `KCisSICKnasty/CURATEnasty` — MO2 instance curation, safety, and profile authoring suite
-- `KCisSICKnasty/STAGEnasty` — standalone screenshot/scene staging studio
-- `KCisSICKnasty/MERGEnasty` — plugin merge and conflict-resolution toolkit
-- `KCisSICKnasty/Coyote-Tobacco-Chew` — Fallout 4 native F4SE mod source repository
+- `KCisSICKnasty/CURATEnasty` â€” MO2 instance curation, safety, and profile authoring suite
+- `KCisSICKnasty/STAGEnasty` â€” standalone screenshot/scene staging studio
+- `KCisSICKnasty/MERGEnasty` â€” plugin merge and conflict-resolution toolkit
+- `KCisSICKnasty/Coyote-Tobacco-Chew` â€” Fallout 4 native F4SE mod source repository
 
 ## Core Forks to Customize (`core_edit`)
 
@@ -66,13 +66,13 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - [refresh-switch](https://github.com/KCisSICKnasty/refresh-switch.git) ? upstream: https://github.com/sayngwyn/refresh-switch.git
 
 ## Added 2026-12-20
-- `KCisSICKnasty/ENB-HelperAE-for-Fallout-4` (branch `kc/ae-1.11.240`, `7e1fbe1`) — upstream: `lelsliem/ENB-HelperAE-for-Fallout-4`
-- `KCisSICKnasty/fallout4-community-shaders` — upstream: `northaxosky/fallout4-community-shaders`
-- `KCisSICKnasty/F4Multiplayer` (local clone `Jolley71717__F4Multiplayer`, branch `kc/anachronist`) — upstream: `Jolley71717/F4Multiplayer`
-- `KCisSICKnasty/F4-FPInertiaF4SE` (branch `kc/sicknasty`, `84022ff`) — upstream: `DCCStudios/F4-FPInertiaF4SE`
-- `KCisSICKnasty/fallout4-house-rules` — upstream: `northaxosky/fallout4-house-rules`
-- `KCisSICKnasty/F4-FPCameraOverhaul` (branch `kc/sicknasty`) — upstream: `DCCStudios/F4-FPCameraOverhaul`
-- `haa-gg/fallout-london-installer` (fork `KCisSICKnasty/fallout-london-installer`, local clone `haa-gg__fallout-london-installer`, reference only, upstream push disabled) — reference for isolated OG/NG installs: DepotDownloader + SHA-1 verify, save/INI profile swapping, HangRescue/FixCanResumeStack DLLs
+- `KCisSICKnasty/ENB-HelperAE-for-Fallout-4` (branch `kc/ae-1.11.240`, `7e1fbe1`) â€” upstream: `lelsliem/ENB-HelperAE-for-Fallout-4`
+- `KCisSICKnasty/fallout4-community-shaders` â€” upstream: `northaxosky/fallout4-community-shaders`
+- `KCisSICKnasty/F4Multiplayer` (local clone `Jolley71717__F4Multiplayer`, branch `kc/anachronist`) â€” upstream: `Jolley71717/F4Multiplayer`
+- `KCisSICKnasty/F4-FPInertiaF4SE` (branch `kc/sicknasty`, `84022ff`) â€” upstream: `DCCStudios/F4-FPInertiaF4SE`
+- `KCisSICKnasty/fallout4-house-rules` â€” upstream: `northaxosky/fallout4-house-rules`
+- `KCisSICKnasty/F4-FPCameraOverhaul` (branch `kc/sicknasty`) â€” upstream: `DCCStudios/F4-FPCameraOverhaul`
+- `haa-gg/fallout-london-installer` (fork `KCisSICKnasty/fallout-london-installer`, local clone `haa-gg__fallout-london-installer`, reference only, upstream push disabled) â€” reference for isolated OG/NG installs: DepotDownloader + SHA-1 verify, save/INI profile swapping, HangRescue/FixCanResumeStack DLLs
 
 ### FO4/Modding Intake Batch (2026-12-20, `fork_fo4_candidates.ps1`)
 - `KCisSICKnasty/MentatsF4SE` (fo4_f4se, MIT, remote fork) ? upstream: `bransfl/MentatsF4SE`
@@ -114,26 +114,30 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/pipboylib` (fo4_ui, Apache-2.0, remote fork) ? upstream: `RobCoIndustries/pipboylib`
 
 ### Integrated Tooling & Verified Reference Forks (2026-12-20)
-- `KCisSICKnasty/desktop-tutorial` — **Mossy AI Tutor** (Nexus `103695`, protected core fork) — upstream: `POINTYTHRUNDRA654/desktop-tutorial`
-- `KCisSICKnasty/papyrus-lint` — wired via `papyrus/Invoke-PapyrusLint.ps1` — upstream: `Idrinth/papyrus-lint`
-- `KCisSICKnasty/papyrus-lint-action` — CI lint reference — upstream: `Idrinth/papyrus-lint-action`
-- `KCisSICKnasty/K2040_xEdit_JSON_Exporter` — wired via `plugins/Export-PluginJson.ps1` — upstream: `Kamui2040/K2040_xEdit_JSON_Exporter`
-- `KCisSICKnasty/Converter.MarkdownToBBCode` — paired with `qa/Convert-NexusDescription.ps1` (wraps local `MarkdownToNexusModsBBCode`) — upstream: `BUTR/Converter.MarkdownToBBCode`
-- `KCisSICKnasty/K2040-QAM-Fusion` — Fusion Quick Attach Menu (Nexus `112806`) — upstream: `Kamui2040/K2040-QAM-Fusion`
-- `KCisSICKnasty/what-am-i-looking-at` — FO4 + Skyrim mesh/texture console inspector — upstream: `sayngwyn/what-am-i-looking-at`
-- `KCisSICKnasty/sayngwyn-theme` — MO2 dark theme — upstream: `sayngwyn/sayngwyn-theme`
+- `KCisSICKnasty/desktop-tutorial` â€” **Mossy AI Tutor** (Nexus `103695`, protected core fork) â€” upstream: `POINTYTHRUNDRA654/desktop-tutorial`
+- `KCisSICKnasty/papyrus-lint` â€” wired via `papyrus/Invoke-PapyrusLint.ps1` â€” upstream: `Idrinth/papyrus-lint`
+- `KCisSICKnasty/papyrus-lint-action` â€” CI lint reference â€” upstream: `Idrinth/papyrus-lint-action`
+- `KCisSICKnasty/K2040_xEdit_JSON_Exporter` â€” wired via `plugins/Export-PluginJson.ps1` â€” upstream: `Kamui2040/K2040_xEdit_JSON_Exporter`
+- `KCisSICKnasty/Converter.MarkdownToBBCode` â€” paired with `qa/Convert-NexusDescription.ps1` (wraps local `MarkdownToNexusModsBBCode`) â€” upstream: `BUTR/Converter.MarkdownToBBCode`
+- `KCisSICKnasty/K2040-QAM-Fusion` â€” Fusion Quick Attach Menu (Nexus `112806`) â€” upstream: `Kamui2040/K2040-QAM-Fusion`
+- `KCisSICKnasty/what-am-i-looking-at` â€” FO4 + Skyrim mesh/texture console inspector â€” upstream: `sayngwyn/what-am-i-looking-at`
+- `KCisSICKnasty/sayngwyn-theme` â€” MO2 dark theme â€” upstream: `sayngwyn/sayngwyn-theme`
 - SKSE port references (kept): `dont-say-it-again`, `followers-follow`, `im-using-this-now` (`sayngwyn`)
 
 ### Active Pushed Branches (2026-12-21)
-- `KCisSICKnasty/papyrus-lint-action` (`sicknasty` @ `39f43b5`) — configurable `repo` input, `sicknasty-fo4.config.json` v1.2.0 (`memory_backend: agents_inbox`, `backup_root: E:\Claude\backup`)
-- `KCisSICKnasty/what-am-i-looking-at` (`kc/sicknasty` @ `c4aff9b`) — `Build-FO4.ps1` zero-comment VS/cache auto-detecting wrapper
-- `KCisSICKnasty/fallout4-house-rules` (`kc/sicknasty` @ `adc2ab8`) — `package/frontends/dmui/F4SE/Plugins/HouseRules/Presets/SICKnasty.ini`
-- `KCisSICKnasty/Fallout4-SimpleAimAssist` (`kc/sicknasty` @ `04ce1d6`) — `Source/build_papyrus.ps1` path auto-detection
-- `KCisSICKnasty/CALIBER-Damage-Overhaul` (`kc/sicknasty` @ `e5a1321`) — `Settings.cs` typo fix + `Build-Caliber.ps1`
-- `KCisSICKnasty/Fallout4-AozoraLightGameplayTweaks` (`kc/sicknasty` @ `6d6fe8c`) — parameterized `tools/SetAozoraLGTGlobalDefaults.ps1` (`-Backup`, `-DryRun`)
-- `KCisSICKnasty/fallout4-lucy-ai-companion` (`kc/sicknasty` @ `0d3c9ea`) — `english_edition/Run-LucyBridge.ps1`
-- `KCisSICKnasty/FO4_RealThrowingWeapons` (`kc/sicknasty` @ `2b5e2ce`) — `Check-RTWDuplicates.ps1`
-- `KCisSICKnasty/RuntimeBaker` (`kc/sicknasty` @ `0c3df4a`) — `Build-RuntimeBaker.ps1`
-- `KCisSICKnasty/Faster-Shadows` (`kc/sicknasty` @ `75b9297`) — `Build-FasterShadows.ps1`
-- `KCisSICKnasty/PowerGridDoctor` (`kc/sicknasty` @ `b739c66`) — `Build-PowerGridDoctor.ps1`
-- `KCisSICKnasty/mo2-bulk-update-manager` (`kc/sicknasty` @ `01a711f`) — `Test-MO2BulkUpdateManager.ps1`
+- `KCisSICKnasty/papyrus-lint-action` (`sicknasty` @ `39f43b5`) â€” configurable `repo` input, `sicknasty-fo4.config.json` v1.2.0 (`memory_backend: agents_inbox`, `backup_root: E:\Claude\backup`)
+- `KCisSICKnasty/what-am-i-looking-at` (`kc/sicknasty` @ `c4aff9b`) â€” `Build-FO4.ps1` zero-comment VS/cache auto-detecting wrapper
+- `KCisSICKnasty/fallout4-house-rules` (`kc/sicknasty` @ `adc2ab8`) â€” `package/frontends/dmui/F4SE/Plugins/HouseRules/Presets/SICKnasty.ini`
+- `KCisSICKnasty/Fallout4-SimpleAimAssist` (`kc/sicknasty` @ `04ce1d6`) â€” `Source/build_papyrus.ps1` path auto-detection
+- `KCisSICKnasty/CALIBER-Damage-Overhaul` (`kc/sicknasty` @ `e5a1321`) â€” `Settings.cs` typo fix + `Build-Caliber.ps1`
+- `KCisSICKnasty/Fallout4-AozoraLightGameplayTweaks` (`kc/sicknasty` @ `6d6fe8c`) â€” parameterized `tools/SetAozoraLGTGlobalDefaults.ps1` (`-Backup`, `-DryRun`)
+- `KCisSICKnasty/fallout4-lucy-ai-companion` (`kc/sicknasty` @ `0d3c9ea`) â€” `english_edition/Run-LucyBridge.ps1`
+- `KCisSICKnasty/FO4_RealThrowingWeapons` (`kc/sicknasty` @ `2b5e2ce`) â€” `Check-RTWDuplicates.ps1`
+- `KCisSICKnasty/RuntimeBaker` (`kc/sicknasty` @ `0c3df4a`) â€” `Build-RuntimeBaker.ps1`
+- `KCisSICKnasty/Faster-Shadows` (`kc/sicknasty` @ `75b9297`) â€” `Build-FasterShadows.ps1`
+- `KCisSICKnasty/PowerGridDoctor` (`kc/sicknasty` @ `b739c66`) â€” `Build-PowerGridDoctor.ps1`
+- `KCisSICKnasty/mo2-bulk-update-manager` (`kc/sicknasty` @ `01a711f`) â€” `Test-MO2BulkUpdateManager.ps1`
+- `KCisSICKnasty/FreezeLogger` (`kc/sicknasty` @ `2ac75c0`) — `Build-FreezeLogger.ps1`
+- `KCisSICKnasty/BuildingBudgetExtender` (`kc/sicknasty` @ `c74eee0`) — `Build-BuildingBudgetExtender.ps1`
+- `KCisSICKnasty/TPSAimFix` (`kc/sicknasty` @ `90b19c4`) — `Build-TPSAimFix.ps1`
+- `KCisSICKnasty/fo4-use-furniture-in-power-armor` (`kc/sicknasty` @ `1169922`) — `Build-UseFurnitureInPowerArmor.ps1`
