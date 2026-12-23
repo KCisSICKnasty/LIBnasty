@@ -147,3 +147,15 @@ Tracked from `github_forks_manifest.json`: **30** `core_edit`, **40** `keep_refe
 - `KCisSICKnasty/F4Forge` (`kc/sicknasty` @ `cbae9c5`) — `Build-F4Forge.ps1`
 - `KCisSICKnasty/Material-Map-Generator` (`kc/sicknasty` @ `8a9a581`) — `Invoke-MaterialMapGenerator.ps1`
 - `KCisSICKnasty/papyrus-lang` (`kc/sicknasty` @ `f6f7cd6`) — `Build-PapyrusLang.ps1`
+
+### Added 2026-12-23
+- `KCisSICKnasty/MFG-Unlocker` (`sicknasty` @ `0528654`, includes `v1.8.1` / `18bd782`) - upstream: `dashdogy/MFG-Unlocker` (MIT code; embeds Intel XeSS FG program data under Intel licence terms)
+- `allison-payne/GrassCacheBusters` (reference clone) - MIT offline streaming `.gid` grass cache generator and 4-season F4SE router
+- `DGerry83/FO4_TrueAim` (reference clone, `v1.0.1`) - GPL-3.0 OG/AE third-person weapon aim alignment
+- `0utKast/fallout4-project-astro-cosmos` (reference clone) - MIT 3D free-flight prototype
+- `0utKast/fallout4-vault13-chronicles` (reference clone) - MIT FO1 in FO4 toolchain and QA suite
+- `0utKast/fallout-modding-course` (reference clone) - Ch. 00-06 modding course, HTML labs, and PDFs
+- `RealFearTheReaper/airun` (reference clone) - MIT write-first PowerShell 7 and Bash/Zsh terminal command logger
+- `RealFearTheReaper/Shared_AI_Skills` (reference clone) - MIT portable `SKILL.md` playbooks and compaction guard hooks
+- `RealFearTheReaper/daily-reflection-ai-agents` (reference clone) - MIT agent harness blueprint and clean-room compaction defense
+- `RealFearTheReaper/Gemini-Full-Session-Exporter` (reference clone, `v1.7.1`) - local Chrome MV3 extension and userscript for Gemini session export and handoff
